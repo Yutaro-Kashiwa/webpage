@@ -335,7 +335,7 @@
   }
 
   .hero-title {
-    font-size: clamp(2.5rem, min(8.4vw, 16.5vh), 8.75rem);
+    font-size: clamp(2.5rem, min(8.4vw, 13vh), 8.75rem);
   }
 
   .stat-value {
