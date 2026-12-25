@@ -338,6 +338,65 @@
     font-size: clamp(2.5rem, min(8.4vw, 13vh), 8.75rem);
   }
 
+  /* 見出しの案1：一語だけを大きく置く */
+  .hero-title > .hero-word {
+    font-size: clamp(3rem, min(10.8vw, 26vh), 9.5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-title > .hero-sub {
+    margin-top: 0.9em;
+    font-size: clamp(1.05rem, 0.7rem + 1.3vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  /* 試作用：見出しの案を切り替えるボタン */
+  .hero-picker {
+    position: fixed;
+    left: 50%;
+    bottom: 0.9rem;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    translate: -50% 0;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .hero-picker > span {
+    margin-right: 0.3rem;
+  }
+
+  .hero-picker button {
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+  }
+
+  .hero-picker button[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .sheet-open .hero-picker {
+    display: none;
+  }
+
+  @media (max-width: 48rem) {
+    .hero-picker {
+      bottom: 3.9rem;
+    }
+  }
+
   .stat-value {
     font-family: var(--font-display);
     font-weight: 700;

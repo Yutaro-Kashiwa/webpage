@@ -67,6 +67,30 @@ const visits = [
 // 成果のページが扱う研究テーマ（成果の数字に theme が付いている最初のテーマ）
 const findingsIndex = Math.max(0, research.findIndex((r) => findings.some((f) => f.data.theme === r.id)));
 
+// トップの見出し．試作の間は複数の案を持ち，画面下のボタンで切り替えて見比べる．
+// 1行ごとに <span data-in> で囲む．青くする部分には class="grad-text" を付ける．
+const heroVariants = [
+  {
+    // 一語だけを大きく置く．何をする研究室かは，下の小さい行で言う．
+    html: `<span class="hero-word" data-in style="--i:1">Accelerate<span class="grad-text">.</span></span>
+           <span class="hero-sub" data-in style="--i:2">Software engineering, driven by autonomous AI.</span>`,
+  },
+  {
+    html: `<span data-in style="--i:1">Software,</span>
+           <span class="grad-text" data-in style="--i:2">accelerated.</span>`,
+  },
+  {
+    // 「Move fast and break things」のもじり．速さ（柱①）と，壊さないこと（柱②の検証）の両方を言う．
+    html: `<span data-in style="--i:1">Move fast.</span>
+           <span data-in style="--i:2">Break <span class="grad-text">nothing.</span></span>`,
+  },
+  {
+    html: `<span class="grad-text" data-in style="--i:1">Accelerating</span>
+           <span data-in style="--i:2">how software</span>
+           <span data-in style="--i:3">gets built.</span>`,
+  },
+];
+
 // ページの並び．idはURLの # と対応する．
 const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publications, t.nav.news, t.nav.join];
 ---
@@ -106,11 +130,12 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
                 )
               }
             </p>
-            <h1 class="hero-title" lang="en">
-              <span class="grad-text" data-in style="--i:1">Accelerate</span>
-              <span data-in style="--i:2">software</span>
-              <span data-in style="--i:3">engineering.</span>
-            </h1>
+            <h1 class="hero-title" lang="en" data-hero-title set:html={heroVariants[0].html} />
+            {
+              // 試作用：見出しのほかの案．採用が決まったら，heroVariants を1つにして，このブロックと下のボタンを消す．
+              site.isSample &&
+                heroVariants.map((v) => <template data-hero-variant set:html={v.html} />)
+            }
             <div class="mt-8 grid gap-6" data-in style="--i:5">
               <div class="max-w-[38rem]">
                 <p class="text-xl font-bold leading-relaxed md:text-2xl">
@@ -415,6 +440,42 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
   </div>
 
   <DeckControls labels={labels} lang={lang} />
+
+  {
+    site.isSample && (
+      <div class="hero-picker" role="group" aria-label={lang === 'ja' ? '見出しの案' : 'Headline options'}>
+        <span>{lang === 'ja' ? '見出しの案' : 'Headline'}</span>
+        {heroVariants.map((_, i) => (
+          <button type="button" data-hero-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {i + 1}
+          </button>
+        ))}
+      </div>
+      <script is:inline>
+        // 試作用：見出しの案を切り替える（選んだ案はこのブラウザに覚えておく）
+        (() => {
+          const title = document.querySelector('[data-hero-title]');
+          const variants = [...document.querySelectorAll('template[data-hero-variant]')];
+          const buttons = [...document.querySelectorAll('[data-hero-pick]')];
+          function pick(i, save) {
+            if (!variants[i]) return;
+            title.innerHTML = variants[i].innerHTML;
+            buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+            if (save) {
+              try {
+                localStorage.setItem('lab-hero', String(i));
+              } catch {}
+            }
+          }
+          buttons.forEach((b) => b.addEventListener('click', () => pick(Number(b.dataset.heroPick), true)));
+          try {
+            const saved = Number(localStorage.getItem('lab-hero'));
+            if (saved) pick(saved, false);
+          } catch {}
+        })();
+      </script>
+    )
+  }
   <MemberPopover floating />
   <SheetOverlay lang={lang} />
 </Base>

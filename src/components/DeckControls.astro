@@ -2,6 +2,7 @@
 // デッキ下部の操作バーと，めくる動作のスクリプト．
 // めくり方：マウスホイール，トラックパッド，← → ↑ ↓ キー，スワイプ，下部のボタン，メニュー．
 import { type Lang, ui } from '../i18n';
+import { site } from '../site.config';
 
 interface Props {
   labels: string[];
@@ -20,9 +21,14 @@ const total = String(labels.length).padStart(2, '0');
       <span><span data-deck-current class="text-ink">01</span><span class="text-muted"> / {total}</span></span>
       <span data-deck-label class="font-sans font-medium text-muted">{labels[0]}</span>
     </p>
-    <p data-deck-hint class="hidden text-sm text-muted transition-opacity duration-500 md:block">
-      {t.hint}
-    </p>
+    {
+      // 試作の間は，この位置に見出しの案を切り替えるボタンが出る（index.astro）
+      !site.isSample && (
+        <p data-deck-hint class="hidden text-sm text-muted transition-opacity duration-500 md:block">
+          {t.hint}
+        </p>
+      )
+    }
     <div class="flex gap-2">
       <button type="button" class="deck-btn" data-deck-prev aria-label={t.prevPage} disabled>
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
