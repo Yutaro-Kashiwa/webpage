@@ -5,8 +5,8 @@ import MemberPopover from '../../components/MemberPopover.astro';
 import NewsLog from '../../components/NewsLog.astro';
 import SheetOverlay from '../../components/SheetOverlay.astro';
 import Base from '../../layouts/Base.astro';
-import { getLang, href, langParams, pick, ui } from '../../i18n';
-import { getFindings, getMembers, getNews, getPublications, getResearch, memberView, researchView } from '../../lib/content';
+import { getLang, href, langParams, ui } from '../../i18n';
+import { getMembers, getNews, getPublications, getResearch, memberView, researchView } from '../../lib/content';
 import { site } from '../../site.config';
 
 export function getStaticPaths() {
@@ -18,7 +18,6 @@ const t = ui[lang];
 const sep = lang === 'ja' ? '，' : ', ';
 
 const research = await getResearch();
-const findings = await getFindings();
 const members = (await getMembers()).filter((m) => m.data.role !== 'alumni');
 const leaders = members.filter((m) => ['faculty', 'staff'].includes(m.data.role));
 const students = members.filter((m) => !['faculty', 'staff'].includes(m.data.role));
@@ -64,9 +63,6 @@ const visits = [
   },
 ];
 
-// 成果のページが扱う研究テーマ（成果の数字に theme が付いている最初のテーマ）
-const findingsIndex = Math.max(0, research.findIndex((r) => findings.some((f) => f.data.theme === r.id)));
-
 // トップの見出し．試作の間は複数の案を持ち，画面下のボタンで切り替えて見比べる．
 // 1行ごとに <span data-in> で囲む．青くする部分には class="grad-text" を付ける．
 const heroVariants = [
@@ -92,7 +88,7 @@ const heroVariants = [
 ];
 
 // ページの並び．idはURLの # と対応する．
-const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publications, t.nav.news, t.nav.join];
+const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.news, t.nav.join];
 ---
 
 <Base deck lang={lang}>
@@ -159,7 +155,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
         </div>
       </section>
 
-      <!-- 2. 研究（3つの柱） -->
+      <!-- 2. 研究（3つの柱）．成果の数字は，各柱の詳細ページに出る． -->
       <section id="research" class="panel" data-panel aria-labelledby="h-research">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
@@ -193,11 +189,6 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
                         <a class="link" href={href(lang, `/research/${id}/`)}>
                           {t.more}
                         </a>
-                        {findings.some((f) => f.data.theme === id) && (
-                          <a class="link" href="#findings">
-                            {t.numbers}
-                          </a>
-                        )}
                       </p>
                     </div>
                   </li>
@@ -209,44 +200,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
         </div>
       </section>
 
-      <!-- 3. 成果（柱③の数字） -->
-      <section id="findings" class="panel" data-panel aria-labelledby="h-findings">
-        <div class="panel-scroll">
-          <div class="wrap">
-            <div class="grid gap-x-14 gap-y-3 lg:grid-cols-[4fr_8fr] lg:items-end" data-in style="--i:0">
-              <div>
-                <h2 id="h-findings" class="deck-title" lang="en">Findings</h2>
-                {lang === 'ja' && <p class="sec-sub">{t.nav.findings}</p>}
-              </div>
-              <p class="max-w-[40rem] text-lg font-bold leading-relaxed">
-                {t.findingsLead(lang === 'ja' ? circled[findingsIndex] : String(findingsIndex + 1), researchView(research[findingsIndex].data, lang).title)}
-              </p>
-            </div>
-            <ul class="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
-              {
-                findings.map(({ data }, i) => (
-                  <li
-                    class="border-t border-line pt-5"
-                    style={`--tone:${tones[i % tones.length]}; --i:${i + 1}`}
-                    data-in
-                  >
-                    <p class="stat-value">{pick(lang, data.value, data.valueEn)}</p>
-                    <p class="mt-4 leading-relaxed">{pick(lang, data.label, data.labelEn)}</p>
-                    <p class="mt-2 text-sm leading-snug text-muted" lang="en">
-                      {data.source}
-                    </p>
-                  </li>
-                ))
-              }
-            </ul>
-            <p class="mt-8 max-w-[46rem] text-ink/85 lg:mt-12" data-in style="--i:5">
-              {t.findingsClose}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. メンバー（人数が多くても1画面に収まるよう，学生は丸いアイコンで並べる） -->
+      <!-- 3. メンバー（人数が多くても1画面に収まるよう，学生は丸いアイコンで並べる） -->
       <section id="members" class="panel" data-panel aria-labelledby="h-members">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
@@ -333,7 +287,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
         </div>
       </section>
 
-      <!-- 5. 業績 -->
+      <!-- 4. 業績 -->
       <section id="publications" class="panel" data-panel aria-labelledby="h-publications">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
@@ -372,7 +326,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
         </div>
       </section>
 
-      <!-- 6. ニュース -->
+      <!-- 5. ニュース -->
       <section id="news" class="panel" data-panel aria-labelledby="h-news">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
@@ -388,7 +342,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
         </div>
       </section>
 
-      <!-- 7. 進学・見学 -->
+      <!-- 6. 進学・見学 -->
       <section id="join" class="panel" data-panel aria-labelledby="h-join">
         <div class="panel-scroll">
           <div class="wrap">
