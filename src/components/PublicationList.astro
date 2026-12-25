@@ -20,8 +20,8 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
 <div class="border-t border-line">
   {
     years.map((year) => (
-      <section class="grid gap-x-6 border-b border-line py-6 md:grid-cols-[7rem_1fr]">
-        <h3 class="font-mono text-sm text-muted md:pt-1">{year}</h3>
+      <section class="grid gap-x-6 gap-y-3 border-b border-line py-8 md:grid-cols-[9rem_1fr]">
+        <h3 class="font-display text-2xl font-semibold text-ink/45">{year}</h3>
         <ul class="grid gap-5">
           {byYear.get(year)!.map(({ data }) => (
             <li class="max-w-[46rem]">

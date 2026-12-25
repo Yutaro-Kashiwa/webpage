@@ -5,9 +5,11 @@ import { nav, site } from '../site.config';
 interface Props {
   title?: string;
   description?: string;
+  // trueのとき，ヘッダーをヒーローの上に重ねる（トップページ用）
+  overlayHeader?: boolean;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, overlayHeader = false } = Astro.props;
 const pageTitle = title ? `${title}｜${site.name}` : `${site.name}｜${site.affiliation}`;
 
 // Netlifyでビルドされたときだけ「ステージング」の帯を出す
@@ -21,6 +23,8 @@ const isStaging = Boolean(process.env.NETLIFY);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#060913" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -30,8 +34,11 @@ const isStaging = Boolean(process.env.NETLIFY);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
     />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body>
     <a
@@ -43,21 +50,35 @@ const isStaging = Boolean(process.env.NETLIFY);
 
     {
       isStaging && (
-        <p class="bg-del-bg py-1 text-center text-sm text-del">
+        <p class="relative z-50 bg-del-bg py-1 text-center text-sm text-del">
           ステージング環境です．公開前の内容が含まれます．
         </p>
       )
     }
 
-    <header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-      <div class="wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-3">
-        <a href="/" class="font-display text-lg font-bold no-underline">{site.name}</a>
+    <header
+      class:list={[
+        'z-40 w-full',
+        overlayHeader ? 'absolute' : 'sticky top-0 border-b border-line bg-bg/80 backdrop-blur',
+      ]}
+    >
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-5">
+        <a href="/" class="flex items-center gap-3 font-bold no-underline">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <path d="M6 4v18M6 13c0-5 14-2 14-8M6 13c0 5 14 2 14 8" stroke="var(--c2)" stroke-width="2"></path>
+            <circle cx="6" cy="4" r="3" fill="var(--c1)"></circle>
+            <circle cx="6" cy="22" r="3" fill="var(--c1)"></circle>
+            <circle cx="20" cy="5" r="3" fill="var(--c3)"></circle>
+            <circle cx="20" cy="21" r="3" fill="var(--c2)"></circle>
+          </svg>
+          <span>{site.name}</span>
+        </a>
         <nav aria-label="メインメニュー">
-          <ul class="flex flex-wrap gap-x-5 text-sm">
+          <ul class="flex flex-wrap gap-x-6 text-sm font-medium">
             {
               nav.map((item) => (
                 <li>
-                  <a href={item.href} class="no-underline hover:text-branch hover:underline">
+                  <a href={item.href} class="text-ink/80 no-underline transition-colors hover:text-c1">
                     {item.label}
                   </a>
                 </li>
@@ -72,18 +93,42 @@ const isStaging = Boolean(process.env.NETLIFY);
       <slot />
     </main>
 
-    <footer class="mt-24 border-t border-line">
-      <div class="wrap grid gap-6 py-10 text-sm text-muted md:grid-cols-[1fr_auto]">
+    <footer class="mt-28 border-t border-line">
+      <div class="wrap grid gap-6 py-12 text-sm text-muted md:grid-cols-[1fr_auto]">
         <div>
-          <p class="font-display text-base font-bold text-ink">{site.name}</p>
-          <p>{site.affiliation}</p>
+          <p class="text-base font-bold text-ink">{site.name}</p>
+          <p>{site.nameEn}</p>
+          <p class="mt-2">{site.affiliation}</p>
           <p>{site.address}</p>
         </div>
         <div class="md:text-right">
-          <p>{site.email}</p>
+          <p class="font-mono">{site.email}</p>
           <p><a class="link" href={site.github}>GitHub</a></p>
         </div>
       </div>
     </footer>
+
+    <script is:inline>
+      // .reveal の要素を，画面に入ったときに表示する
+      (() => {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-in'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        els.forEach((el) => io.observe(el));
+      })();
+    </script>
   </body>
 </html>

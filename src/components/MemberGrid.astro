@@ -6,25 +6,29 @@ interface Props {
 }
 
 const { entries } = Astro.props;
+const tones = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 ---
 
-<ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
   {
-    entries.map(({ data }) => (
-      <li class="flex gap-4">
+    entries.map(({ data }, i) => (
+      <li
+        class="flex items-center gap-5 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-[var(--tone)]"
+        style={`--tone:${tones[i % tones.length]}`}
+      >
         <span
           aria-hidden="true"
-          class="grid size-14 shrink-0 place-items-center bg-surface font-display text-xl font-bold text-branch ring-1 ring-line"
+          class="grid size-16 shrink-0 place-items-center rounded-full text-2xl font-black text-bg [background:linear-gradient(135deg,var(--tone),color-mix(in_srgb,var(--tone)_35%,var(--c2)))]"
         >
           {data.name.slice(0, 1)}
         </span>
         <div class="min-w-0">
-          <p class="font-medium leading-snug">
+          <p class="text-lg font-bold leading-snug">
             {data.url ? <a class="link" href={data.url}>{data.name}</a> : data.name}
           </p>
           <p class="text-sm text-muted">{data.title}</p>
           {data.interests.length > 0 && (
-            <p class="mt-1 text-sm leading-relaxed">{data.interests.join('，')}</p>
+            <p class="mt-1 text-sm leading-relaxed text-ink/85">{data.interests.join('，')}</p>
           )}
         </div>
       </li>

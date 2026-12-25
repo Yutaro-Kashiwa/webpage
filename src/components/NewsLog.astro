@@ -13,11 +13,11 @@ const fmt = (d: Date) =>
 <ol class="border-t border-line">
   {
     entries.map((entry) => (
-      <li class="commit-item grid gap-x-6 gap-y-1 border-b border-line py-5 md:grid-cols-[7rem_1fr_auto] md:items-baseline">
+      <li class="commit-item grid gap-x-6 gap-y-1 border-b border-line py-5 md:grid-cols-[9rem_1fr_auto] md:items-baseline">
         <time datetime={entry.data.date.toISOString().slice(0, 10)} class="font-mono text-sm text-muted">
           {fmt(entry.data.date)}
         </time>
-        <a href={`/news/${entry.id}/`} class="font-medium no-underline hover:text-branch hover:underline">
+        <a href={`/news/${entry.id}/`} class="text-lg font-bold no-underline transition-colors hover:text-c1">
           {entry.data.title}
         </a>
         <span class="text-sm text-muted">{entry.data.tag}</span>
