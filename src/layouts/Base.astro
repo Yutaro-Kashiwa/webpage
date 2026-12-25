@@ -10,7 +10,9 @@ interface Props {
 }
 
 const { title, description = site.description, deck = false } = Astro.props;
-const pageTitle = title ? `${title}｜${site.name}` : `${site.name}｜${site.affiliation}`;
+const pageTitle = title
+  ? `${title}｜${site.name}（${site.nameEn}）`
+  : `${site.name}（${site.nameEn}）`;
 
 // Netlifyでビルドされたときだけ「ステージング」の帯を出す
 const isStaging = Boolean(process.env.NETLIFY);
@@ -71,7 +73,10 @@ const isStaging = Boolean(process.env.NETLIFY);
             <circle cx="20" cy="5" r="3" fill="var(--c3)"></circle>
             <circle cx="20" cy="21" r="3" fill="var(--c2)"></circle>
           </svg>
-          <span>{site.name}</span>
+          <span class="flex flex-wrap items-baseline gap-x-3">
+            <span class="font-display text-lg font-semibold tracking-tight" lang="en">{site.nameEn}</span>
+            <span class="text-sm font-medium text-ink/70">{site.name}</span>
+          </span>
         </a>
         <nav aria-label="メインメニュー" class="max-w-full">
           <ul class="flex gap-x-5 overflow-x-auto whitespace-nowrap text-sm font-medium">
@@ -98,8 +103,10 @@ const isStaging = Boolean(process.env.NETLIFY);
         <footer class="mt-28 border-t border-line">
           <div class="wrap grid gap-6 py-12 text-sm text-muted md:grid-cols-[1fr_auto]">
             <div>
-              <p class="text-base font-bold text-ink">{site.name}</p>
-              <p>{site.nameEn}</p>
+              <p class="text-base font-bold text-ink">
+                {site.name}（{site.nameEn}）
+              </p>
+              <p lang="en">{site.nameFull}</p>
               <p class="mt-2">{site.affiliation}</p>
               <p>{site.address}</p>
             </div>

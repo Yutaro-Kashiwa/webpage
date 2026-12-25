@@ -1,7 +1,9 @@
 // サイト全体で使う基本情報．研究室名や連絡先はここだけ直せば全ページに反映される．
 export const site = {
-  name: '柏研究室（仮称）',
-  nameEn: 'Kashiwa Lab',
+  name: 'ソフトウェア生成学研究室',
+  nameEn: 'AEGIS Lab',
+  // 略称のもとになった英語名．大文字で始まる語の頭文字が色つきで表示される．
+  nameFull: 'Autonomous Engineering for Generating Intelligent Software',
   affiliation: '○○大学 大学院 ○○研究科',
   description:
     'AIエージェントによるソフトウェア開発を，大量の開発履歴から科学する研究室です．AIと人間の違いをデータで明らかにし，エージェントを改善する指針を作ります．',

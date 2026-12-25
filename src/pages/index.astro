@@ -31,7 +31,20 @@ const labels = ['トップ', '研究', '成果', 'メンバー', '業績', 'ニ�
         </div>
         <div class="panel-scroll">
           <div class="wrap">
-            <p class="mb-5 font-medium text-muted" data-in style="--i:0">{site.affiliation}</p>
+            <p class="mb-5 text-sm font-medium tracking-wide text-ink/70 md:text-base" lang="en" data-in style="--i:0">
+              {
+                site.nameFull.split(' ').map((word) =>
+                  /^[A-Z]/.test(word) ? (
+                    <span>
+                      <span class="font-display font-semibold text-c1">{word[0]}</span>
+                      {word.slice(1)}{' '}
+                    </span>
+                  ) : (
+                    <span>{word} </span>
+                  ),
+                )
+              }
+            </p>
             <h1 class="hero-title" lang="en">
               <span data-in style="--i:1">Do AI agents</span>
               <span data-in style="--i:2">code like</span>
@@ -42,7 +55,9 @@ const labels = ['トップ', '研究', '成果', 'メンバー', '業績', 'ニ�
                 <p class="text-xl font-bold leading-relaxed md:text-2xl">
                   AIは，人間と同じようにコードを書くのか．
                 </p>
-                <p class="mt-2 text-ink/75">{site.description}</p>
+                <p class="mt-2 text-ink/75">
+                  {site.name}（{site.nameEn}）は，{site.description}
+                </p>
               </div>
               <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a class="btn" href="#research">研究内容を見る</a>
@@ -52,7 +67,7 @@ const labels = ['トップ', '研究', '成果', 'メンバー', '業績', 'ニ�
             {
               site.isSample && (
                 <p class="mt-6 text-sm text-muted" data-in style="--i:6">
-                  このサイトは試作です．研究室名，所属，連絡先，ニュースは仮の内容です．
+                  このサイトは試作です．所属，連絡先，ニュースは仮の内容です．
                 </p>
               )
             }

@@ -1,4 +1,4 @@
-# 研究室ウェブサイト
+# ソフトウェア生成学研究室（AEGIS Lab）ウェブサイト
 
 [Astro](https://astro.build/) と Tailwind CSS で作った研究室サイトです．
 
