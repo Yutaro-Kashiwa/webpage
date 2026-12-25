@@ -4,3 +4,7 @@ summary: 役割の違うAIエージェントを協調させ，ソフトウェア
 keywords: [マルチエージェント, 開発の自動化]
 order: 1
 ---
+
+このページは準備中です．研究の背景，手法，これまでの成果をここに書きます．
+
+本文は `src/content/research/multi-agent.md` にMarkdownで書きます．見出し，箇条書き，図を使えます．

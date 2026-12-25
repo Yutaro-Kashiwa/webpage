@@ -3,32 +3,47 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   entries: CollectionEntry<'members'>[];
+  // 人数が多いグループ用の，小さく詰めた表示
+  compact?: boolean;
 }
 
-const { entries } = Astro.props;
+const { entries, compact = false } = Astro.props;
 const tones = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 ---
 
-<ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+<ul
+  class:list={[
+    'grid',
+    compact ? 'gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' : 'gap-5 sm:grid-cols-2 lg:grid-cols-3',
+  ]}
+>
   {
     entries.map(({ data }, i) => (
       <li
-        class="flex items-center gap-5 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-[var(--tone)]"
+        class:list={[
+          'flex items-center rounded-2xl border border-line bg-surface transition-colors hover:border-[var(--tone)]',
+          compact ? 'gap-3 p-3' : 'gap-5 p-5',
+        ]}
         style={`--tone:${tones[i % tones.length]}`}
       >
         <span
           aria-hidden="true"
-          class="grid size-16 shrink-0 place-items-center rounded-full text-2xl font-black text-bg [background:linear-gradient(135deg,var(--tone),color-mix(in_srgb,var(--tone)_35%,var(--c2)))]"
+          class:list={[
+            'grid shrink-0 place-items-center rounded-full font-black text-bg [background:linear-gradient(135deg,var(--tone),color-mix(in_srgb,var(--tone)_35%,var(--c2)))]',
+            compact ? 'size-11 text-base' : 'size-16 text-2xl',
+          ]}
         >
-          {data.name.slice(0, 1)}
+          {data.initial ?? data.name.slice(0, 1)}
         </span>
         <div class="min-w-0">
-          <p class="text-lg font-bold leading-snug">
+          <p class:list={['font-bold leading-snug', compact ? 'truncate' : 'text-lg']}>
             {data.url ? <a class="link" href={data.url}>{data.name}</a> : data.name}
           </p>
-          <p class="text-sm text-muted">{data.title}</p>
+          <p class:list={['text-muted', compact ? 'truncate text-xs' : 'text-sm']}>{data.title}</p>
           {data.interests.length > 0 && (
-            <p class="mt-1 text-sm leading-relaxed text-ink/85">{data.interests.join('，')}</p>
+            <p class:list={['leading-relaxed text-ink/85', compact ? 'truncate text-xs' : 'mt-1 text-sm']}>
+              {data.interests.join('，')}
+            </p>
           )}
         </div>
       </li>

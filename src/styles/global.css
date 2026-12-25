@@ -188,8 +188,45 @@
     text-decoration-thickness: 2px;
   }
 
-  .prose p + p {
+  /* 研究の詳細ページやニュースの本文 */
+  .prose > * + * {
     margin-top: 1.2em;
+  }
+
+  .prose h2 {
+    margin-top: 2.6em;
+    padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+
+  .prose h3 {
+    margin-top: 2em;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .prose ul {
+    display: grid;
+    gap: 0.5em;
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+
+  .prose li::marker {
+    color: var(--tone, var(--c1));
+  }
+
+  .prose a {
+    color: var(--c1);
+    text-decoration: underline;
+  }
+
+  .prose img {
+    border: 1px solid var(--line);
+    border-radius: 12px;
   }
 
   .prose code {
@@ -366,5 +403,67 @@
 
   .nav-link[aria-current='true'] {
     color: var(--c1);
+  }
+}
+
+/* ---------- ページ間の遷移：横にスライドして切り替わる ---------- */
+/* 対応ブラウザ（Chrome，Edge，Safari）で働く．非対応のブラウザでは普通に切り替わる． */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes vt-out-to-left {
+  to {
+    transform: translateX(-18%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in-from-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes vt-out-to-right {
+  to {
+    transform: translateX(18%);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+::view-transition-old(root) {
+  animation: 0.75s cubic-bezier(0.77, 0, 0.18, 1) both vt-out-to-left;
+}
+
+::view-transition-new(root) {
+  animation: 0.75s cubic-bezier(0.77, 0, 0.18, 1) both vt-in-from-right;
+}
+
+/* トップへ戻るときは逆向き（Base.astro が data-dir を付ける） */
+html[data-dir='back']::view-transition-old(root) {
+  animation-name: vt-out-to-right;
+}
+
+html[data-dir='back']::view-transition-new(root) {
+  animation-name: vt-in-from-left;
+}
+
+/* ヘッダーはスライドさせず，その場に残す */
+.site-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

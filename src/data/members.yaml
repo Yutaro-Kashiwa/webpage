@@ -1,5 +1,7 @@
 # 1人につき1ブロック．idは半角英数字で重複しないようにする．
 # role: faculty（教員） / staff（職員） / doctor（博士） / master（修士） / bachelor（学部） / alumni（卒業生）
+# initial：丸いアイコンに出す1文字（省略すると名前の1文字目）
+# 学生28名は，人数が多いときの表示を確かめるためのサンプル．
 
 - id: kashiwa
   name: 柏 祐太郎
@@ -7,3 +9,199 @@
   role: faculty
   title: 准教授
   interests: [AI for SE, リポジトリマイニング, ソフトウェア保守]
+
+- id: sample-01
+  name: Aさん（サンプル）
+  initial: A
+  role: doctor
+  title: 博士後期課程 3年
+  interests: [マルチエージェント]
+
+- id: sample-02
+  name: Bさん（サンプル）
+  initial: B
+  role: doctor
+  title: 博士後期課程 2年
+  interests: [品質検証]
+
+- id: sample-03
+  name: Cさん（サンプル）
+  initial: C
+  role: doctor
+  title: 博士後期課程 1年
+  interests: [実証研究]
+
+- id: sample-04
+  name: Dさん（サンプル）
+  initial: D
+  role: doctor
+  title: 博士後期課程 1年
+  interests: [マルチエージェント]
+
+- id: sample-05
+  name: Eさん（サンプル）
+  initial: E
+  role: master
+  title: 博士前期課程 2年
+  interests: [品質検証]
+
+- id: sample-06
+  name: Fさん（サンプル）
+  initial: F
+  role: master
+  title: 博士前期課程 2年
+  interests: [実証研究]
+
+- id: sample-07
+  name: Gさん（サンプル）
+  initial: G
+  role: master
+  title: 博士前期課程 2年
+  interests: [マルチエージェント]
+
+- id: sample-08
+  name: Hさん（サンプル）
+  initial: H
+  role: master
+  title: 博士前期課程 2年
+  interests: [品質検証]
+
+- id: sample-09
+  name: Iさん（サンプル）
+  initial: I
+  role: master
+  title: 博士前期課程 2年
+  interests: [実証研究]
+
+- id: sample-10
+  name: Jさん（サンプル）
+  initial: J
+  role: master
+  title: 博士前期課程 2年
+  interests: [マルチエージェント]
+
+- id: sample-11
+  name: Kさん（サンプル）
+  initial: K
+  role: master
+  title: 博士前期課程 2年
+  interests: [品質検証]
+
+- id: sample-12
+  name: Lさん（サンプル）
+  initial: L
+  role: master
+  title: 博士前期課程 2年
+  interests: [実証研究]
+
+- id: sample-13
+  name: Mさん（サンプル）
+  initial: M
+  role: master
+  title: 博士前期課程 2年
+  interests: [マルチエージェント]
+
+- id: sample-14
+  name: Nさん（サンプル）
+  initial: N
+  role: master
+  title: 博士前期課程 2年
+  interests: [品質検証]
+
+- id: sample-15
+  name: Oさん（サンプル）
+  initial: O
+  role: master
+  title: 博士前期課程 1年
+  interests: [実証研究]
+
+- id: sample-16
+  name: Pさん（サンプル）
+  initial: P
+  role: master
+  title: 博士前期課程 1年
+  interests: [マルチエージェント]
+
+- id: sample-17
+  name: Qさん（サンプル）
+  initial: Q
+  role: master
+  title: 博士前期課程 1年
+  interests: [品質検証]
+
+- id: sample-18
+  name: Rさん（サンプル）
+  initial: R
+  role: master
+  title: 博士前期課程 1年
+  interests: [実証研究]
+
+- id: sample-19
+  name: Sさん（サンプル）
+  initial: S
+  role: master
+  title: 博士前期課程 1年
+  interests: [マルチエージェント]
+
+- id: sample-20
+  name: Tさん（サンプル）
+  initial: T
+  role: master
+  title: 博士前期課程 1年
+  interests: [品質検証]
+
+- id: sample-21
+  name: Uさん（サンプル）
+  initial: U
+  role: master
+  title: 博士前期課程 1年
+  interests: [実証研究]
+
+- id: sample-22
+  name: Vさん（サンプル）
+  initial: V
+  role: master
+  title: 博士前期課程 1年
+  interests: [マルチエージェント]
+
+- id: sample-23
+  name: Wさん（サンプル）
+  initial: W
+  role: master
+  title: 博士前期課程 1年
+  interests: [品質検証]
+
+- id: sample-24
+  name: Xさん（サンプル）
+  initial: X
+  role: master
+  title: 博士前期課程 1年
+  interests: [実証研究]
+
+- id: sample-25
+  name: Yさん（サンプル）
+  initial: Y
+  role: bachelor
+  title: 学部 4年
+  interests: [マルチエージェント]
+
+- id: sample-26
+  name: Zさん（サンプル）
+  initial: Z
+  role: bachelor
+  title: 学部 4年
+  interests: [品質検証]
+
+- id: sample-27
+  name: AAさん（サンプル）
+  initial: A
+  role: bachelor
+  title: 学部 4年
+  interests: [実証研究]
+
+- id: sample-28
+  name: ABさん（サンプル）
+  initial: A
+  role: bachelor
+  title: 学部 4年
+  interests: [マルチエージェント]

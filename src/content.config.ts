@@ -24,8 +24,6 @@ const research = defineCollection({
     summary: z.string(),
     keywords: z.array(z.string()).default([]),
     order: z.number().default(99),
-    // 詳しいページがあるとき，そのページのid（例 findings）
-    detail: z.string().optional(),
   }),
 });
 
@@ -35,6 +33,7 @@ const members = defineCollection({
   schema: z.object({
     name: z.string(),
     nameEn: z.string().optional(),
+    initial: z.string().max(2).optional(),
     role: z.enum(['faculty', 'staff', 'doctor', 'master', 'bachelor', 'alumni']),
     title: z.string(),
     interests: z.array(z.string()).default([]),
@@ -50,6 +49,8 @@ const findings = defineCollection({
     label: z.string(),
     source: z.string(),
     order: z.number().default(99),
+    // どの研究テーマの成果か（src/content/research/ のファイル名）
+    theme: z.string().optional(),
   }),
 });
 
@@ -74,6 +75,11 @@ const bibtexLoader: Loader = {
             pages: f.pages,
             doi: f.doi,
             url: f.url,
+            // keywords = {empirical, quality} のように，関係する研究テーマを書く
+            themes: (f.keywords ?? '')
+              .split(',')
+              .map((k) => k.trim())
+              .filter(Boolean),
           },
         });
         store.set({ id: entry.key, data });
@@ -99,6 +105,7 @@ const publications = defineCollection({
     pages: z.string().optional(),
     doi: z.string().optional(),
     url: z.url().optional(),
+    themes: z.array(z.string()).default([]),
   }),
 });
 

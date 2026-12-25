@@ -19,7 +19,7 @@ npm run build    # dist/ に静的ファイルを出力
 |---|---|
 | 研究室名，所属，連絡先 | `src/site.config.ts` |
 | ニュース | `src/content/news/` にMarkdownを1つ追加 |
-| 研究テーマ（3つの柱） | `src/content/research/` にMarkdownを1つ追加 |
+| 研究テーマ（3つの柱）と詳細ページ | `src/content/research/` のMarkdown．本文が詳細ページになる |
 | 成果の数字 | `src/data/findings.yaml` に1件追加 |
 | メンバー | `src/data/members.yaml` に1人分を追加 |
 | 業績 | `src/data/publications.bib` にBibTeXを追加 |
@@ -47,7 +47,9 @@ tag: 発表        # お知らせ / 発表 / 受賞 / イベント
 - めくる動作：`src/components/DeckControls.astro`
 - 背景のコミットグラフ：`src/components/HeroGraph.astro`
 
-メンバー一覧，業績一覧，ニュースの各記事は，通常の縦スクロールのページです．
+研究の詳細（`/research/<ファイル名>/`），メンバー一覧，業績一覧，ニュースの各記事は，通常の縦スクロールのページです．ページ間は横にスライドして切り替わります（`src/styles/global.css` の末尾）．
+
+業績と成果の数字は，`keywords`（BibTeX）と `theme`（findings.yaml）に研究テーマのファイル名を書くと，そのテーマの詳細ページに出ます．
 
 ## 公開までの流れ（継続的デリバリー）
 

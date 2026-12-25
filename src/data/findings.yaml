@@ -1,26 +1,30 @@
 # 「研究成果」ページに出す数字．1ブロックが1つの数字になる．
-# value：大きく出す数字，label：その意味，source：出典（短く），order：並び順
+# value：大きく出す数字，label：その意味，source：出典（短く），order：並び順，theme：研究テーマ
 
 - id: merged
   order: 1
+  theme: empirical
   value: 83.8%
   label: AIが作ったプルリクエストのうち，マージされた割合．人間は91.0%．
   source: On the Use of Agentic Coding（TOSEM）
 
 - id: lines
   order: 2
+  theme: empirical
   value: 2倍
   label: AIのプルリクエストが追加する行数．中央値はAIが48行，人間が24行．
   source: On the Use of Agentic Coding（TOSEM）
 
 - id: maintenance
   order: 3
+  theme: empirical
   value: 83%
   label: AIが生成したファイルへの保守コミットのうち，人間が行った割合．
   source: To What Extent Does Agent-generated Code Require Maintenance?（EASE 2026）
 
 - id: sessions
   order: 4
+  theme: empirical
   value: 512K
   label: 作業の過程を1ステップずつ分析した，コーディングエージェントのセッション数．
   source: Trajectories in the Wild

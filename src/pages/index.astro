@@ -9,6 +9,14 @@ import { site } from '../site.config';
 const research = await getResearch();
 const findings = await getFindings();
 const members = (await getMembers()).filter((m) => m.data.role !== 'alumni');
+const leaders = members.filter((m) => ['faculty', 'staff'].includes(m.data.role));
+const students = members.filter((m) => !['faculty', 'staff'].includes(m.data.role));
+const memberCounts = [
+  { label: '教員・職員', n: leaders.length },
+  { label: '博士後期課程', n: students.filter((m) => m.data.role === 'doctor').length },
+  { label: '博士前期課程', n: students.filter((m) => m.data.role === 'master').length },
+  { label: '学部生', n: students.filter((m) => m.data.role === 'bachelor').length },
+].filter((c) => c.n > 0);
 const publications = (await getPublications()).slice(0, 6);
 const news = (await getNews()).slice(0, 4);
 const tones = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
@@ -91,7 +99,7 @@ const labels = ['トップ', '研究', '成果', 'メンバー', '業績', 'ニ�
             </div>
             <ol class="border-b border-line">
               {
-                research.map(({ data }, i) => (
+                research.map(({ id, data }, i) => (
                   <li
                     class="theme-row grid gap-x-8 gap-y-2 px-1 py-6 md:grid-cols-[auto_1fr] md:py-7"
                     style={`--tone:${tones[i % tones.length]}; --i:${i + 1}`}
@@ -103,13 +111,16 @@ const labels = ['トップ', '研究', '成果', 'メンバー', '業績', 'ニ�
                     <div>
                       <h3 class="text-xl font-black leading-snug md:text-3xl">{data.title}</h3>
                       <p class="mt-2 max-w-[36rem] text-ink/85">{data.summary}</p>
-                      {data.detail && (
-                        <p class="mt-3">
-                          <a class="link" href={`#${data.detail}`}>
-                            これまでに分かったことを見る
+                      <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+                        <a class="link" href={`/research/${id}/`}>
+                          詳しく見る
+                        </a>
+                        {findings.some((f) => f.data.theme === id) && (
+                          <a class="link" href="#findings">
+                            成果の数字を見る
                           </a>
-                        </p>
-                      )}
+                        )}
+                      </p>
                     </div>
                   </li>
                 ))
@@ -156,46 +167,76 @@ const labels = ['トップ', '研究', '成果', 'メンバー', '業績', 'ニ�
         </div>
       </section>
 
-      <!-- 4. メンバー -->
+      <!-- 4. メンバー（人数が多くても1画面に収まるよう，学生は丸いアイコンで並べる） -->
       <section id="members" class="panel panel-veil" data-panel aria-labelledby="h-members">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
             <div data-in style="--i:0">
               <h2 id="h-members" class="deck-title" lang="en">Members</h2>
               <p class="sec-sub">メンバー</p>
-              <p class="mt-6"><a class="link" href="/members/">全員を見る</a></p>
+              <p class="mt-6 flex items-baseline gap-2">
+                <span class="stat-value" style="--tone:var(--c1)">{members.length}</span>
+                <span class="text-lg font-bold">名</span>
+              </p>
+              <dl class="mt-4 grid max-w-[16rem] grid-cols-[1fr_auto] gap-x-6 gap-y-1 text-sm">
+                {
+                  memberCounts.map((c) => (
+                    <>
+                      <dt class="text-muted">{c.label}</dt>
+                      <dd class="text-right font-mono">{c.n}</dd>
+                    </>
+                  ))
+                }
+              </dl>
+              <p class="mt-6"><a class="link" href="/members/">全員の紹介を見る</a></p>
             </div>
-            <ul class="grid gap-5 sm:grid-cols-2">
-              {
-                members.map(({ data }, i) => (
-                  <li
-                    class="rounded-2xl border border-line bg-surface/80 p-6"
-                    style={`--tone:${tones[i % tones.length]}; --i:${i + 1}`}
-                    data-in
-                  >
-                    <span
-                      aria-hidden="true"
-                      class="grid size-16 place-items-center rounded-full text-2xl font-black text-bg [background:linear-gradient(135deg,var(--tone),var(--c2))]"
+            <div class="grid gap-6">
+              <ul class="grid gap-4 sm:grid-cols-2">
+                {
+                  leaders.map(({ data }, i) => (
+                    <li
+                      class="flex items-center gap-5 rounded-2xl border border-line bg-surface/80 p-5"
+                      style={`--tone:${tones[i % tones.length]}; --i:${i + 1}`}
+                      data-in
                     >
-                      {data.name.slice(0, 1)}
-                    </span>
-                    <p class="mt-5 text-2xl font-black leading-snug">{data.name}</p>
-                    {data.nameEn && <p class="text-sm text-muted" lang="en">{data.nameEn}</p>}
-                    <p class="mt-2 text-sm text-muted">{data.title}</p>
-                    <p class="mt-1 text-sm text-ink/85">{data.interests.join('，')}</p>
-                  </li>
-                ))
-              }
-              <li
-                class="grid content-center rounded-2xl border border-dashed border-line p-6"
-                style={`--i:${members.length + 1}`}
-                data-in
-              >
-                <p class="text-xl font-black leading-snug">学生を募集しています</p>
-                <p class="mt-2 text-sm text-ink/80">新しい研究室です．立ち上げから一緒に研究する人を探しています．</p>
-                <p class="mt-4"><a class="link" href="#join">進学・見学について</a></p>
-              </li>
-            </ul>
+                      <span
+                        aria-hidden="true"
+                        class="grid size-16 shrink-0 place-items-center rounded-full text-2xl font-black text-bg [background:linear-gradient(135deg,var(--tone),var(--c2))]"
+                      >
+                        {data.initial ?? data.name.slice(0, 1)}
+                      </span>
+                      <div class="min-w-0">
+                        <p class="text-xl font-black leading-snug">{data.name}</p>
+                        <p class="text-sm text-muted">{data.title}</p>
+                        <p class="mt-1 text-sm text-ink/85">{data.interests.join('，')}</p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ul>
+              <ul class="flex flex-wrap gap-2.5" aria-label="学生" data-in style={`--i:${leaders.length + 1}`}>
+                {
+                  students.map(({ data }, i) => (
+                    <li
+                      title={`${data.name}（${data.title}）`}
+                      class="grid size-12 place-items-center rounded-full border border-line bg-surface text-sm font-black text-[var(--tone)] transition-transform hover:-translate-y-1 hover:border-[var(--tone)]"
+                      style={`--tone:${tones[i % tones.length]}`}
+                    >
+                      <span aria-hidden="true">{data.initial ?? data.name.slice(0, 1)}</span>
+                      <span class="sr-only">{data.name}</span>
+                    </li>
+                  ))
+                }
+                <li>
+                  <a
+                    href="#join"
+                    class="grid h-12 place-items-center rounded-full border border-dashed border-line px-5 text-sm font-bold no-underline transition-colors hover:border-c1 hover:text-c1"
+                  >
+                    学生を募集しています
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
