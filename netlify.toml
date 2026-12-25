@@ -1,0 +1,16 @@
+# Netlifyはステージング専用．本番は大学VM（.github/workflows/deploy.yml）．
+# - プルリクエストごとに Deploy Preview が作られる
+# - mainブランチの最新版が，Netlifyのサイト本体（＝常設のステージング）に出る
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# ステージングが検索結果に出ないようにする
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

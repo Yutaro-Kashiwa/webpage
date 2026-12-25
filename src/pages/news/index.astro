@@ -1,0 +1,16 @@
+---
+import NewsLog from '../../components/NewsLog.astro';
+import Base from '../../layouts/Base.astro';
+import { getNews } from '../../lib/content';
+
+const news = await getNews();
+---
+
+<Base title="ニュース">
+  <div class="wrap pt-12 md:pt-16">
+    <div class="rail grid gap-8">
+      <h1 class="commit-heading">ニュース</h1>
+      <NewsLog entries={news} />
+    </div>
+  </div>
+</Base>

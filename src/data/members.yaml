@@ -1,0 +1,33 @@
+# 1人につき1ブロック．idは半角英数字で重複しないようにする．
+# role: faculty（教員） / staff（職員） / doctor（博士） / master（修士） / bachelor（学部） / alumni（卒業生）
+
+- id: faculty-1
+  name: 教員 氏名
+  nameEn: Faculty Name
+  role: faculty
+  title: 准教授
+  interests: [ソフトウェア進化, コードレビュー]
+
+- id: doctor-1
+  name: 博士 一郎
+  role: doctor
+  title: 博士後期課程 1年
+  interests: [リファクタリング]
+
+- id: master-1
+  name: 修士 花子
+  role: master
+  title: 博士前期課程 2年
+  interests: [テスト自動化]
+
+- id: master-2
+  name: 修士 次郎
+  role: master
+  title: 博士前期課程 1年
+  interests: [AI開発支援]
+
+- id: master-3
+  name: 修士 三奈
+  role: master
+  title: 博士前期課程 1年
+  interests: [開発履歴の分析]

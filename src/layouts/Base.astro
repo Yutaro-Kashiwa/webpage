@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import { nav, site } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title}｜${site.name}` : `${site.name}｜${site.affiliation}`;
+
+// Netlifyでビルドされたときだけ「ステージング」の帯を出す
+const isStaging = Boolean(process.env.NETLIFY);
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {isStaging && <meta name="robots" content="noindex" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Zen+Old+Mincho:wght@700;900&display=swap"
+    />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-3 focus:py-2"
+    >
+      本文へ移動
+    </a>
+
+    {
+      isStaging && (
+        <p class="bg-del-bg py-1 text-center text-sm text-del">
+          ステージング環境です．公開前の内容が含まれます．
+        </p>
+      )
+    }
+
+    <header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
+      <div class="wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-3">
+        <a href="/" class="font-display text-lg font-bold no-underline">{site.name}</a>
+        <nav aria-label="メインメニュー">
+          <ul class="flex flex-wrap gap-x-5 text-sm">
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={item.href} class="no-underline hover:text-branch hover:underline">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-line">
+      <div class="wrap grid gap-6 py-10 text-sm text-muted md:grid-cols-[1fr_auto]">
+        <div>
+          <p class="font-display text-base font-bold text-ink">{site.name}</p>
+          <p>{site.affiliation}</p>
+          <p>{site.address}</p>
+        </div>
+        <div class="md:text-right">
+          <p>{site.email}</p>
+          <p><a class="link" href={site.github}>GitHub</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

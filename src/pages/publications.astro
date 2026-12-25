@@ -1,0 +1,17 @@
+---
+import PublicationList from '../components/PublicationList.astro';
+import Base from '../layouts/Base.astro';
+import { getPublications } from '../lib/content';
+
+const publications = await getPublications();
+---
+
+<Base title="業績">
+  <div class="wrap pt-12 md:pt-16">
+    <div class="rail grid gap-8">
+      <h1 class="commit-heading">業績</h1>
+      <p class="text-sm text-muted">全{publications.length}件</p>
+      <PublicationList entries={publications} />
+    </div>
+  </div>
+</Base>

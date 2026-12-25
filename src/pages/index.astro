@@ -1,0 +1,114 @@
+---
+import MemberGrid from '../components/MemberGrid.astro';
+import NewsLog from '../components/NewsLog.astro';
+import PublicationList from '../components/PublicationList.astro';
+import Base from '../layouts/Base.astro';
+import { getMembers, getNews, getPublications, getResearch } from '../lib/content';
+import { site } from '../site.config';
+
+const research = await getResearch();
+const members = (await getMembers()).filter((m) => m.data.role !== 'alumni');
+const publications = (await getPublications()).slice(0, 5);
+const news = (await getNews()).slice(0, 5);
+---
+
+<Base>
+  <section class="wrap pb-16 pt-12 md:pb-24 md:pt-20">
+    <p class="mb-6 text-sm text-muted">{site.affiliation}</p>
+    <h1 class="diff">
+      <span class="diff-line diff-del">
+        <span class="sign" aria-hidden="true">−</span>
+        <del>ソフトウェアは，完成したら終わり．</del>
+      </span>
+      <span class="diff-line diff-add">
+        <span class="sign" aria-hidden="true">+</span>
+        <ins>ソフトウェアは，直され続けて育つ．</ins>
+      </span>
+    </h1>
+    <div class="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+      <p class="max-w-[38rem] text-lg">
+        {site.name}は，{site.description}
+      </p>
+      <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a class="btn" href="#research">研究内容を見る</a>
+        <a class="link" href="#join">進学・見学を相談する</a>
+      </p>
+    </div>
+    {
+      site.isSample && (
+        <p class="mt-8 text-sm text-muted">
+          このサイトは試作です．研究室名，メンバー，業績，ニュースは仮の内容です．
+        </p>
+      )
+    }
+  </section>
+
+  <div class="wrap">
+    <div class="rail grid gap-20 pb-4 md:gap-28">
+      <section id="research" aria-labelledby="h-research">
+        <h2 id="h-research" class="commit-heading">研究</h2>
+        <ul class="mt-8 border-t border-line">
+          {
+            research.map(({ data }) => (
+              <li class="grid gap-x-10 gap-y-3 border-b border-line py-8 md:grid-cols-[2fr_3fr]">
+                <h3 class="font-display text-xl font-bold leading-snug">{data.title}</h3>
+                <div>
+                  <p class="max-w-[36rem]">{data.summary}</p>
+                  <p class="mt-3 text-sm text-muted">{data.keywords.join('，')}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="members" aria-labelledby="h-members">
+        <h2 id="h-members" class="commit-heading">メンバー</h2>
+        <div class="mt-8">
+          <MemberGrid entries={members} />
+        </div>
+        <p class="mt-8"><a class="link" href="/members/">卒業生を含む全員を見る</a></p>
+      </section>
+
+      <section id="publications" aria-labelledby="h-publications">
+        <h2 id="h-publications" class="commit-heading">業績</h2>
+        <div class="mt-8">
+          <PublicationList entries={publications} />
+        </div>
+        <p class="mt-8"><a class="link" href="/publications/">すべての業績を見る</a></p>
+      </section>
+
+      <section id="news" aria-labelledby="h-news">
+        <h2 id="h-news" class="commit-heading">ニュース</h2>
+        <div class="mt-8">
+          <NewsLog entries={news} />
+        </div>
+        <p class="mt-8"><a class="link" href="/news/">過去のニュースを見る</a></p>
+      </section>
+
+      <section id="join" aria-labelledby="h-join">
+        <h2 id="h-join" class="commit-heading">進学・見学</h2>
+        <div class="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-[3fr_2fr]">
+          <div class="max-w-[38rem]">
+            <p>
+              開発の現場で起きていることを，データで確かめたい人を歓迎します．プログラミングの経験は入学時点で問いません．配属後に，実際のオープンソースプロジェクトを読みながら身につけます．
+            </p>
+            <p class="mt-4">
+              見学は随時受け付けています．希望日と，関心のある研究テーマをメールで知らせてください．
+            </p>
+          </div>
+          <dl class="grid content-start gap-4 border-t border-line pt-6 text-sm md:border-l md:border-t-0 md:pl-10 md:pt-0">
+            <div>
+              <dt class="text-muted">連絡先</dt>
+              <dd class="font-mono text-base">{site.email}</dd>
+            </div>
+            <div>
+              <dt class="text-muted">場所</dt>
+              <dd>{site.address}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

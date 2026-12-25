@@ -1,0 +1,86 @@
+name: Deploy to production
+
+# mainに入った変更を，大学VMへ自動で配備する．
+#
+# 必要な設定（GitHubの Settings → Environments → production）
+#   Variables: SITE_URL            例 https://lab.example.ac.jp
+#   Secrets:   DEPLOY_HOST         VMのホスト名
+#              DEPLOY_USER         配備用ユーザー
+#              DEPLOY_PATH         配備先ディレクトリ 例 /var/www/lab
+#              DEPLOY_SSH_KEY      配備用の秘密鍵
+#              DEPLOY_KNOWN_HOSTS  `ssh-keyscan <host>` の出力
+#
+# VM側の配置
+#   $DEPLOY_PATH/releases/<コミットID>/   各回のビルド結果
+#   $DEPLOY_PATH/current                 公開中のリリースへのシンボリックリンク
+#   Webサーバのドキュメントルートを $DEPLOY_PATH/current に向ける．
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 14
+
+  deploy:
+    needs: build
+    # 学外から届かないVMでは，VM上にセルフホストランナーを置き，ここを self-hosted に変える
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+
+      - name: SSHの準備
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: 新しいリリースを送る
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key "$TARGET" "mkdir -p '$DEPLOY_PATH/releases/$GITHUB_SHA'"
+          rsync -az --delete -e "ssh -i ~/.ssh/deploy_key" \
+            dist/ "$TARGET:$DEPLOY_PATH/releases/$GITHUB_SHA/"
+
+      - name: 公開先を切り替え，古いリリースを5世代残して消す
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key "$TARGET" "
+            set -e
+            cd '$DEPLOY_PATH'
+            ln -sfn 'releases/$GITHUB_SHA' current.tmp
+            mv -T current.tmp current
+            ls -1dt releases/*/ | tail -n +6 | xargs -r rm -rf --
+          "

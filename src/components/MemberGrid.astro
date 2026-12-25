@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entries: CollectionEntry<'members'>[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    entries.map(({ data }) => (
+      <li class="flex gap-4">
+        <span
+          aria-hidden="true"
+          class="grid size-14 shrink-0 place-items-center bg-surface font-display text-xl font-bold text-branch ring-1 ring-line"
+        >
+          {data.name.slice(0, 1)}
+        </span>
+        <div class="min-w-0">
+          <p class="font-medium leading-snug">
+            {data.url ? <a class="link" href={data.url}>{data.name}</a> : data.name}
+          </p>
+          <p class="text-sm text-muted">{data.title}</p>
+          {data.interests.length > 0 && (
+            <p class="mt-1 text-sm leading-relaxed">{data.interests.join('，')}</p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,238 @@
+@import 'tailwindcss';
+
+/*
+  デザインの決めごと
+  - 題材：ソフトウェアの変更履歴．差分（diff）の赤と緑，ブランチの青だけを色として使う．
+  - 書体：見出しは Zen Old Mincho，本文は IBM Plex Sans JP．
+          IBM Plex Mono は差分記号と日付だけに使う．
+  - 配置：左揃え．ページ左端に1本の「ブランチ線」が通り，各セクションがその上のコミットになる．
+  - 目立たせるのはヒーローの差分だけ．ほかは罫線と余白で静かに組む．
+*/
+
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #141b2d;
+  --muted: #566076;
+  --line: #d3d9e3;
+  --branch: #2e55c7;
+  --add: #17734a;
+  --add-bg: #dcf2e5;
+  --del: #b23542;
+  --del-bg: #fae2e4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1420;
+    --surface: #171d2c;
+    --ink: #e6eaf2;
+    --muted: #9aa4b8;
+    --line: #2b3347;
+    --branch: #8fa9ff;
+    --add: #62d49c;
+    --add-bg: #12301f;
+    --del: #f0919a;
+    --del-bg: #381a1f;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-branch: var(--branch);
+  --color-add: var(--add);
+  --color-add-bg: var(--add-bg);
+  --color-del: var(--del);
+  --color-del-bg: var(--del-bg);
+
+  --font-display: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --font-sans: 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.85;
+    font-feature-settings: 'palt';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--branch);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 68rem);
+    margin-inline: auto;
+  }
+
+  /* ヒーローの差分 */
+  .diff {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.5rem, 0.9rem + 3vw, 3.25rem);
+    line-height: 1.35;
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+  }
+
+  .diff-line {
+    display: grid;
+    grid-template-columns: 1.4em 1fr;
+    padding: 0.28em 0.5em 0.28em 0;
+  }
+
+  .diff-line > .sign {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-align: center;
+    user-select: none;
+  }
+
+  .diff-del {
+    background: var(--del-bg);
+    color: var(--del);
+  }
+
+  .diff-del del {
+    text-decoration-thickness: 0.06em;
+  }
+
+  .diff-add {
+    background: var(--add-bg);
+    color: var(--add);
+  }
+
+  .diff-add ins {
+    text-decoration: none;
+  }
+
+  /* ページを通るブランチ線 */
+  .rail {
+    --rail-x: 0.4rem;
+    --rail-pad: 2.25rem;
+    position: relative;
+    padding-left: var(--rail-pad);
+  }
+
+  .rail::before {
+    content: '';
+    position: absolute;
+    left: var(--rail-x);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--branch);
+  }
+
+  @media (min-width: 48rem) {
+    .rail {
+      --rail-x: 0.6rem;
+      --rail-pad: 4rem;
+    }
+  }
+
+  /* セクション見出し＝コミット */
+  .commit-heading {
+    position: relative;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+    line-height: 1.4;
+  }
+
+  .commit-heading::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail-x) - var(--rail-pad) - 6px);
+    top: 0.5em;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--branch);
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+
+  /* ニュース1件＝小さなコミット */
+  .commit-item {
+    position: relative;
+  }
+
+  .commit-item::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail-x) - var(--rail-pad) - 4px);
+    top: 1.55rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--branch);
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 500;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--branch);
+  }
+
+  .link {
+    color: var(--branch);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .prose p + p {
+    margin-top: 1.2em;
+  }
+
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+}

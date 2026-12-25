@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entries: CollectionEntry<'publications'>[];
+}
+
+const { entries } = Astro.props;
+
+// 年ごとにまとめ，新しい年から並べる
+const byYear = new Map<number, CollectionEntry<'publications'>[]>();
+for (const entry of entries) {
+  const list = byYear.get(entry.data.year) ?? [];
+  list.push(entry);
+  byYear.set(entry.data.year, list);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+
+<div class="border-t border-line">
+  {
+    years.map((year) => (
+      <section class="grid gap-x-6 border-b border-line py-6 md:grid-cols-[7rem_1fr]">
+        <h3 class="font-mono text-sm text-muted md:pt-1">{year}</h3>
+        <ul class="grid gap-5">
+          {byYear.get(year)!.map(({ data }) => (
+            <li class="max-w-[46rem]">
+              <p class="font-medium leading-snug">
+                {data.url || data.doi ? (
+                  <a class="link" href={data.url ?? `https://doi.org/${data.doi}`}>
+                    {data.title}
+                  </a>
+                ) : (
+                  data.title
+                )}
+              </p>
+              <p class="text-sm text-muted">{data.authors.join(', ')}</p>
+              <p class="text-sm">
+                {data.venue}
+                {data.pages && `, pp. ${data.pages.replace('--', '–')}`}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

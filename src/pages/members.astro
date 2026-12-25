@@ -1,0 +1,32 @@
+---
+import MemberGrid from '../components/MemberGrid.astro';
+import Base from '../layouts/Base.astro';
+import { getMembers } from '../lib/content';
+
+const members = await getMembers();
+const groups = [
+  { label: '教員・職員', roles: ['faculty', 'staff'] },
+  { label: '博士後期課程', roles: ['doctor'] },
+  { label: '博士前期課程', roles: ['master'] },
+  { label: '学部生', roles: ['bachelor'] },
+  { label: '卒業生', roles: ['alumni'] },
+]
+  .map((g) => ({ ...g, entries: members.filter((m) => g.roles.includes(m.data.role)) }))
+  .filter((g) => g.entries.length > 0);
+---
+
+<Base title="メンバー">
+  <div class="wrap pt-12 md:pt-16">
+    <div class="rail grid gap-16">
+      <h1 class="commit-heading">メンバー</h1>
+      {
+        groups.map((group) => (
+          <section>
+            <h2 class="mb-6 border-b border-line pb-2 font-display text-xl font-bold">{group.label}</h2>
+            <MemberGrid entries={group.entries} />
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>
