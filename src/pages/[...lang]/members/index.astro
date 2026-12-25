@@ -1,0 +1,44 @@
+---
+import MemberGrid from '../../../components/MemberGrid.astro';
+import { getLang, href, langParams, ui } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { getMembers } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return langParams.map((params) => ({ params }));
+}
+
+const lang = getLang(Astro.params.lang);
+const t = ui[lang];
+const members = await getMembers();
+const groups = [
+  { label: t.roles.faculty, roles: ['faculty', 'staff'], compact: false },
+  { label: t.roles.doctor, roles: ['doctor'], compact: true },
+  { label: t.roles.master, roles: ['master'], compact: true },
+  { label: t.roles.bachelor, roles: ['bachelor'], compact: true },
+  { label: t.roles.alumni, roles: ['alumni'], compact: true },
+]
+  .map((g) => ({ ...g, entries: members.filter((m) => g.roles.includes(m.data.role)) }))
+  .filter((g) => g.entries.length > 0);
+const current = members.filter((m) => m.data.role !== 'alumni').length;
+---
+
+<Base lang={lang} title={t.nav.members} sheet={{ back: `${href(lang, '/')}#members`, label: t.nav.members }}>
+  <div class="wrap pt-12 md:pt-16">
+    <h1 class="commit-heading" lang="en">Members</h1>
+    <p class="sec-sub">{t.currentMembers(current)}</p>
+    <div class="mt-12 grid gap-14">
+      {
+        groups.map((group) => (
+          <section>
+            <h2 class="mb-5 flex items-baseline gap-3 border-b border-line pb-2 text-xl font-black">
+              {group.label}
+              <span class="font-mono text-sm font-normal text-muted">{t.count(group.entries.length)}</span>
+            </h2>
+            <MemberGrid entries={group.entries} compact={group.compact} lang={lang} />
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>

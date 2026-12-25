@@ -18,14 +18,29 @@ npm run build    # dist/ に静的ファイルを出力
 | 更新したいもの | 触るファイル |
 |---|---|
 | 研究室名，所属，連絡先 | `src/site.config.ts` |
+| 画面の文言（日本語と英語） | `src/i18n.ts` |
 | ニュース | `src/content/news/` にMarkdownを1つ追加 |
 | 研究テーマ（3つの柱）と詳細ページ | `src/content/research/` のMarkdown．本文が詳細ページになる |
 | 成果の数字 | `src/data/findings.yaml` に1件追加 |
-| メンバー | `src/data/members.yaml` に1人分を追加 |
+| メンバー | `src/data/members.yaml` に1人分を追加．顔写真は `src/assets/members/` に置く |
 | 業績 | `src/data/publications.bib` にBibTeXを追加 |
 | 色，書体 | `src/styles/global.css` の冒頭 |
 
 項目の書き忘れや型の間違いは，`npm run check` と `npm run build` がエラーにします．入力できる項目は `src/content.config.ts` に定義してあります．
+
+メンバーの例：
+
+```yaml
+- id: yamada
+  name: 山田 太郎
+  role: master            # faculty / staff / doctor / master / bachelor / alumni
+  title: 博士前期課程 1年
+  photo: ../assets/members/yamada.jpg
+  interests: [品質検証]
+  bio: 短いプロフィールを2〜3文で書く．
+```
+
+顔写真は縦長（4:5，幅600px以上）で，顔が中央やや上に来るものが合います．元の写真が大きくても，ビルド時に表示サイズへ縮小してWebPに変換します．`photo` を省略すると頭文字のアイコンになります．`sample-1.jpg` から `sample-6.jpg` は表示確認用のダミーです．
 
 ニュースの例：
 
@@ -39,15 +54,41 @@ tag: 発表        # お知らせ / 発表 / 受賞 / イベント
 本文をここに書く．
 ```
 
-## トップページの構成
+## サイトの構成
+
+### メインページ（1画面ずつ横にめくる）
 
 トップページは，縦に長くスクロールするのではなく，1画面ずつ横にめくる作りです．ホイール，トラックパッド，← → キー，スワイプ，下部のボタン，メニューのどれでもめくれます．各ページには `#research` のようなURLが付きます．
 
-- ページの中身と並び：`src/pages/index.astro`（`<section ... data-panel>` が1ページ．`labels` の並びも合わせて直す）
+- ページの中身と並び：`src/pages/[...lang]/index.astro`（`<section ... data-panel>` が1ページ）
 - めくる動作：`src/components/DeckControls.astro`
 - 背景のコミットグラフ：`src/components/HeroGraph.astro`
 
-研究の詳細（`/research/<ファイル名>/`），メンバー一覧，業績一覧，ニュースの各記事は，通常の縦スクロールのページです．ページ間は横にスライドして切り替わります（`src/styles/global.css` の末尾）．
+### 別のページ（手前に浮き出るシート）
+
+研究の詳細，メンバー一覧，メンバー個人，業績一覧，ニュースは，メインページの上に「シート」として浮き出て開きます．×ボタン，Escキー，シートの外側，ブラウザの「戻る」で閉じ，メインページの元の位置に戻ります．
+
+- メインページから開くとき：`src/components/SheetOverlay.astro` が中身だけ読み込んで重ねる
+- URLを直接開いたとき：`src/layouts/Base.astro` が同じ見た目のシートを単独で表示する（×でメインページへ移る）
+
+### メンバー
+
+メインページでは，写真にマウスを乗せると短いプロフィールが出て，クリックすると個人のページが開きます．個人のページには，`nameEn` と業績の著者名が一致する論文が自動で並びます．
+
+### 日本語と英語
+
+日本語は `/`，英語は `/en/` から始まるURLです．右上のボタンで，同じページのもう一方の言語に切り替わります．
+
+- 画面の決まった文言：`src/i18n.ts` の `ui` に日本語と英語を並べて書く
+- 研究室名，所属，住所など：`src/site.config.ts`
+- 内容の英語：各データの `…En` という項目（`titleEn`，`summaryEn`，`bioEn`，`labelEn` など）
+- 研究の詳細とニュースの英語の本文：`src/content/research-en/`，`src/content/news-en/` に，日本語版と同じファイル名で置く
+
+英語が未入力の項目は，日本語がそのまま出ます．
+
+### 配色
+
+`src/styles/global.css` の冒頭に，配色の候補が4つ（ライト，ブロンズ，グラファイト，ネオン）入っています．`site.isSample` が true の間は，メインページ下部のボタンで切り替えて見比べられます．採用する配色が決まったら，その値を `:root` に移して，ほかの候補とボタンを消します．
 
 業績と成果の数字は，`keywords`（BibTeX）と `theme`（findings.yaml）に研究テーマのファイル名を書くと，そのテーマの詳細ページに出ます．
 

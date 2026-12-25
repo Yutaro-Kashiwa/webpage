@@ -1,0 +1,120 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import PublicationList from '../../../components/PublicationList.astro';
+import { getLang, href, langParams, pick, ui } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { getFindings, getPublications, getResearch, researchView } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const research = await getCollection('research');
+  return langParams.flatMap(({ lang }) => research.map((entry) => ({ params: { lang, id: entry.id } })));
+}
+
+const lang = getLang(Astro.params.lang);
+const t = ui[lang];
+const all = await getResearch();
+const index = all.findIndex((r) => r.id === Astro.params.id);
+const entry = all[index];
+const r = researchView(entry.data, lang);
+
+// 英語版の本文があればそれを，なければ日本語の本文を出す
+const english = lang === 'en' ? await getEntry('researchEn', entry.id) : undefined;
+const { Content } = await render(english ?? entry);
+
+const tones = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
+const circled = ['①', '②', '③', '④', '⑤', '⑥'];
+const tone = tones[index % tones.length];
+
+const findings = (await getFindings()).filter((f) => f.data.theme === entry.id);
+const papers = (await getPublications()).filter((p) => p.data.themes.includes(entry.id));
+const prev = all[index - 1];
+const next = all[index + 1];
+const card = 'rounded-2xl border border-line bg-surface p-6 no-underline transition-colors hover:border-c1';
+---
+
+<Base
+  lang={lang}
+  title={r.title}
+  description={r.summary}
+  sheet={{ back: `${href(lang, '/')}#research`, label: `${t.nav.research} ${index + 1} / ${all.length}` }}
+>
+  <article style={`--tone:${tone}`}>
+    <header class="relative isolate overflow-hidden border-b border-line">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 opacity-40 [background:radial-gradient(50rem_24rem_at_10%_0%,color-mix(in_srgb,var(--tone)_40%,transparent),transparent)]"
+      >
+      </div>
+      <div class="wrap pb-14 pt-12 md:pb-20 md:pt-16">
+        <p class="flex items-center gap-3 font-medium text-[var(--tone)]">
+          <span class="font-display text-3xl leading-none" aria-hidden="true">{circled[index]}</span>
+          {t.line} {index + 1} / {all.length}
+        </p>
+        <h1 class="mt-4 max-w-[52rem] text-4xl font-black leading-tight md:text-6xl md:leading-[1.15]">{r.title}</h1>
+        <p class="mt-6 max-w-[42rem] text-lg text-ink/85 md:text-xl md:leading-relaxed">{r.summary}</p>
+        <ul class="mt-6 flex flex-wrap gap-2 text-sm">
+          {r.keywords.map((k) => <li class="rounded-full border border-line px-3 py-0.5 text-muted">{k}</li>)}
+        </ul>
+      </div>
+    </header>
+
+    {
+      findings.length > 0 && (
+        <section class="wrap pt-14" aria-label={t.results}>
+          <ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {findings.map(({ data }, i) => (
+              <li class="border-t border-line pt-5" style={`--tone:${tones[i % tones.length]}`}>
+                <p class="stat-value">{pick(lang, data.value, data.valueEn)}</p>
+                <p class="mt-4 leading-relaxed">{pick(lang, data.label, data.labelEn)}</p>
+                <p class="mt-2 text-sm leading-snug text-muted" lang="en">
+                  {data.source}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="wrap pt-14">
+      <div class="prose max-w-[44rem]">
+        <Content />
+      </div>
+    </div>
+
+    {
+      papers.length > 0 && (
+        <section class="wrap pt-20">
+          <h2 class="mb-6 text-2xl font-black">{t.themePapers}</h2>
+          <PublicationList entries={papers} lang={lang} />
+        </section>
+      )
+    }
+
+    <nav class="wrap grid gap-4 pt-20 sm:grid-cols-2" aria-label={t.otherThemes}>
+      {
+        prev ? (
+          <a href={href(lang, `/research/${prev.id}/`)} class={card}>
+            <span class="text-sm text-muted">{t.prevTheme}</span>
+            <span class="mt-1 block text-xl font-black leading-snug">{researchView(prev.data, lang).title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a href={href(lang, `/research/${next.id}/`)} class:list={[card, 'sm:text-right']}>
+            <span class="text-sm text-muted">{t.nextTheme}</span>
+            <span class="mt-1 block text-xl font-black leading-snug">{researchView(next.data, lang).title}</span>
+          </a>
+        ) : (
+          <a href={`${href(lang, '/')}#members`} class:list={[card, 'sm:text-right']}>
+            <span class="text-sm text-muted">{t.next}</span>
+            <span class="mt-1 block text-xl font-black leading-snug">{t.seeMembers}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>

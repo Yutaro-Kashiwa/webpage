@@ -4,15 +4,31 @@
 // ページをめくると，window.labGraph.to(番号) でグラフが一気に流れる．
 ---
 
-<canvas id="hero-graph" class="fixed inset-0 size-full" aria-hidden="true"></canvas>
+<canvas id="hero-graph" class="fixed inset-0 z-0 size-full" aria-hidden="true"></canvas>
 
 <script is:inline>
   (() => {
     const canvas = document.getElementById('hero-graph');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const css = getComputedStyle(document.documentElement);
-    const colors = ['--c1', '--c2', '--c3'].map((v) => css.getPropertyValue(v).trim());
+    // 色と濃さは，テーマのCSS変数から読む（配色を切り替えたら読み直す）
+    let colors = [];
+    let theme = {};
+    function readTheme() {
+      const css = getComputedStyle(document.documentElement);
+      const v = (name) => css.getPropertyValue(name).trim();
+      colors = ['--c1', '--c2', '--c3'].map(v);
+      const mono = v('--graph-mono');
+      theme = {
+        mono: mono && mono !== 'none' ? mono : null,
+        line: parseFloat(v('--graph-line')) || 0.5,
+        halo: parseFloat(v('--graph-halo')) || 0,
+        pulse: parseFloat(v('--graph-pulse')) || 0.4,
+        bg: v('--bg'),
+        accent: v('--c1'),
+      };
+    }
+    readTheme();
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // 乱数は種を固定し，毎回同じ形にする
@@ -25,7 +41,7 @@
 
     // 幹（中央の1本）と，そこから分かれて戻る枝を作る
     const mid = Math.floor(LANES / 2);
-    const branches = [{ lane: mid, parent: mid, x0: 0, x1: WORLD, color: colors[0], trunk: true }];
+    const branches = [{ lane: mid, parent: mid, x0: 0, x1: WORLD, ci: 0, trunk: true }];
     for (let i = 0; i < 30; i++) {
       const parent = i < 16 ? mid : branches[1 + Math.floor(rnd() * 14)].lane;
       const dir = rnd() < 0.5 ? -1 : 1;
@@ -33,7 +49,7 @@
       if (lane === parent) continue;
       const x0 = rnd() * (WORLD - 700);
       const x1 = x0 + 320 + rnd() * 380;
-      branches.push({ lane, parent, x0, x1, color: colors[Math.floor(rnd() * 3)] });
+      branches.push({ lane, parent, x0, x1, ci: Math.floor(rnd() * 3) });
     }
     for (const b of branches) {
       b.commits = [];
@@ -90,6 +106,10 @@
     let shift = 0;
     let shiftTarget = 0;
     window.labGraph = {
+      refresh() {
+        readTheme();
+        if (reduce) draw(40000);
+      },
       to(i) {
         shiftTarget = i * 560;
         if (reduce) {
@@ -106,42 +126,48 @@
       for (let ox = -scroll; ox < w; ox += WORLD) {
         for (const b of branches) {
           if (ox + b.x1 < -20 || ox + b.x0 > w + 20) continue;
-          // 線：太く淡い光の上に，細い芯を重ねる
+          const color = theme.mono ?? colors[b.ci];
+          const pulseColor = theme.mono ? theme.accent : colors[b.ci];
+
+          // 線：（テーマによっては）太く淡い光の上に，細い芯を重ねる
           path(b, ox);
-          ctx.strokeStyle = b.color;
-          ctx.globalAlpha = 0.12;
-          ctx.lineWidth = 7;
-          ctx.stroke();
-          ctx.globalAlpha = 0.75;
-          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = color;
+          if (theme.halo > 0) {
+            ctx.globalAlpha = theme.halo;
+            ctx.lineWidth = 7;
+            ctx.stroke();
+          }
+          ctx.globalAlpha = theme.line;
+          ctx.lineWidth = 1.4;
           ctx.stroke();
 
           // コミット
-          ctx.globalAlpha = 1;
           const yl = laneY(b.lane);
           for (const cx of b.commits) {
             ctx.beginPath();
-            ctx.arc(ox + cx, yl, 4.2, 0, Math.PI * 2);
-            ctx.fillStyle = '#060913';
+            ctx.arc(ox + cx, yl, 4, 0, Math.PI * 2);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = theme.bg;
             ctx.fill();
-            ctx.lineWidth = 1.8;
-            ctx.strokeStyle = b.color;
+            ctx.globalAlpha = Math.min(1, theme.line * 1.8);
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = color;
             ctx.stroke();
           }
 
           // 枝を走る光
           const t = (b.phase + (time / 1000) * b.speed) % 1;
           const [px, py] = pointAt(b, t);
-          const glow = ctx.createRadialGradient(ox + px, py, 0, ox + px, py, 22);
-          glow.addColorStop(0, b.color);
+          const glow = ctx.createRadialGradient(ox + px, py, 0, ox + px, py, 20);
+          glow.addColorStop(0, pulseColor);
           glow.addColorStop(1, 'transparent');
-          ctx.globalAlpha = 0.55;
+          ctx.globalAlpha = theme.pulse;
           ctx.fillStyle = glow;
-          ctx.fillRect(ox + px - 22, py - 22, 44, 44);
+          ctx.fillRect(ox + px - 20, py - 20, 40, 40);
           ctx.globalAlpha = 1;
           ctx.beginPath();
           ctx.arc(ox + px, py, 2.6, 0, Math.PI * 2);
-          ctx.fillStyle = '#fff';
+          ctx.fillStyle = pulseColor;
           ctx.fill();
         }
       }

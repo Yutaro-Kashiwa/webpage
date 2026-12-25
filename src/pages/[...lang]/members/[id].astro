@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import MemberPhoto from '../../../components/MemberPhoto.astro';
+import PublicationList from '../../../components/PublicationList.astro';
+import { getLang, href, langParams, ui } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { getMembers, getPublications, isAuthor, memberView } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const members = await getCollection('members');
+  return langParams.flatMap(({ lang }) => members.map((m) => ({ params: { lang, id: m.id } })));
+}
+
+const lang = getLang(Astro.params.lang);
+const t = ui[lang];
+const all = await getMembers();
+const index = all.findIndex((m) => m.id === Astro.params.id);
+const { id, data } = all[index];
+const m = memberView(data, lang);
+const papers = (await getPublications()).filter((p) => isAuthor(data.nameEn, p.data.authors));
+const prev = all[index - 1];
+const next = all[index + 1];
+const card = 'rounded-2xl border border-line bg-surface p-5 no-underline transition-colors hover:border-c1';
+---
+
+<Base lang={lang} title={m.name} description={m.bio} sheet={{ back: `${href(lang, '/')}#members`, label: t.nav.members }}>
+  <article class="wrap pt-12 md:pt-16">
+    <p><a class="link" href={href(lang, '/members/')}>{t.memberList}</a></p>
+
+    <div class="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-[auto_1fr] md:items-end">
+      <div class="w-48 md:w-72" style={`view-transition-name:m-${id}`}>
+        <MemberPhoto member={data} width={288} class="aspect-[4/5] h-auto w-full rounded-2xl border border-line" />
+      </div>
+      <div class="min-w-0">
+        <p class="font-medium text-c1">{t.roleOf[data.role]}</p>
+        <h1 class="mt-2 text-4xl font-black leading-tight md:text-6xl">{m.name}</h1>
+        {m.subName && <p class="mt-2 text-lg text-muted">{m.subName}</p>}
+        <p class="mt-5 text-lg">{m.title}</p>
+        {
+          m.interests.length > 0 && (
+            <ul class="mt-4 flex flex-wrap gap-2 text-sm">
+              {m.interests.map((k) => <li class="rounded-full border border-line px-3 py-0.5 text-muted">{k}</li>)}
+            </ul>
+          )
+        }
+        {data.url && <p class="mt-5"><a class="link" href={data.url}>{t.website}</a></p>}
+      </div>
+    </div>
+
+    <section class="mt-14 max-w-[44rem]">
+      <h2 class="mb-4 text-2xl font-black">{t.profile}</h2>
+      <p class="text-ink/85">{m.bio ?? t.bioEmpty}</p>
+    </section>
+
+    {
+      papers.length > 0 && (
+        <section class="mt-16">
+          <h2 class="mb-6 text-2xl font-black">{t.papers}</h2>
+          <PublicationList entries={papers} lang={lang} />
+        </section>
+      )
+    }
+
+    <nav class="mt-20 grid gap-4 sm:grid-cols-2" aria-label={t.otherMembers}>
+      {
+        prev ? (
+          <a href={href(lang, `/members/${prev.id}/`)} class={card}>
+            <span class="text-sm text-muted">{t.prevMember}</span>
+            <span class="mt-1 block text-lg font-black">{memberView(prev.data, lang).name}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next && (
+          <a href={href(lang, `/members/${next.id}/`)} class:list={[card, 'sm:text-right']}>
+            <span class="text-sm text-muted">{t.nextMember}</span>
+            <span class="mt-1 block text-lg font-black">{memberView(next.data, lang).name}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>

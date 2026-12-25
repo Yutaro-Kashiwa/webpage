@@ -11,9 +11,15 @@ const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: z.object({
     title: z.string(),
+    titleEn: z.string().optional(),
     date: z.coerce.date(),
     tag: z.enum(['お知らせ', '発表', '受賞', 'イベント']).default('お知らせ'),
   }),
+});
+
+// ニュース本文の英語版：src/content/news-en/ に，日本語版と同じファイル名で置く（なければ日本語が出る）
+const newsEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news-en' }),
 });
 
 // 研究テーマ：src/content/research/ にMarkdownを1つ足すと1件増える
@@ -21,24 +27,44 @@ const research = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
   schema: z.object({
     title: z.string(),
+    titleEn: z.string().optional(),
     summary: z.string(),
+    summaryEn: z.string().optional(),
     keywords: z.array(z.string()).default([]),
+    keywordsEn: z.array(z.string()).optional(),
     order: z.number().default(99),
   }),
+});
+
+// 研究テーマ本文の英語版：src/content/research-en/ に，日本語版と同じファイル名で置く
+const researchEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/research-en' }),
 });
 
 // メンバー：src/data/members.yaml に1人分を足す
 const members = defineCollection({
   loader: file('./src/data/members.yaml'),
-  schema: z.object({
-    name: z.string(),
-    nameEn: z.string().optional(),
-    initial: z.string().max(2).optional(),
-    role: z.enum(['faculty', 'staff', 'doctor', 'master', 'bachelor', 'alumni']),
-    title: z.string(),
-    interests: z.array(z.string()).default([]),
-    url: z.url().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      nameEn: z.string().optional(),
+      role: z.enum(['faculty', 'staff', 'doctor', 'master', 'bachelor', 'alumni']),
+      title: z.string(),
+      // 英語の肩書き（省略すると role から「Ph.D. student」などを出す）
+      titleEn: z.string().optional(),
+      // 顔写真．members.yaml から見た相対パスで書く（例 ../assets/members/yamada.jpg）．
+      // 縦長（4:5）で，顔が中央やや上に来る写真が合う．省略すると頭文字のアイコンになる．
+      photo: image().optional(),
+      // 写真がないときにアイコンに出す1文字（省略すると名前の1文字目）
+      initial: z.string().max(2).optional(),
+      interests: z.array(z.string()).default([]),
+      interestsEn: z.array(z.string()).optional(),
+      // 短いプロフィール（2〜3文）
+      bio: z.string().optional(),
+      bioEn: z.string().optional(),
+      // 個人のウェブサイトなど
+      url: z.url().optional(),
+    }),
 });
 
 // 研究成果の数字：src/data/findings.yaml に1件足す
@@ -46,7 +72,9 @@ const findings = defineCollection({
   loader: file('./src/data/findings.yaml'),
   schema: z.object({
     value: z.string(),
+    valueEn: z.string().optional(),
     label: z.string(),
+    labelEn: z.string().optional(),
     source: z.string(),
     order: z.number().default(99),
     // どの研究テーマの成果か（src/content/research/ のファイル名）
@@ -109,4 +137,4 @@ const publications = defineCollection({
   }),
 });
 
-export const collections = { news, research, members, findings, publications };
+export const collections = { news, newsEn, research, researchEn, members, findings, publications };

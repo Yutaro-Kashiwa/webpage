@@ -1,0 +1,23 @@
+---
+import NewsLog from '../../../components/NewsLog.astro';
+import { getLang, href, langParams, ui } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { getNews } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return langParams.map((params) => ({ params }));
+}
+
+const lang = getLang(Astro.params.lang);
+const t = ui[lang];
+const news = await getNews();
+---
+
+<Base lang={lang} title={t.nav.news} sheet={{ back: `${href(lang, '/')}#news`, label: t.nav.news }}>
+  <div class="wrap pt-12 md:pt-16">
+    <h1 class="commit-heading" lang="en">News</h1>
+    <div class="mt-10">
+      <NewsLog entries={news} lang={lang} />
+    </div>
+  </div>
+</Base>

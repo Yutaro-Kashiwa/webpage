@@ -1,0 +1,50 @@
+---
+// メンバーの顔写真．写真がなければ，頭文字のアイコンを出す．
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  member: CollectionEntry<'members'>['data'];
+  // 表示する幅（px）．この2倍までの大きさの画像を自動で作る．
+  width: number;
+  // 縦横比．'portrait' は 4:5，'square' は 1:1（丸く切り抜く場所で使う）
+  shape?: 'portrait' | 'square';
+  // 名前が隣に文字で出ている場所では，読み上げで名前が重複しないよう false にする
+  labelled?: boolean;
+  // labelled のときに読み上げる名前（省略すると日本語の名前）
+  label?: string;
+  class?: string;
+}
+
+const { member, width, shape = 'portrait', labelled = false, class: className } = Astro.props;
+const label = Astro.props.label ?? member.name;
+const height = shape === 'portrait' ? Math.round(width * 1.25) : width;
+---
+
+{
+  member.photo ? (
+    <Image
+      src={member.photo}
+      alt={labelled ? label : ''}
+      width={width * 2}
+      height={height * 2}
+      fit="cover"
+      position="top"
+      loading="lazy"
+      class:list={['object-cover object-[50%_20%]', className]}
+    />
+  ) : (
+    <span
+      role={labelled ? 'img' : undefined}
+      aria-label={labelled ? label : undefined}
+      aria-hidden={labelled ? undefined : 'true'}
+      class:list={[
+        'grid place-items-center font-black text-bg [background:linear-gradient(135deg,var(--tone,var(--c1)),color-mix(in_srgb,var(--tone,var(--c1))_35%,var(--c2)))]',
+        className,
+      ]}
+      style={`font-size:${Math.round(width * 0.38)}px`}
+    >
+      {member.initial ?? member.name.slice(0, 1)}
+    </span>
+  )
+}

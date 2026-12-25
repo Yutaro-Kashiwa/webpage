@@ -1,0 +1,24 @@
+---
+import PublicationList from '../../components/PublicationList.astro';
+import { getLang, href, langParams, ui } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { getPublications } from '../../lib/content';
+
+export function getStaticPaths() {
+  return langParams.map((params) => ({ params }));
+}
+
+const lang = getLang(Astro.params.lang);
+const t = ui[lang];
+const publications = await getPublications();
+---
+
+<Base lang={lang} title={t.nav.publications} sheet={{ back: `${href(lang, '/')}#publications`, label: t.nav.publications }}>
+  <div class="wrap pt-12 md:pt-16">
+    <h1 class="commit-heading" lang="en">Papers</h1>
+    <p class="sec-sub">{t.totalPapers(publications.length)}</p>
+    <div class="mt-10">
+      <PublicationList entries={publications} lang={lang} />
+    </div>
+  </div>
+</Base>

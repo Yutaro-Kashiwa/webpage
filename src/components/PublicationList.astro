@@ -1,13 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { type Lang, ui } from '../i18n';
 
 interface Props {
   entries: CollectionEntry<'publications'>[];
+  lang: Lang;
 }
 
-const { entries } = Astro.props;
+const { entries, lang } = Astro.props;
 
-// 年ごとにまとめ，新しい年から並べる
+// 年ごとにまとめ，新しい年から並べる（年が未入力のものは先頭）
 const byYear = new Map<number | undefined, CollectionEntry<'publications'>[]>();
 for (const entry of entries) {
   const list = byYear.get(entry.data.year) ?? [];
@@ -21,8 +23,8 @@ const years = [...byYear.keys()].sort((a, b) => (b ?? 9999) - (a ?? 9999));
   {
     years.map((year) => (
       <section class="grid gap-x-6 gap-y-3 border-b border-line py-8 md:grid-cols-[9rem_1fr]">
-        <h3 class="font-display text-2xl font-semibold text-ink/45">{year ?? '準備中'}</h3>
-        <ul class="grid gap-5">
+        <h3 class="font-display text-2xl font-semibold text-ink/45">{year ?? ui[lang].pending}</h3>
+        <ul class="grid gap-5" lang="en">
           {byYear.get(year)!.map(({ data }) => (
             <li class="max-w-[46rem]">
               <p class="font-medium leading-snug">

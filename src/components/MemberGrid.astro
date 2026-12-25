@@ -1,52 +1,72 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { type Lang, href } from '../i18n';
+import { memberView } from '../lib/content';
+import MemberPhoto from './MemberPhoto.astro';
 
 interface Props {
   entries: CollectionEntry<'members'>[];
-  // 人数が多いグループ用の，小さく詰めた表示
+  lang: Lang;
+  // 人数が多いグループ用の，写真を小さく並べる表示
   compact?: boolean;
 }
 
-const { entries, compact = false } = Astro.props;
+const { entries, lang, compact = false } = Astro.props;
 const tones = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 ---
 
-<ul
-  class:list={[
-    'grid',
-    compact ? 'gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' : 'gap-5 sm:grid-cols-2 lg:grid-cols-3',
-  ]}
->
-  {
-    entries.map(({ data }, i) => (
-      <li
-        class:list={[
-          'flex items-center rounded-2xl border border-line bg-surface transition-colors hover:border-[var(--tone)]',
-          compact ? 'gap-3 p-3' : 'gap-5 p-5',
-        ]}
-        style={`--tone:${tones[i % tones.length]}`}
-      >
-        <span
-          aria-hidden="true"
-          class:list={[
-            'grid shrink-0 place-items-center rounded-full font-black text-bg [background:linear-gradient(135deg,var(--tone),color-mix(in_srgb,var(--tone)_35%,var(--c2)))]',
-            compact ? 'size-11 text-base' : 'size-16 text-2xl',
-          ]}
-        >
-          {data.initial ?? data.name.slice(0, 1)}
-        </span>
-        <div class="min-w-0">
-          <p class:list={['font-bold leading-snug', compact ? 'truncate' : 'text-lg']}>
-            {data.url ? <a class="link" href={data.url}>{data.name}</a> : data.name}
-          </p>
-          <p class:list={['text-muted', compact ? 'truncate text-xs' : 'text-sm']}>{data.title}</p>
-          {data.interests.length > 0 && (
-            <p class:list={['leading-relaxed text-ink/85', compact ? 'truncate text-xs' : 'mt-1 text-sm']}>
-              {data.interests.join('，')}
-            </p>
-          )}
-        </div>
-      </li>
-    ))
-  }
-</ul>
+{
+  compact ? (
+    <ul class="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+      {entries.map(({ id, data }, i) => {
+        const m = memberView(data, lang);
+        return (
+          <li class="min-w-0" style={`--tone:${tones[i % tones.length]}`}>
+            <a href={href(lang, `/members/${id}/`)} class="group block no-underline">
+              <span class="block" style={`view-transition-name:m-${id}`}>
+                <MemberPhoto
+                  member={data}
+                  width={200}
+                  class="aspect-[4/5] h-auto w-full rounded-xl border border-line transition-[border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-[var(--tone)]"
+                />
+              </span>
+              <span class="mt-3 block truncate font-bold leading-snug group-hover:text-c1">{m.name}</span>
+              <span class="block truncate text-xs text-muted">{m.title}</span>
+              {m.interests.length > 0 && (
+                <span class="block truncate text-xs text-ink/85">{m.interests.join(lang === 'ja' ? '，' : ', ')}</span>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  ) : (
+    <ul class="grid gap-5 lg:grid-cols-2">
+      {entries.map(({ id, data }, i) => {
+        const m = memberView(data, lang);
+        return (
+          <li style={`--tone:${tones[i % tones.length]}`}>
+            <a
+              href={href(lang, `/members/${id}/`)}
+              class="group flex items-center gap-6 rounded-2xl border border-line bg-surface p-5 no-underline transition-colors hover:border-[var(--tone)]"
+            >
+              <span class="block shrink-0" style={`view-transition-name:m-${id}`}>
+                <MemberPhoto member={data} width={144} class="aspect-[4/5] h-auto w-28 rounded-xl sm:w-36" />
+              </span>
+              <span class="block min-w-0">
+                <span class="block text-2xl font-black leading-snug group-hover:text-c1">{m.name}</span>
+                {m.subName && <span class="block text-sm text-muted">{m.subName}</span>}
+                <span class="mt-2 block text-sm text-muted">{m.title}</span>
+                {m.interests.length > 0 && (
+                  <span class="mt-1 block text-sm leading-relaxed text-ink/85">
+                    {m.interests.join(lang === 'ja' ? '，' : ', ')}
+                  </span>
+                )}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

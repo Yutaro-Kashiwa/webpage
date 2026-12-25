@@ -1,207 +1,184 @@
 # 1人につき1ブロック．idは半角英数字で重複しないようにする．
 # role: faculty（教員） / staff（職員） / doctor（博士） / master（修士） / bachelor（学部） / alumni（卒業生）
-# initial：丸いアイコンに出す1文字（省略すると名前の1文字目）
-# 学生28名は，人数が多いときの表示を確かめるためのサンプル．
+# photo：顔写真．src/assets/members/ に置き，このファイルからの相対パスで書く．
+#        縦長（4:5，幅600px以上）で，顔が中央やや上に来る写真が合う．表示サイズへの縮小は自動．
+# nameEn：英語名．業績の著者名と照らして，個別ページにその人の論文を出すのにも使う．
+# titleEn / interestsEn / bioEn：英語版に出す内容．省略すると，肩書きは role から決まり，ほかは日本語が出る．
+# bio：短いプロフィール．トップで写真にマウスを乗せたときと，個別ページに出る．
+# initial：写真がないときにアイコンに出す1文字（省略すると名前の1文字目）
+#
+# 学生は https://sdlab.naist.jp/member の在籍者一覧から写した．学年は未入力．
+# 写真（sample-1〜6.jpg）は表示を確かめるためのダミーで，本人の写真ではない．
 
-- id: kashiwa
+- id: yutaro-kashiwa
   name: 柏 祐太郎
   nameEn: Yutaro Kashiwa
+  photo: ../assets/members/sample-1.jpg
   role: faculty
   title: 准教授
+  titleEn: Associate Professor
   interests: [AI for SE, リポジトリマイニング, ソフトウェア保守]
+  interestsEn: [AI for SE, Mining software repositories, Software maintenance]
+  bio: 2020年に博士（工学）を取得．九州大学 博士研究員，奈良先端科学技術大学院大学 助教を経て，2025年から准教授．JST さきがけ研究者（2022〜2026年），JST 創発研究者（2026年〜）．
+  bioEn: Received his Ph.D. in engineering in 2020. After working as a postdoctoral researcher at Kyushu University and as an assistant professor at NAIST, he became an associate professor in 2025. JST PRESTO researcher (2022 to 2026) and JST FOREST researcher (from 2026).
 
-- id: sample-01
-  name: Aさん（サンプル）
-  initial: A
+- id: tatsuya-shirai
+  name: 白井 達也
+  nameEn: Tatsuya Shirai
+  photo: ../assets/members/sample-2.jpg
   role: doctor
-  title: 博士後期課程 3年
-  interests: [マルチエージェント]
+  title: 博士後期課程
 
-- id: sample-02
-  name: Bさん（サンプル）
-  initial: B
+- id: kosei-horikawa
+  name: 堀川 康生
+  nameEn: Kosei Horikawa
+  photo: ../assets/members/sample-3.jpg
   role: doctor
-  title: 博士後期課程 2年
-  interests: [品質検証]
+  title: 博士後期課程
 
-- id: sample-03
-  name: Cさん（サンプル）
-  initial: C
+- id: maulanabin
+  name: Maulana Bintang Irfansyah
+  nameEn: Maulana Bintang Irfansyah
+  photo: ../assets/members/sample-4.jpg
   role: doctor
-  title: 博士後期課程 1年
-  interests: [実証研究]
+  title: 博士後期課程
 
-- id: sample-04
-  name: Dさん（サンプル）
-  initial: D
-  role: doctor
-  title: 博士後期課程 1年
-  interests: [マルチエージェント]
-
-- id: sample-05
-  name: Eさん（サンプル）
-  initial: E
+- id: yagut-shakizada
+  name: Yagut Shakizada
+  nameEn: Yagut Shakizada
+  photo: ../assets/members/sample-5.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [品質検証]
+  title: 博士前期課程
 
-- id: sample-06
-  name: Fさん（サンプル）
-  initial: F
+- id: daisuke-fujimoto
+  name: 藤本 大輔
+  nameEn: Daisuke Fujimoto
+  photo: ../assets/members/sample-6.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [実証研究]
+  title: 博士前期課程
 
-- id: sample-07
-  name: Gさん（サンプル）
-  initial: G
+- id: suzuka-yoshimoto
+  name: 吉本 涼茜
+  nameEn: Suzuka Yoshimoto
+  photo: ../assets/members/sample-1.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [マルチエージェント]
+  title: 博士前期課程
 
-- id: sample-08
-  name: Hさん（サンプル）
-  initial: H
+- id: rintaro-kanaji
+  name: 金地 琳太郎
+  nameEn: Rintaro Kanaji
+  photo: ../assets/members/sample-2.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [品質検証]
+  title: 博士前期課程
 
-- id: sample-09
-  name: Iさん（サンプル）
-  initial: I
+- id: shota-furusato
+  name: 古里 祥大
+  nameEn: Shota Furusato
+  photo: ../assets/members/sample-3.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [実証研究]
+  title: 博士前期課程
 
-- id: sample-10
-  name: Jさん（サンプル）
-  initial: J
+- id: kan-watanabe
+  name: 渡邊 幹
+  nameEn: Kan Watanabe
+  photo: ../assets/members/sample-4.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [マルチエージェント]
+  title: 博士前期課程
 
-- id: sample-11
-  name: Kさん（サンプル）
-  initial: K
+- id: ayane-shirakawa
+  name: 白川 綾音
+  nameEn: Ayane Shirakawa
+  photo: ../assets/members/sample-5.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [品質検証]
+  title: 博士前期課程
 
-- id: sample-12
-  name: Lさん（サンプル）
-  initial: L
+- id: satoru-tomizawa
+  name: 冨澤 聖
+  nameEn: Satoru Tomizawa
+  photo: ../assets/members/sample-6.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [実証研究]
+  title: 博士前期課程
 
-- id: sample-13
-  name: Mさん（サンプル）
-  initial: M
+- id: siyuan-liu
+  name: 劉 思遠
+  nameEn: Siyuan Liu
+  photo: ../assets/members/sample-1.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [マルチエージェント]
+  title: 博士前期課程
 
-- id: sample-14
-  name: Nさん（サンプル）
-  initial: N
+- id: akihiro-saeki
+  name: 佐伯 晃央
+  nameEn: Akihiro Saeki
+  photo: ../assets/members/sample-2.jpg
   role: master
-  title: 博士前期課程 2年
-  interests: [品質検証]
+  title: 博士前期課程
 
-- id: sample-15
-  name: Oさん（サンプル）
-  initial: O
+- id: xia-sisi
+  name: 夏 思思
+  nameEn: Xia Sisi
+  photo: ../assets/members/sample-3.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [実証研究]
+  title: 博士前期課程
 
-- id: sample-16
-  name: Pさん（サンプル）
-  initial: P
+- id: pakorn-laohakanniyom
+  name: ラオハカンニヨム パコーン（リュウ）
+  nameEn: Pakorn Laohakanniyom
+  photo: ../assets/members/sample-4.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [マルチエージェント]
+  title: 博士前期課程
 
-- id: sample-17
-  name: Qさん（サンプル）
-  initial: Q
+- id: sila-sonpee
+  name: Sila Sonpee（イシカワ）
+  nameEn: Sila Sonpee
+  photo: ../assets/members/sample-5.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [品質検証]
+  title: 博士前期課程
 
-- id: sample-18
-  name: Rさん（サンプル）
-  initial: R
+- id: yamamoto-ryotaro
+  name: 山本 遼太郎
+  nameEn: Ryotaro Yamamoto
+  photo: ../assets/members/sample-6.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [実証研究]
+  title: 博士前期課程
 
-- id: sample-19
-  name: Sさん（サンプル）
-  initial: S
+- id: sota-onuma
+  name: 大沼 奏太
+  nameEn: Sota Onuma
+  photo: ../assets/members/sample-1.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [マルチエージェント]
+  title: 博士前期課程
 
-- id: sample-20
-  name: Tさん（サンプル）
-  initial: T
+- id: hirohito-ota
+  name: 大田 啓人
+  nameEn: Hirohito Ota
+  photo: ../assets/members/sample-2.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [品質検証]
+  title: 博士前期課程
 
-- id: sample-21
-  name: Uさん（サンプル）
-  initial: U
+- id: ryosuke-ono
+  name: 大野 亮祐
+  nameEn: Ryosuke Ono
+  photo: ../assets/members/sample-3.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [実証研究]
+  title: 博士前期課程
 
-- id: sample-22
-  name: Vさん（サンプル）
-  initial: V
+- id: zhang-jingjing
+  name: 張 晶晶
+  nameEn: Zhang Jingjing
+  photo: ../assets/members/sample-4.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [マルチエージェント]
+  title: 博士前期課程
 
-- id: sample-23
-  name: Wさん（サンプル）
-  initial: W
+- id: xiao-pan
+  name: 潘 瀟
+  nameEn: Xiao Pan
+  photo: ../assets/members/sample-5.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [品質検証]
+  title: 博士前期課程
 
-- id: sample-24
-  name: Xさん（サンプル）
-  initial: X
+- id: fan-jiarui
+  name: 范 佳睿
+  nameEn: Fan Jiarui
+  photo: ../assets/members/sample-6.jpg
   role: master
-  title: 博士前期課程 1年
-  interests: [実証研究]
-
-- id: sample-25
-  name: Yさん（サンプル）
-  initial: Y
-  role: bachelor
-  title: 学部 4年
-  interests: [マルチエージェント]
-
-- id: sample-26
-  name: Zさん（サンプル）
-  initial: Z
-  role: bachelor
-  title: 学部 4年
-  interests: [品質検証]
-
-- id: sample-27
-  name: AAさん（サンプル）
-  initial: A
-  role: bachelor
-  title: 学部 4年
-  interests: [実証研究]
-
-- id: sample-28
-  name: ABさん（サンプル）
-  initial: A
-  role: bachelor
-  title: 学部 4年
-  interests: [マルチエージェント]
+  title: 博士前期課程

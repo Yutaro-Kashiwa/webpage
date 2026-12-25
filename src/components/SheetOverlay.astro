@@ -1,0 +1,133 @@
+---
+// メインページの上に，別のページを「浮いたシート」として開く．
+// 研究の詳細，メンバー，業績，ニュースへのリンクを押すと，ページを移らずに中身だけ読み込んで重ねる．
+// ×ボタン，Escキー，シートの外側，ブラウザの「戻る」で閉じて，元の位置に戻る．
+// 別のページのURLを直接開いたときは，Base.astro が同じ見た目のシートを単独で表示する．
+import { type Lang, ui } from '../i18n';
+import { site } from '../site.config';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = ui[Astro.props.lang];
+---
+
+<div class="sheet-overlay" data-sheet-overlay aria-hidden="true">
+  <div class="sheet-backdrop" data-sheet-dismiss></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label={t.detail}>
+    <div class="sheet-bar">
+      <p class="flex min-w-0 items-baseline gap-3">
+        <span class="font-display font-semibold" lang="en">{site.short}</span>
+        <span class="truncate text-sm text-muted" data-sheet-overlay-label></span>
+      </p>
+      <button type="button" class="sheet-close" aria-label={t.close} data-sheet-dismiss>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="1.8"></path>
+        </svg>
+      </button>
+    </div>
+    <div data-sheet-overlay-body></div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const overlay = document.querySelector('[data-sheet-overlay]');
+    if (!overlay) return;
+    const body = overlay.querySelector('[data-sheet-overlay-body]');
+    const label = overlay.querySelector('[data-sheet-overlay-label]');
+    const closeBtn = overlay.querySelector('button[data-sheet-dismiss]');
+    const root = document.documentElement;
+    const behind = ['[data-deck]', '.site-header', '[data-deck-bar]'].map((s) => document.querySelector(s));
+    // プレビュー用の書き出しでは，URLを書き換えられないので履歴を使わない
+    const useHistory = !root.hasAttribute('data-preview');
+    const SHEET_PATH = /^\/?(en\/)?(research|members|publications|news)(\/|$)/;
+    let depth = 0; // 履歴に積んだシートの数
+    let opener = null;
+
+    function show() {
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      root.classList.add('sheet-open');
+      behind.forEach((el) => el && (el.inert = true));
+    }
+
+    function hide() {
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      root.classList.remove('sheet-open');
+      behind.forEach((el) => el && (el.inert = false));
+      depth = 0;
+      opener?.focus?.({ preventScroll: true });
+      opener = null;
+    }
+
+    async function load(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(String(res.status));
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      const content = doc.querySelector('[data-sheet-content]');
+      if (!content) throw new Error('no content');
+      // 写真の移動アニメーション用の名前は，メインページ側と重なるので外す
+      content.querySelectorAll('[style*="view-transition-name"]').forEach((el) => el.removeAttribute('style'));
+      const footer = doc.querySelector('.sheet footer');
+      body.replaceChildren(...[...content.childNodes, footer].filter(Boolean).map((n) => document.importNode(n, true)));
+      label.textContent = doc.querySelector('[data-sheet-label]')?.textContent ?? '';
+      overlay.scrollTop = 0;
+    }
+
+    async function open(url, { push = true } = {}) {
+      try {
+        await load(url);
+      } catch {
+        location.href = url; // 読み込めないときは，普通にページを移る
+        return;
+      }
+      if (push && useHistory) {
+        history.pushState({ sheet: url }, '', url);
+        depth++;
+      }
+      show();
+      closeBtn.focus({ preventScroll: true });
+    }
+
+    function close() {
+      if (useHistory && depth > 0) history.go(-depth); // popstate で hide される
+      else hide();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.target.closest?.('[data-sheet-dismiss]')) {
+        close();
+        return;
+      }
+      const a = e.target.closest?.('a[href]');
+      if (!a || a.target === '_blank') return;
+      const href = a.getAttribute('href');
+      if (!SHEET_PATH.test(href)) {
+        // シートの中から #research などを押したとき：通常はそのままメインページへ移る．
+        // プレビュー用の書き出しではURLが変わらないので，シートを閉じるだけにする．
+        if (!useHistory && overlay.contains(a) && href.startsWith('#')) hide();
+        return;
+      }
+      e.preventDefault();
+      if (!overlay.classList.contains('is-open')) opener = a;
+      open(href);
+    });
+
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
+    });
+
+    addEventListener('popstate', (e) => {
+      if (e.state?.sheet) {
+        depth = Math.max(0, depth - 1);
+        open(e.state.sheet, { push: false });
+      } else if (overlay.classList.contains('is-open')) {
+        hide();
+      }
+    });
+  })();
+</script>

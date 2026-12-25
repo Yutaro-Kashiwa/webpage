@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { type Lang, href, pick, ui } from '../i18n';
 
 interface Props {
   entries: CollectionEntry<'news'>[];
+  lang: Lang;
 }
 
-const { entries } = Astro.props;
+const { entries, lang } = Astro.props;
 const fmt = (d: Date) =>
   `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 ---
@@ -13,14 +15,17 @@ const fmt = (d: Date) =>
 <ol class="border-t border-line">
   {
     entries.map((entry) => (
-      <li class="commit-item grid gap-x-6 gap-y-1 border-b border-line py-5 md:grid-cols-[9rem_1fr_auto] md:items-baseline">
+      <li class="grid gap-x-6 gap-y-1 border-b border-line py-5 md:grid-cols-[9rem_1fr_auto] md:items-baseline">
         <time datetime={entry.data.date.toISOString().slice(0, 10)} class="font-mono text-sm text-muted">
           {fmt(entry.data.date)}
         </time>
-        <a href={`/news/${entry.id}/`} class="text-lg font-bold no-underline transition-colors hover:text-c1">
-          {entry.data.title}
+        <a
+          href={href(lang, `/news/${entry.id}/`)}
+          class="text-lg font-bold leading-snug no-underline transition-colors hover:text-c1"
+        >
+          {pick(lang, entry.data.title, entry.data.titleEn)}
         </a>
-        <span class="text-sm text-muted">{entry.data.tag}</span>
+        <span class="text-sm text-muted">{ui[lang].tags[entry.data.tag]}</span>
       </li>
     ))
   }

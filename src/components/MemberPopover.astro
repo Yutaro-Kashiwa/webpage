@@ -1,0 +1,79 @@
+---
+// メンバーの写真にマウスを乗せたとき（またはTabで選んだとき）に出る，短いプロフィール．
+// 使い方は2通り：
+//   <MemberPopover member={data} />  … リンク（data-member）の中に置く．中身だけを持つ隠し要素になる．
+//   <MemberPopover floating />       … ページに1つだけ置く．実際に表示される枠と，表示のスクリプト．
+import type { CollectionEntry } from 'astro:content';
+import { type Lang, ui } from '../i18n';
+import { memberView } from '../lib/content';
+import MemberPhoto from './MemberPhoto.astro';
+
+interface Props {
+  member?: CollectionEntry<'members'>['data'];
+  lang?: Lang;
+  floating?: boolean;
+}
+
+const { member, lang = 'ja', floating = false } = Astro.props;
+const t = ui[lang];
+const m = member && memberView(member, lang);
+---
+
+{
+  member && m && (
+    <span hidden data-member-pop>
+      <span class="flex items-center gap-4">
+        <MemberPhoto member={member} width={72} shape="square" class="size-[4.5rem] shrink-0 rounded-full" />
+        <span class="block min-w-0">
+          <span class="block text-lg font-black leading-snug text-ink">{m.name}</span>
+          {m.subName && <span class="block truncate text-xs text-muted">{m.subName}</span>}
+          <span class="mt-1 block text-sm text-muted">{m.title}</span>
+        </span>
+      </span>
+      {m.interests.length > 0 && (
+        <span class="mt-3 block text-sm font-bold text-ink">{m.interests.join(lang === 'ja' ? '，' : ', ')}</span>
+      )}
+      <span class="mt-2 block text-sm leading-relaxed text-ink/80">{m.bio ?? t.bioEmpty}</span>
+      <span class="mt-3 block text-xs text-c1">{t.popHint}</span>
+    </span>
+  )
+}
+
+{
+  floating && (
+    <>
+      <div class="member-pop" data-member-float aria-hidden="true" />
+      <script is:inline>
+        (() => {
+          const box = document.querySelector('[data-member-float]');
+          if (!box || !matchMedia('(hover: hover)').matches) return;
+
+          function show(link) {
+            const src = link.querySelector('[data-member-pop]');
+            if (!src) return;
+            box.innerHTML = src.innerHTML;
+            // リンクの上に出す．上に入らなければ下に出す．左右は画面内に収める．
+            const r = link.getBoundingClientRect();
+            const w = box.offsetWidth;
+            const h = box.offsetHeight;
+            const left = Math.max(16, Math.min(innerWidth - w - 16, r.left + r.width / 2 - w / 2));
+            const top = r.top - h - 14 > 72 ? r.top - h - 14 : r.bottom + 14;
+            box.style.left = left + 'px';
+            box.style.top = top + 'px';
+            box.classList.add('is-open');
+          }
+          const hide = () => box.classList.remove('is-open');
+
+          document.querySelectorAll('[data-member]').forEach((link) => {
+            link.addEventListener('mouseenter', () => show(link));
+            link.addEventListener('mouseleave', hide);
+            link.addEventListener('focus', () => show(link));
+            link.addEventListener('blur', hide);
+          });
+          addEventListener('wheel', hide, { passive: true });
+          addEventListener('keydown', (e) => e.key === 'Escape' && hide());
+        })();
+      </script>
+    </>
+  )
+}
