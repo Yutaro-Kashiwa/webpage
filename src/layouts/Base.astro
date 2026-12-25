@@ -53,11 +53,6 @@ const isStaging = Boolean(process.env.NETLIFY);
     />
     <script is:inline>
       document.documentElement.classList.add('js');
-      // 試作用：選んだ配色を覚えておき，描画の前に適用する
-      try {
-        const t = localStorage.getItem('lab-theme');
-        if (t) document.documentElement.dataset.theme = t;
-      } catch {}
       // ページ間の遷移の種類を決める（動きは global.css の末尾）
       //   open ：メインページから別のページへ（手前に浮き出る）
       //   close：別のページからメインページへ（奥に沈んで戻る）

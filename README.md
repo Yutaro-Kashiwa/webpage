@@ -62,7 +62,6 @@ tag: 発表        # お知らせ / 発表 / 受賞 / イベント
 
 - ページの中身と並び：`src/pages/[...lang]/index.astro`（`<section ... data-panel>` が1ページ）
 - めくる動作：`src/components/DeckControls.astro`
-- 背景のコミットグラフ：`src/components/HeroGraph.astro`
 
 ### 別のページ（手前に浮き出るシート）
 
@@ -86,9 +85,9 @@ tag: 発表        # お知らせ / 発表 / 受賞 / イベント
 
 英語が未入力の項目は，日本語がそのまま出ます．
 
-### 配色
+### 配色と背景
 
-`src/styles/global.css` の冒頭に，配色の候補が4つ（ライト，ブロンズ，グラファイト，ネオン）入っています．`site.isSample` が true の間は，メインページ下部のボタンで切り替えて見比べられます．採用する配色が決まったら，その値を `:root` に移して，ほかの候補とボタンを消します．
+白地に黒い文字で，色は群青の1色です．色は `src/styles/global.css` 冒頭の `:root` で変えられます．背景は動かない点のグリッドで，トップの右側に点でできた「早送り」の矢印を置いています（`src/pages/[...lang]/index.astro` の `hero-mark`）．
 
 業績と成果の数字は，`keywords`（BibTeX）と `theme`（findings.yaml）に研究テーマのファイル名を書くと，そのテーマの詳細ページに出ます．
 

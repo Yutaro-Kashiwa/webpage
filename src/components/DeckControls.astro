@@ -2,7 +2,6 @@
 // デッキ下部の操作バーと，めくる動作のスクリプト．
 // めくり方：マウスホイール，トラックパッド，← → ↑ ↓ キー，スワイプ，下部のボタン，メニュー．
 import { type Lang, ui } from '../i18n';
-import { site } from '../site.config';
 
 interface Props {
   labels: string[];
@@ -11,15 +10,8 @@ interface Props {
 
 const { labels, lang } = Astro.props;
 const t = ui[lang];
-
-// 試作用：配色の候補．採用が決まったら，この一覧と下のボタンは消す．
-const themes = [
-  { id: '', name: 'Light', bg: '#f6f6f4', accent: '#1b3fe0' },
-  { id: 'bronze', name: 'Bronze', bg: '#0a0f1a', accent: '#c9a45c' },
-  { id: 'graphite', name: 'Graphite', bg: '#101113', accent: '#5b86ff' },
-  { id: 'neon', name: 'Neon', bg: '#060913', accent: '#ff5fa8' },
-];
 const total = String(labels.length).padStart(2, '0');
+
 ---
 
 <div class="deck-bar" data-deck-bar>
@@ -28,28 +20,9 @@ const total = String(labels.length).padStart(2, '0');
       <span><span data-deck-current class="text-ink">01</span><span class="text-muted"> / {total}</span></span>
       <span data-deck-label class="font-sans font-medium text-muted">{labels[0]}</span>
     </p>
-    {
-      site.isSample ? (
-        <div class="flex items-center gap-3 text-sm text-muted" role="group" aria-label={t.palette}>
-          <span class="hidden md:inline">{t.palette}</span>
-          {themes.map((t) => (
-            <button
-              type="button"
-              class="swatch"
-              data-theme-btn={t.id}
-              aria-label={t.name}
-              title={t.name}
-              aria-pressed="false"
-              style={`--sw-bg:${t.bg}; --sw-accent:${t.accent}`}
-            />
-          ))}
-        </div>
-      ) : (
-        <p data-deck-hint class="hidden text-sm text-muted transition-opacity duration-500 md:block">
-          {t.hint}
-        </p>
-      )
-    }
+    <p data-deck-hint class="hidden text-sm text-muted transition-opacity duration-500 md:block">
+      {t.hint}
+    </p>
     <div class="flex gap-2">
       <button type="button" class="deck-btn" data-deck-prev aria-label={t.prevPage} disabled>
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -117,7 +90,6 @@ const total = String(labels.length).padStart(2, '0');
       try {
         history.replaceState(null, '', i === 0 ? location.pathname + location.search : '#' + ids[i]);
       } catch {}
-      window.labGraph?.to(i);
       lockedUntil = instant ? 0 : performance.now() + DURATION;
     }
 
@@ -216,27 +188,6 @@ const total = String(labels.length).padStart(2, '0');
       const i = ids.indexOf(location.hash.slice(1));
       if (i !== -1) go(i);
     });
-
-    // 試作用：配色の切り替え
-    const themeBtns = [...document.querySelectorAll('[data-theme-btn]')];
-    const markTheme = () => {
-      const now = document.documentElement.dataset.theme ?? '';
-      themeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeBtn === now)));
-    };
-    themeBtns.forEach((b) =>
-      b.addEventListener('click', () => {
-        const id = b.dataset.themeBtn;
-        if (id) document.documentElement.dataset.theme = id;
-        else delete document.documentElement.dataset.theme;
-        try {
-          if (id) localStorage.setItem('lab-theme', id);
-          else localStorage.removeItem('lab-theme');
-        } catch {}
-        markTheme();
-        window.labGraph?.refresh();
-      }),
-    );
-    markTheme();
 
     const start = ids.indexOf(location.hash.slice(1));
     go(start === -1 ? 0 : start, { instant: true });

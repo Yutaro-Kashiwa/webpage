@@ -13,8 +13,8 @@ export const site = {
     en: 'Division of Information Science, Nara Institute of Science and Technology (NAIST)',
   },
   description: {
-    ja: 'AIエージェントによるソフトウェア開発を，大量の開発履歴から科学する研究室です．AIと人間の違いをデータで明らかにし，エージェントを改善する指針を作ります．',
-    en: 'We study software development by AI agents through large volumes of development history. We show with data how AI and humans differ, and turn the results into guidance for improving agents.',
+    ja: 'AIエージェントを使って，ソフトウェア開発を高速化する研究室です．エージェントを協調させる方法，AIが書いたコードの検証，AIによる開発の実態の分析に取り組みます．',
+    en: 'Our lab works on making software development faster with AI agents. We study how to coordinate agents, how to verify the code that AI writes, and what happens in real projects that use agents.',
   },
   address: {
     ja: '〒630-0192 奈良県生駒市高山町8916-5',
@@ -22,7 +22,7 @@ export const site = {
   },
   email: 'contact@example.ac.jp',
   github: 'https://github.com/',
-  // 仮の内容が入っている間はtrue．本物の内容に差し替えたらfalseにする（配色の切り替えボタンも消える）．
+  // 仮の内容が入っている間はtrue．本物の内容に差し替えたらfalseにする．
   isSample: true,
 };
 

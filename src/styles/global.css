@@ -2,98 +2,24 @@
 
 /*
   デザインの決めごと
-  - 配色は「テーマ」で切り替える．既定は白地に黒い文字，色は群青の1色だけ．
-  - 背景は，細い線のコミットグラフ，点のグリッド，ゆっくり動くぼかしの3つを，テーマごとに組み合わせる．
+  - 白地に黒い文字．色は群青の1色だけ．
+  - 背景は動かさない．薄い点のグリッドだけを敷く．
+  - トップの右側には，点でできた「早送り」の矢印を置く（ソフトウェア開発の高速化）．
   - 書体：欧文見出しは Unbounded，和文は Zen Kaku Gothic New，日付などは JetBrains Mono．
-  - 採用する配色が決まったら，その値を :root に移し，ほかのテーマは消してよい．
+  - 色を変えるときは，下の :root の値だけ直す．
 */
 
-/* ライト：白地，黒い文字，群青 */
 :root {
   --bg: #f6f6f4;
   --surface: #ffffff;
   --ink: #0c0e13;
   --muted: #5d626d;
   --line: #d9dadd;
+  /* c1：主役の色．c2 と c3 は，3つ並ぶもの（研究の柱など）の2番目と3番目に使う． */
   --c1: #1b3fe0;
   --c2: #0c0e13;
   --c3: #1b3fe0;
-  --grad: linear-gradient(100deg, #1b3fe0, #1b3fe0);
-  --glow: 0%;
-  --veil: 88%;
-  --graph-mono: #0c0e13;
-  --graph-line: 0.15;
-  --graph-halo: 0;
-  --graph-pulse: 0.22;
-  --grid: 0.9;
-  --mesh: 0;
   color-scheme: light;
-}
-
-/* ブロンズ：濃紺に，くすんだ金 */
-[data-theme='bronze'] {
-  --bg: #0a0f1a;
-  --surface: #111827;
-  --ink: #eee9df;
-  --muted: #8f97a8;
-  --line: #222b3d;
-  --c1: #c9a45c;
-  --c2: #e9dcc0;
-  --c3: #7f9fc4;
-  --grad: linear-gradient(100deg, #e9dcc0, #c9a45c 60%, #a37f3c);
-  --glow: 0%;
-  --veil: 80%;
-  --graph-mono: #c9a45c;
-  --graph-line: 0.3;
-  --graph-halo: 0;
-  --graph-pulse: 0.35;
-  --grid: 0;
-  --mesh: 0.55;
-  color-scheme: dark;
-}
-
-/* グラファイト：黒に近い灰色，白い線，青を1色 */
-[data-theme='graphite'] {
-  --bg: #101113;
-  --surface: #18191c;
-  --ink: #f2f2f0;
-  --muted: #8b8e96;
-  --line: #2a2b30;
-  --c1: #5b86ff;
-  --c2: #f2f2f0;
-  --c3: #a9b4cc;
-  --grad: linear-gradient(100deg, #5b86ff, #5b86ff);
-  --glow: 0%;
-  --veil: 84%;
-  --graph-mono: #f2f2f0;
-  --graph-line: 0.16;
-  --graph-halo: 0;
-  --graph-pulse: 0.3;
-  --grid: 0.8;
-  --mesh: 0;
-  color-scheme: dark;
-}
-
-/* ネオン：これまでの配色 */
-[data-theme='neon'] {
-  --bg: #060913;
-  --surface: #0e1324;
-  --ink: #f2f5ff;
-  --muted: #8d97b5;
-  --line: #1f2742;
-  --c1: #4de2ff;
-  --c2: #8f7cff;
-  --c3: #ff5fa8;
-  --grad: linear-gradient(100deg, #4de2ff, #8f7cff 55%, #ff5fa8);
-  --glow: 45%;
-  --veil: 84%;
-  --graph-mono: none;
-  --graph-line: 0.75;
-  --graph-halo: 0.12;
-  --graph-pulse: 0.55;
-  --grid: 0;
-  --mesh: 0;
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -161,7 +87,7 @@
   }
 
   .grad-text {
-    background: var(--grad);
+    background: var(--c1);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -224,7 +150,6 @@
     height: 2px;
     width: 3.5rem;
     background: var(--tone);
-    box-shadow: 0 0 18px color-mix(in srgb, var(--tone) var(--glow), transparent);
     transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
@@ -252,7 +177,6 @@
   .btn:hover {
     background: var(--c1);
     color: var(--bg);
-    box-shadow: 0 0 32px color-mix(in srgb, var(--c1) var(--glow), transparent);
   }
 
   .link {
@@ -366,15 +290,6 @@
     scroll-snap-align: start;
   }
 
-  /* 背景のグラフを暗くして，文字を読みやすくする */
-  .panel-veil::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: color-mix(in srgb, var(--bg) var(--veil), transparent);
-  }
-
   .panel-scroll {
     display: flex;
     height: 100%;
@@ -430,7 +345,6 @@
     line-height: 1;
     letter-spacing: -0.03em;
     color: var(--tone);
-    text-shadow: 0 0 40px color-mix(in srgb, var(--tone) var(--glow), transparent);
   }
 
   /* 下部の操作バー */
@@ -519,57 +433,35 @@
     transform: none;
   }
 
-  /* 背景：点のグリッドと，ゆっくり動くぼかし（テーマごとに濃さが変わる） */
+  /* 背景：動かない，薄い点のグリッド */
   .bg-layer {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    overflow: hidden;
-  }
-
-  .bg-layer::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: var(--grid);
     background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px);
     background-size: 26px 26px;
     mask-image: radial-gradient(120% 90% at 70% 40%, #000 30%, transparent 85%);
   }
 
-  .bg-layer::after {
-    content: '';
+  /* トップの「早送り」の矢印 */
+  .hero-mark {
     position: absolute;
-    inset: -20%;
-    opacity: var(--mesh);
-    background:
-      radial-gradient(38% 34% at 72% 30%, color-mix(in srgb, var(--c3) 38%, transparent), transparent 70%),
-      radial-gradient(30% 30% at 28% 78%, color-mix(in srgb, var(--c1) 22%, transparent), transparent 70%),
-      radial-gradient(26% 26% at 88% 86%, color-mix(in srgb, var(--c3) 26%, transparent), transparent 70%);
-    filter: blur(40px);
-    animation: mesh-drift 48s ease-in-out infinite alternate;
+    right: -4%;
+    top: 50%;
+    z-index: -1;
+    width: min(58vw, 96vh);
+    translate: 0 -50%;
+    color: var(--c1);
+    pointer-events: none;
   }
 
-  @keyframes mesh-drift {
-    to {
-      transform: translate3d(-6%, 4%, 0) rotate(8deg) scale(1.08);
+  @media (max-width: 48rem) {
+    .hero-mark {
+      right: -30%;
+      width: 120vw;
+      opacity: 0.22;
     }
-  }
-
-  /* 試作用：配色を切り替えるボタン */
-  .swatch {
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-accent) 50%);
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-  }
-
-  .swatch[aria-pressed='true'] {
-    outline-color: var(--ink);
   }
 
   .nav-link[aria-current='true'] {
@@ -672,15 +564,13 @@
   }
 
   /* 後ろに下がるメインページ */
-  .deck,
-  #hero-graph {
+  .deck {
     transition:
       transform 0.55s cubic-bezier(0.16, 0.8, 0.2, 1),
       opacity 0.55s;
   }
 
-  .sheet-open .deck,
-  .sheet-open #hero-graph {
+  .sheet-open .deck {
     transform: scale(0.95);
   }
 }

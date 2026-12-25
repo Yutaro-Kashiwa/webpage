@@ -1,6 +1,5 @@
 ---
 import DeckControls from '../../components/DeckControls.astro';
-import HeroGraph from '../../components/HeroGraph.astro';
 import MemberPhoto from '../../components/MemberPhoto.astro';
 import MemberPopover from '../../components/MemberPopover.astro';
 import NewsLog from '../../components/NewsLog.astro';
@@ -73,16 +72,24 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
 ---
 
 <Base deck lang={lang}>
-  <HeroGraph />
-
   <div class="deck" data-deck>
     <div class="deck-track" data-track>
       <!-- 1. トップ -->
       <section id="top" class="panel is-active" data-panel aria-label={t.top}>
-        <div
-          class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--bg)_0%,color-mix(in_srgb,var(--bg)_72%,transparent)_45%,transparent_85%),linear-gradient(0deg,var(--bg)_2%,transparent_42%)] max-md:bg-bg/55"
-        >
-        </div>
+        <!-- 点でできた「早送り」の矢印．右へ行くほど濃くなる． -->
+        <svg class="hero-mark" viewBox="0 0 640 600" aria-hidden="true">
+          <defs>
+            <pattern id="hero-dots" width="15" height="15" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="2.4" fill="currentColor"></circle>
+            </pattern>
+            <mask id="hero-chevrons">
+              <polygon points="0,0 130,0 310,300 130,600 0,600 180,300" fill="#fff" opacity="0.18"></polygon>
+              <polygon points="165,0 295,0 475,300 295,600 165,600 345,300" fill="#fff" opacity="0.45"></polygon>
+              <polygon points="330,0 460,0 640,300 460,600 330,600 510,300" fill="#fff"></polygon>
+            </mask>
+          </defs>
+          <rect width="640" height="600" fill="url(#hero-dots)" mask="url(#hero-chevrons)"></rect>
+        </svg>
         <div class="panel-scroll">
           <div class="wrap">
             <p class="mb-5 text-sm font-medium tracking-wide text-ink/70 md:text-base" lang="en" data-in style="--i:0">
@@ -100,11 +107,11 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
               }
             </p>
             <h1 class="hero-title" lang="en">
-              <span data-in style="--i:1">Do AI agents</span>
-              <span data-in style="--i:2">code like</span>
-              <span class="grad-text" data-in style="--i:3">humans?</span>
+              <span data-in style="--i:1">Build</span>
+              <span data-in style="--i:2">software</span>
+              <span class="grad-text" data-in style="--i:3">faster.</span>
             </h1>
-            <div class="mt-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-end" data-in style="--i:5">
+            <div class="mt-8 grid gap-6" data-in style="--i:5">
               <div class="max-w-[38rem]">
                 <p class="text-xl font-bold leading-relaxed md:text-2xl">
                   {t.heroLead}
@@ -128,7 +135,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
       </section>
 
       <!-- 2. 研究（3つの柱） -->
-      <section id="research" class="panel panel-veil" data-panel aria-labelledby="h-research">
+      <section id="research" class="panel" data-panel aria-labelledby="h-research">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
             <div data-in style="--i:0">
@@ -178,7 +185,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
       </section>
 
       <!-- 3. 成果（柱③の数字） -->
-      <section id="findings" class="panel panel-veil" data-panel aria-labelledby="h-findings">
+      <section id="findings" class="panel" data-panel aria-labelledby="h-findings">
         <div class="panel-scroll">
           <div class="wrap">
             <div class="grid gap-x-14 gap-y-3 lg:grid-cols-[4fr_8fr] lg:items-end" data-in style="--i:0">
@@ -215,7 +222,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
       </section>
 
       <!-- 4. メンバー（人数が多くても1画面に収まるよう，学生は丸いアイコンで並べる） -->
-      <section id="members" class="panel panel-veil" data-panel aria-labelledby="h-members">
+      <section id="members" class="panel" data-panel aria-labelledby="h-members">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
             <div data-in style="--i:0">
@@ -302,7 +309,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
       </section>
 
       <!-- 5. 業績 -->
-      <section id="publications" class="panel panel-veil" data-panel aria-labelledby="h-publications">
+      <section id="publications" class="panel" data-panel aria-labelledby="h-publications">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
             <div data-in style="--i:0">
@@ -341,7 +348,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
       </section>
 
       <!-- 6. ニュース -->
-      <section id="news" class="panel panel-veil" data-panel aria-labelledby="h-news">
+      <section id="news" class="panel" data-panel aria-labelledby="h-news">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
             <div data-in style="--i:0">
@@ -357,12 +364,7 @@ const labels = [t.top, t.nav.research, t.nav.findings, t.nav.members, t.nav.publ
       </section>
 
       <!-- 7. 進学・見学 -->
-      <section id="join" class="panel panel-veil" data-panel aria-labelledby="h-join">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 -z-10 opacity-50 [background:radial-gradient(46rem_26rem_at_0%_100%,color-mix(in_srgb,var(--c2)_45%,transparent),transparent),radial-gradient(38rem_22rem_at_100%_0%,color-mix(in_srgb,var(--c1)_32%,transparent),transparent),radial-gradient(30rem_18rem_at_88%_105%,color-mix(in_srgb,var(--c3)_32%,transparent),transparent)]"
-        >
-        </div>
+      <section id="join" class="panel" data-panel aria-labelledby="h-join">
         <div class="panel-scroll">
           <div class="wrap">
             <h2 id="h-join" class="deck-title" lang="en" data-in style="--i:0">Join us.</h2>
