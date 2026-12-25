@@ -5,11 +5,11 @@ import { nav, site } from '../site.config';
 interface Props {
   title?: string;
   description?: string;
-  // trueのとき，ヘッダーをヒーローの上に重ねる（トップページ用）
-  overlayHeader?: boolean;
+  // trueのとき，横にめくるデッキ用の配置にする（トップページ用）
+  deck?: boolean;
 }
 
-const { title, description = site.description, overlayHeader = false } = Astro.props;
+const { title, description = site.description, deck = false } = Astro.props;
 const pageTitle = title ? `${title}｜${site.name}` : `${site.name}｜${site.affiliation}`;
 
 // Netlifyでビルドされたときだけ「ステージング」の帯を出す
@@ -40,7 +40,7 @@ const isStaging = Boolean(process.env.NETLIFY);
       document.documentElement.classList.add('js');
     </script>
   </head>
-  <body>
+  <body class:list={[deck && 'is-deck']}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-3 focus:py-2"
@@ -59,10 +59,10 @@ const isStaging = Boolean(process.env.NETLIFY);
     <header
       class:list={[
         'z-40 w-full',
-        overlayHeader ? 'absolute' : 'sticky top-0 border-b border-line bg-bg/80 backdrop-blur',
+        deck ? 'fixed top-0' : 'sticky top-0 border-b border-line bg-bg/80 backdrop-blur',
       ]}
     >
-      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-5">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4">
         <a href="/" class="flex items-center gap-3 font-bold no-underline">
           <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
             <path d="M6 4v18M6 13c0-5 14-2 14-8M6 13c0 5 14 2 14 8" stroke="var(--c2)" stroke-width="2"></path>
@@ -73,12 +73,12 @@ const isStaging = Boolean(process.env.NETLIFY);
           </svg>
           <span>{site.name}</span>
         </a>
-        <nav aria-label="メインメニュー">
-          <ul class="flex flex-wrap gap-x-6 text-sm font-medium">
+        <nav aria-label="メインメニュー" class="max-w-full">
+          <ul class="flex gap-x-5 overflow-x-auto whitespace-nowrap text-sm font-medium">
             {
               nav.map((item) => (
                 <li>
-                  <a href={item.href} class="text-ink/80 no-underline transition-colors hover:text-c1">
+                  <a href={item.href} class="nav-link text-ink/80 no-underline transition-colors hover:text-c1">
                     {item.label}
                   </a>
                 </li>
@@ -93,20 +93,24 @@ const isStaging = Boolean(process.env.NETLIFY);
       <slot />
     </main>
 
-    <footer class="mt-28 border-t border-line">
-      <div class="wrap grid gap-6 py-12 text-sm text-muted md:grid-cols-[1fr_auto]">
-        <div>
-          <p class="text-base font-bold text-ink">{site.name}</p>
-          <p>{site.nameEn}</p>
-          <p class="mt-2">{site.affiliation}</p>
-          <p>{site.address}</p>
-        </div>
-        <div class="md:text-right">
-          <p class="font-mono">{site.email}</p>
-          <p><a class="link" href={site.github}>GitHub</a></p>
-        </div>
-      </div>
-    </footer>
+    {
+      !deck && (
+        <footer class="mt-28 border-t border-line">
+          <div class="wrap grid gap-6 py-12 text-sm text-muted md:grid-cols-[1fr_auto]">
+            <div>
+              <p class="text-base font-bold text-ink">{site.name}</p>
+              <p>{site.nameEn}</p>
+              <p class="mt-2">{site.affiliation}</p>
+              <p>{site.address}</p>
+            </div>
+            <div class="md:text-right">
+              <p class="font-mono">{site.email}</p>
+              <p><a class="link" href={site.github}>GitHub</a></p>
+            </div>
+          </div>
+        </footer>
+      )
+    }
 
     <script is:inline>
       // .reveal の要素を，画面に入ったときに表示する

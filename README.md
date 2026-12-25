@@ -19,7 +19,8 @@ npm run build    # dist/ に静的ファイルを出力
 |---|---|
 | 研究室名，所属，連絡先 | `src/site.config.ts` |
 | ニュース | `src/content/news/` にMarkdownを1つ追加 |
-| 研究テーマ | `src/content/research/` にMarkdownを1つ追加 |
+| 研究テーマ（3つの柱） | `src/content/research/` にMarkdownを1つ追加 |
+| 成果の数字 | `src/data/findings.yaml` に1件追加 |
 | メンバー | `src/data/members.yaml` に1人分を追加 |
 | 業績 | `src/data/publications.bib` にBibTeXを追加 |
 | 色，書体 | `src/styles/global.css` の冒頭 |
@@ -37,6 +38,16 @@ tag: 発表        # お知らせ / 発表 / 受賞 / イベント
 
 本文をここに書く．
 ```
+
+## トップページの構成
+
+トップページは，縦に長くスクロールするのではなく，1画面ずつ横にめくる作りです．ホイール，トラックパッド，← → キー，スワイプ，下部のボタン，メニューのどれでもめくれます．各ページには `#research` のようなURLが付きます．
+
+- ページの中身と並び：`src/pages/index.astro`（`<section ... data-panel>` が1ページ．`labels` の並びも合わせて直す）
+- めくる動作：`src/components/DeckControls.astro`
+- 背景のコミットグラフ：`src/components/HeroGraph.astro`
+
+メンバー一覧，業績一覧，ニュースの各記事は，通常の縦スクロールのページです．
 
 ## 公開までの流れ（継続的デリバリー）
 

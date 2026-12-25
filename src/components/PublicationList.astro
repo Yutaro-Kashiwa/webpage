@@ -8,20 +8,20 @@ interface Props {
 const { entries } = Astro.props;
 
 // 年ごとにまとめ，新しい年から並べる
-const byYear = new Map<number, CollectionEntry<'publications'>[]>();
+const byYear = new Map<number | undefined, CollectionEntry<'publications'>[]>();
 for (const entry of entries) {
   const list = byYear.get(entry.data.year) ?? [];
   list.push(entry);
   byYear.set(entry.data.year, list);
 }
-const years = [...byYear.keys()].sort((a, b) => b - a);
+const years = [...byYear.keys()].sort((a, b) => (b ?? 9999) - (a ?? 9999));
 ---
 
 <div class="border-t border-line">
   {
     years.map((year) => (
       <section class="grid gap-x-6 gap-y-3 border-b border-line py-8 md:grid-cols-[9rem_1fr]">
-        <h3 class="font-display text-2xl font-semibold text-ink/45">{year}</h3>
+        <h3 class="font-display text-2xl font-semibold text-ink/45">{year ?? '準備中'}</h3>
         <ul class="grid gap-5">
           {byYear.get(year)!.map(({ data }) => (
             <li class="max-w-[46rem]">

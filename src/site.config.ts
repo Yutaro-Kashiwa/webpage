@@ -1,10 +1,10 @@
 // サイト全体で使う基本情報．研究室名や連絡先はここだけ直せば全ページに反映される．
 export const site = {
-  name: 'ソフトウェア工学研究室',
-  nameEn: 'Software Engineering Laboratory',
+  name: '柏研究室（仮称）',
+  nameEn: 'Kashiwa Lab',
   affiliation: '○○大学 大学院 ○○研究科',
   description:
-    'ソフトウェアが長く使われ続けるための技術を研究しています．開発履歴の分析，コードレビューやテストの支援，AIを使った開発支援に取り組みます．',
+    'AIエージェントによるソフトウェア開発を，大量の開発履歴から科学する研究室です．AIと人間の違いをデータで明らかにし，エージェントを改善する指針を作ります．',
   email: 'contact@example.ac.jp',
   address: '〒000-0000 ○○県○○市○○ 0000-0 ○○棟 0階',
   github: 'https://github.com/',
@@ -14,6 +14,7 @@ export const site = {
 
 export const nav = [
   { href: '/#research', label: '研究' },
+  { href: '/#findings', label: '成果' },
   { href: '/#members', label: 'メンバー' },
   { href: '/#publications', label: '業績' },
   { href: '/#news', label: 'ニュース' },

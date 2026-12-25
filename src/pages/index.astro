@@ -1,151 +1,285 @@
 ---
+import DeckControls from '../components/DeckControls.astro';
 import HeroGraph from '../components/HeroGraph.astro';
-import MemberGrid from '../components/MemberGrid.astro';
 import NewsLog from '../components/NewsLog.astro';
-import PublicationList from '../components/PublicationList.astro';
 import Base from '../layouts/Base.astro';
-import { getMembers, getNews, getPublications, getResearch } from '../lib/content';
+import { getFindings, getMembers, getNews, getPublications, getResearch } from '../lib/content';
 import { site } from '../site.config';
 
 const research = await getResearch();
+const findings = await getFindings();
 const members = (await getMembers()).filter((m) => m.data.role !== 'alumni');
-const publications = (await getPublications()).slice(0, 5);
-const news = (await getNews()).slice(0, 5);
+const publications = (await getPublications()).slice(0, 6);
+const news = (await getNews()).slice(0, 4);
 const tones = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
+const circled = ['①', '②', '③', '④', '⑤', '⑥'];
+
+// ページの並び．idはURLの # と対応する．
+const labels = ['トップ', '研究', '成果', 'メンバー', '業績', 'ニュース', '進学・見学'];
 ---
 
-<Base overlayHeader>
-  <section class="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
-    <HeroGraph />
-    <!-- 文字を読みやすくするための暗幕 -->
-    <div
-      class="pointer-events-none absolute inset-0 max-md:bg-bg/55 bg-[linear-gradient(90deg,var(--bg)_0%,color-mix(in_srgb,var(--bg)_72%,transparent)_45%,transparent_85%),linear-gradient(0deg,var(--bg)_2%,transparent_42%)]"
-    >
-    </div>
+<Base deck>
+  <HeroGraph />
 
-    <div class="wrap relative pb-14 pt-32 md:pb-20">
-      <p class="mb-6 font-medium text-muted">{site.affiliation}</p>
-      <h1 class="hero-title" lang="en">
-        <span>Software</span>
-        <span>never stops</span>
-        <span class="grad-text">changing.</span>
-      </h1>
-      <div class="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-        <div class="max-w-[36rem]">
-          <p class="text-xl font-bold leading-relaxed md:text-2xl">
-            変わり続けるソフトウェアを，科学する．
-          </p>
-          <p class="mt-3 text-ink/75">{site.description}</p>
+  <div class="deck" data-deck>
+    <div class="deck-track" data-track>
+      <!-- 1. トップ -->
+      <section id="top" class="panel is-active" data-panel aria-label="トップ">
+        <div
+          class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--bg)_0%,color-mix(in_srgb,var(--bg)_72%,transparent)_45%,transparent_85%),linear-gradient(0deg,var(--bg)_2%,transparent_42%)] max-md:bg-bg/55"
+        >
         </div>
-        <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a class="btn" href="#research">研究内容を見る</a>
-          <a class="link" href="#join">進学・見学を相談する</a>
-        </p>
-      </div>
-      {
-        site.isSample && (
-          <p class="mt-8 text-sm text-muted">
-            このサイトは試作です．研究室名，メンバー，業績，ニュースは仮の内容です．
-          </p>
-        )
-      }
-    </div>
-  </section>
-
-  <div class="wrap grid gap-28 pt-28 md:gap-40 md:pt-40">
-    <section id="research" aria-labelledby="h-research">
-      <div class="reveal">
-        <h2 id="h-research" class="sec-title" lang="en">Research</h2>
-        <p class="sec-sub">研究</p>
-      </div>
-      <ul class="mt-12 border-b border-line">
-        {
-          research.map(({ data }, i) => (
-            <li
-              class="theme-row reveal grid gap-x-12 gap-y-4 px-1 py-10 md:grid-cols-[5fr_4fr] md:py-14"
-              style={`--tone:${tones[i % tones.length]}`}
-            >
-              <h3 class="text-2xl font-black leading-snug md:text-4xl md:leading-tight">{data.title}</h3>
-              <div class="md:pt-2">
-                <p class="max-w-[34rem] text-ink/85">{data.summary}</p>
-                <ul class="mt-5 flex flex-wrap gap-2 text-sm">
-                  {data.keywords.map((k) => (
-                    <li class="rounded-full border border-line px-3 py-0.5 text-muted">{k}</li>
-                  ))}
-                </ul>
+        <div class="panel-scroll">
+          <div class="wrap">
+            <p class="mb-5 font-medium text-muted" data-in style="--i:0">{site.affiliation}</p>
+            <h1 class="hero-title" lang="en">
+              <span data-in style="--i:1">Do AI agents</span>
+              <span data-in style="--i:2">code like</span>
+              <span class="grad-text" data-in style="--i:3">humans?</span>
+            </h1>
+            <div class="mt-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-end" data-in style="--i:5">
+              <div class="max-w-[38rem]">
+                <p class="text-xl font-bold leading-relaxed md:text-2xl">
+                  AIは，人間と同じようにコードを書くのか．
+                </p>
+                <p class="mt-2 text-ink/75">{site.description}</p>
               </div>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section id="members" aria-labelledby="h-members">
-      <div class="reveal">
-        <h2 id="h-members" class="sec-title" lang="en">Members</h2>
-        <p class="sec-sub">メンバー</p>
-      </div>
-      <div class="reveal mt-12">
-        <MemberGrid entries={members} />
-      </div>
-      <p class="mt-10"><a class="link" href="/members/">卒業生を含む全員を見る</a></p>
-    </section>
-
-    <section id="publications" aria-labelledby="h-publications">
-      <div class="reveal">
-        <h2 id="h-publications" class="sec-title" lang="en">Publications</h2>
-        <p class="sec-sub">業績</p>
-      </div>
-      <div class="reveal mt-12">
-        <PublicationList entries={publications} />
-      </div>
-      <p class="mt-10"><a class="link" href="/publications/">すべての業績を見る</a></p>
-    </section>
-
-    <section id="news" aria-labelledby="h-news">
-      <div class="reveal">
-        <h2 id="h-news" class="sec-title" lang="en">News</h2>
-        <p class="sec-sub">ニュース</p>
-      </div>
-      <div class="reveal mt-12">
-        <NewsLog entries={news} />
-      </div>
-      <p class="mt-10"><a class="link" href="/news/">過去のニュースを見る</a></p>
-    </section>
-
-    <section
-      id="join"
-      aria-labelledby="h-join"
-      class="reveal relative isolate overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 md:px-16 md:py-24"
-    >
-      <!-- 3色のぼかした光 -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 -z-10 opacity-60 [background:radial-gradient(40rem_22rem_at_0%_100%,color-mix(in_srgb,var(--c2)_45%,transparent),transparent),radial-gradient(34rem_20rem_at_100%_0%,color-mix(in_srgb,var(--c1)_35%,transparent),transparent),radial-gradient(26rem_16rem_at_85%_110%,color-mix(in_srgb,var(--c3)_35%,transparent),transparent)]"
-      >
-      </div>
-      <h2 id="h-join" class="sec-title" lang="en">Join us</h2>
-      <p class="sec-sub text-ink/70">進学・見学</p>
-      <div class="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-[3fr_2fr]">
-        <div class="max-w-[36rem]">
-          <p class="text-xl font-bold leading-relaxed md:text-2xl">
-            開発の現場で起きていることを，データで確かめたい人を歓迎します．
-          </p>
-          <p class="mt-5 text-ink/85">
-            プログラミングの経験は入学時点で問いません．配属後に，実際のオープンソースプロジェクトを読みながら身につけます．見学は随時受け付けています．希望日と，関心のある研究テーマをメールで知らせてください．
-          </p>
+              <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a class="btn" href="#research">研究内容を見る</a>
+                <a class="link" href="#join">進学・見学を相談する</a>
+              </p>
+            </div>
+            {
+              site.isSample && (
+                <p class="mt-6 text-sm text-muted" data-in style="--i:6">
+                  このサイトは試作です．研究室名，所属，連絡先，ニュースは仮の内容です．
+                </p>
+              )
+            }
+          </div>
         </div>
-        <dl class="grid content-start gap-5 text-sm">
-          <div>
-            <dt class="text-ink/60">連絡先</dt>
-            <dd class="font-mono text-lg">{site.email}</dd>
+      </section>
+
+      <!-- 2. 研究（3つの柱） -->
+      <section id="research" class="panel panel-veil" data-panel aria-labelledby="h-research">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-research" class="deck-title" lang="en">Research</h2>
+              <p class="sec-sub">研究</p>
+              <p class="mt-6 text-2xl font-black leading-snug">
+                AI <span class="grad-text">×</span> ソフトウェア開発
+              </p>
+              <p class="mt-3 max-w-[24rem] text-ink/80">
+                AI for SE と呼ばれる分野で，3つの柱を立てて研究しています．
+              </p>
+            </div>
+            <ol class="border-b border-line">
+              {
+                research.map(({ data }, i) => (
+                  <li
+                    class="theme-row grid gap-x-8 gap-y-2 px-1 py-6 md:grid-cols-[auto_1fr] md:py-7"
+                    style={`--tone:${tones[i % tones.length]}; --i:${i + 1}`}
+                    data-in
+                  >
+                    <span class="font-display text-3xl font-semibold leading-none text-[var(--tone)]" aria-hidden="true">
+                      {circled[i]}
+                    </span>
+                    <div>
+                      <h3 class="text-xl font-black leading-snug md:text-3xl">{data.title}</h3>
+                      <p class="mt-2 max-w-[36rem] text-ink/85">{data.summary}</p>
+                      {data.detail && (
+                        <p class="mt-3">
+                          <a class="link" href={`#${data.detail}`}>
+                            これまでに分かったことを見る
+                          </a>
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
           </div>
-          <div>
-            <dt class="text-ink/60">場所</dt>
-            <dd>{site.address}</dd>
+        </div>
+      </section>
+
+      <!-- 3. 成果（柱③の数字） -->
+      <section id="findings" class="panel panel-veil" data-panel aria-labelledby="h-findings">
+        <div class="panel-scroll">
+          <div class="wrap">
+            <div class="grid gap-x-14 gap-y-3 lg:grid-cols-[4fr_8fr] lg:items-end" data-in style="--i:0">
+              <div>
+                <h2 id="h-findings" class="deck-title" lang="en">Findings</h2>
+                <p class="sec-sub">成果</p>
+              </div>
+              <p class="max-w-[40rem] text-lg font-bold leading-relaxed">
+                柱③「AIによる開発の実態を分析する」から．GitHubに残った開発履歴を調べて，分かってきたことです．
+              </p>
+            </div>
+            <ul class="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+              {
+                findings.map(({ data }, i) => (
+                  <li
+                    class="border-t border-line pt-5"
+                    style={`--tone:${tones[i % tones.length]}; --i:${i + 1}`}
+                    data-in
+                  >
+                    <p class="stat-value">{data.value}</p>
+                    <p class="mt-4 leading-relaxed">{data.label}</p>
+                    <p class="mt-2 text-sm leading-snug text-muted" lang="en">
+                      {data.source}
+                    </p>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="mt-8 max-w-[46rem] text-ink/85 lg:mt-12" data-in style="--i:5">
+              開発者を賢くするのではなく，開発の環境と道具を整える．相手がAIになっても，ソフトウェア工学のやるべきことは変わりません．
+            </p>
           </div>
-        </dl>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <!-- 4. メンバー -->
+      <section id="members" class="panel panel-veil" data-panel aria-labelledby="h-members">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-members" class="deck-title" lang="en">Members</h2>
+              <p class="sec-sub">メンバー</p>
+              <p class="mt-6"><a class="link" href="/members/">全員を見る</a></p>
+            </div>
+            <ul class="grid gap-5 sm:grid-cols-2">
+              {
+                members.map(({ data }, i) => (
+                  <li
+                    class="rounded-2xl border border-line bg-surface/80 p-6"
+                    style={`--tone:${tones[i % tones.length]}; --i:${i + 1}`}
+                    data-in
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="grid size-16 place-items-center rounded-full text-2xl font-black text-bg [background:linear-gradient(135deg,var(--tone),var(--c2))]"
+                    >
+                      {data.name.slice(0, 1)}
+                    </span>
+                    <p class="mt-5 text-2xl font-black leading-snug">{data.name}</p>
+                    {data.nameEn && <p class="text-sm text-muted" lang="en">{data.nameEn}</p>}
+                    <p class="mt-2 text-sm text-muted">{data.title}</p>
+                    <p class="mt-1 text-sm text-ink/85">{data.interests.join('，')}</p>
+                  </li>
+                ))
+              }
+              <li
+                class="grid content-center rounded-2xl border border-dashed border-line p-6"
+                style={`--i:${members.length + 1}`}
+                data-in
+              >
+                <p class="text-xl font-black leading-snug">学生を募集しています</p>
+                <p class="mt-2 text-sm text-ink/80">新しい研究室です．立ち上げから一緒に研究する人を探しています．</p>
+                <p class="mt-4"><a class="link" href="#join">進学・見学について</a></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 業績 -->
+      <section id="publications" class="panel panel-veil" data-panel aria-labelledby="h-publications">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-publications" class="deck-title" lang="en">Papers</h2>
+              <p class="sec-sub">業績</p>
+              <p class="mt-6"><a class="link" href="/publications/">すべての業績を見る</a></p>
+            </div>
+            <ul class="min-w-0 border-b border-line" lang="en">
+              {
+                publications.map(({ data }, i) => (
+                  <li class="border-t border-line py-3.5" style={`--i:${i + 1}`} data-in>
+                    <p class="font-bold leading-snug">
+                      {data.url || data.doi ? (
+                        <a class="link" href={data.url ?? `https://doi.org/${data.doi}`}>
+                          {data.title}
+                        </a>
+                      ) : (
+                        data.title
+                      )}
+                    </p>
+                    <p class="mt-1 truncate text-sm text-muted">
+                      {data.authors.join(', ')}
+                    </p>
+                    {data.venue && (
+                      <p class="truncate text-sm text-ink/75">
+                        {data.venue}
+                        {data.year && `, ${data.year}`}
+                      </p>
+                    )}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ニュース -->
+      <section id="news" class="panel panel-veil" data-panel aria-labelledby="h-news">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-news" class="deck-title" lang="en">News</h2>
+              <p class="sec-sub">ニュース</p>
+              <p class="mt-6"><a class="link" href="/news/">過去のニュースを見る</a></p>
+            </div>
+            <div data-in style="--i:1">
+              <NewsLog entries={news} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 進学・見学 -->
+      <section id="join" class="panel panel-veil" data-panel aria-labelledby="h-join">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 -z-10 opacity-50 [background:radial-gradient(46rem_26rem_at_0%_100%,color-mix(in_srgb,var(--c2)_45%,transparent),transparent),radial-gradient(38rem_22rem_at_100%_0%,color-mix(in_srgb,var(--c1)_32%,transparent),transparent),radial-gradient(30rem_18rem_at_88%_105%,color-mix(in_srgb,var(--c3)_32%,transparent),transparent)]"
+        >
+        </div>
+        <div class="panel-scroll">
+          <div class="wrap">
+            <h2 id="h-join" class="hero-title" lang="en" data-in style="--i:0">Join us.</h2>
+            <p class="sec-sub text-ink/70" data-in style="--i:1">進学・見学</p>
+            <div class="mt-8 grid gap-x-14 gap-y-8 md:grid-cols-[3fr_2fr]">
+              <div class="max-w-[38rem]" data-in style="--i:2">
+                <p class="text-xl font-bold leading-relaxed md:text-2xl">
+                  AIが書いたコードで世界が動く時代に，何が起きているのかを確かめたい人を歓迎します．
+                </p>
+                <p class="mt-4 text-ink/85">
+                  見学は随時受け付けています．希望日と，関心のある研究テーマをメールで知らせてください．
+                </p>
+              </div>
+              <dl class="grid content-start gap-4 text-sm" data-in style="--i:3">
+                <div>
+                  <dt class="text-ink/60">連絡先</dt>
+                  <dd class="font-mono text-lg">{site.email}</dd>
+                </div>
+                <div>
+                  <dt class="text-ink/60">場所</dt>
+                  <dd>{site.affiliation}</dd>
+                  <dd>{site.address}</dd>
+                </div>
+                <div>
+                  <dd><a class="link" href={site.github}>GitHub</a></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
+
+  <DeckControls labels={labels} />
 </Base>

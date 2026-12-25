@@ -24,6 +24,8 @@ const research = defineCollection({
     summary: z.string(),
     keywords: z.array(z.string()).default([]),
     order: z.number().default(99),
+    // 詳しいページがあるとき，そのページのid（例 findings）
+    detail: z.string().optional(),
   }),
 });
 
@@ -37,6 +39,17 @@ const members = defineCollection({
     title: z.string(),
     interests: z.array(z.string()).default([]),
     url: z.url().optional(),
+  }),
+});
+
+// 研究成果の数字：src/data/findings.yaml に1件足す
+const findings = defineCollection({
+  loader: file('./src/data/findings.yaml'),
+  schema: z.object({
+    value: z.string(),
+    label: z.string(),
+    source: z.string(),
+    order: z.number().default(99),
   }),
 });
 
@@ -80,12 +93,13 @@ const publications = defineCollection({
     kind: z.string(),
     title: z.string(),
     authors: z.array(z.string()).min(1),
-    venue: z.string(),
-    year: z.coerce.number().int(),
+    venue: z.string().default(''),
+    // 発行年が未定（プレプリントなど）のときは省略できる
+    year: z.coerce.number().int().optional(),
     pages: z.string().optional(),
     doi: z.string().optional(),
     url: z.url().optional(),
   }),
 });
 
-export const collections = { news, research, members, publications };
+export const collections = { news, research, members, findings, publications };

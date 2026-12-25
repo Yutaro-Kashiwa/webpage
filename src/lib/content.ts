@@ -19,5 +19,11 @@ export async function getMembers() {
 
 export async function getPublications() {
   const all = await getCollection('publications');
-  return all.sort((a, b) => b.data.year - a.data.year);
+  // 年が未入力のものを先頭に置き，あとは新しい順
+  return all.sort((a, b) => (b.data.year ?? 9999) - (a.data.year ?? 9999));
+}
+
+export async function getFindings() {
+  const all = await getCollection('findings');
+  return all.sort((a, b) => a.data.order - b.data.order);
 }

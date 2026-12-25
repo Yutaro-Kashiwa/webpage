@@ -1,9 +1,10 @@
 ---
 // ヒーロー背景の動くコミットグラフ．
 // ブランチが分かれ，コミットが並び，また合流する様子を，右から左へ流し続ける．
+// ページをめくると，window.labGraph.to(番号) でグラフが一気に流れる．
 ---
 
-<canvas id="hero-graph" class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+<canvas id="hero-graph" class="fixed inset-0 size-full" aria-hidden="true"></canvas>
 
 <script is:inline>
   (() => {
@@ -85,9 +86,23 @@
       ctx.bezierCurveTo(ox + b.x1 - CURVE / 2, yl, ox + b.x1 - CURVE / 2, yp, ox + b.x1, yp);
     }
 
+    // ページをめくったぶんだけ，グラフを余分に流す
+    let shift = 0;
+    let shiftTarget = 0;
+    window.labGraph = {
+      to(i) {
+        shiftTarget = i * 560;
+        if (reduce) {
+          shift = shiftTarget;
+          draw(40000);
+        }
+      },
+    };
+
     function draw(time) {
       ctx.clearRect(0, 0, w, h);
-      const scroll = (time * 0.022) % WORLD;
+      shift += (shiftTarget - shift) * 0.055;
+      const scroll = (((time * 0.022 + shift) % WORLD) + WORLD) % WORLD;
       for (let ox = -scroll; ox < w; ox += WORLD) {
         for (const b of branches) {
           if (ox + b.x1 < -20 || ox + b.x0 > w + 20) continue;
@@ -132,11 +147,8 @@
       }
     }
 
-    let visible = true;
-    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
-
     function loop(time) {
-      if (visible && !document.hidden) draw(time);
+      if (!document.hidden) draw(time);
       requestAnimationFrame(loop);
     }
 
