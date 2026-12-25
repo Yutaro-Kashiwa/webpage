@@ -387,6 +387,8 @@
     color: var(--bg);
   }
 
+  /* トップのページを開いているときだけ出す */
+  :root:not(:has(#top.is-active)) .hero-picker,
   .sheet-open .hero-picker {
     display: none;
   }
@@ -735,6 +737,75 @@ html[data-vt='close']::view-transition-new(root) {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* 業績の種別タグと，絞り込みボタン */
+@layer components {
+  .pub-tag {
+    display: inline-block;
+    padding: 0.05rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+
+  /* 論文誌：塗り，国際会議フル：青い枠，ショート：黒い枠，その他：灰色の枠 */
+  .pub-tag[data-cat='journal'] {
+    border-color: var(--c1);
+    background: var(--c1);
+    color: var(--bg);
+  }
+
+  .pub-tag[data-cat='full'] {
+    border-color: var(--c1);
+    color: var(--c1);
+  }
+
+  .pub-tag[data-cat='short'] {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .pub-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .pub-filter > span {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.65;
+  }
+
+  .pub-filter:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+
+  .pub-filter[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .pub-filter:disabled {
+    opacity: 0.4;
   }
 }
 

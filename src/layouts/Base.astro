@@ -179,6 +179,21 @@ const isStaging = Boolean(process.env.NETLIFY);
     }
 
     <script is:inline>
+      // 業績を種別のタグで絞り込む．
+      // シートは後から読み込まれるので，ボタンに直接ではなく document で受ける．
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest?.('[data-pub-filter]');
+        if (!btn) return;
+        const list = btn.closest('[data-pub-list]');
+        const cat = btn.dataset.pubFilter;
+        list.querySelectorAll('[data-pub-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        list.querySelectorAll('[data-pub-cat]').forEach((li) => (li.hidden = Boolean(cat) && li.dataset.pubCat !== cat));
+        // 1件も残らない年は，年ごと隠す
+        list.querySelectorAll('[data-pub-year]').forEach((sec) => {
+          sec.hidden = !sec.querySelector('[data-pub-cat]:not([hidden])');
+        });
+      });
+
       // 言語を切り替えるとき，トップページでは開いているページ（#research など）を引き継ぐ
       document.querySelectorAll('[data-lang-switch]').forEach((a) => {
         a.addEventListener('click', () => {

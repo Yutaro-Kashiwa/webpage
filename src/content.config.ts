@@ -82,6 +82,18 @@ const findings = defineCollection({
   }),
 });
 
+// 業績の種別（タグ）．BibTeXの種類から決める：
+//   @article → journal（論文誌），@inproceedings → full（国際会議フルペーパー），それ以外 → other（その他）
+// ショートペーパーなど，これと違うときは，BibTeXに category = {short} のように書く．
+const categories = ['journal', 'full', 'short', 'other'] as const;
+function categoryOf(type: string, explicit: string | undefined) {
+  const given = explicit?.trim().toLowerCase();
+  if (given) return given; // 値が正しいかは，下の schema が確かめる
+  if (type === 'article') return 'journal';
+  if (type === 'inproceedings' || type === 'conference') return 'full';
+  return 'other';
+}
+
 // 業績：src/data/publications.bib をそのまま読む
 const bibPath = './src/data/publications.bib';
 const bibtexLoader: Loader = {
@@ -96,6 +108,7 @@ const bibtexLoader: Loader = {
           id: entry.key,
           data: {
             kind: entry.type,
+            category: categoryOf(entry.type, f.category),
             title: f.title,
             authors: parseAuthors(f.author ?? ''),
             venue: f.journal ?? f.booktitle ?? f.publisher ?? '',
@@ -125,6 +138,7 @@ const publications = defineCollection({
   loader: bibtexLoader,
   schema: z.object({
     kind: z.string(),
+    category: z.enum(categories),
     title: z.string(),
     authors: z.array(z.string()).min(1),
     venue: z.string().default(''),

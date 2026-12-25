@@ -312,12 +312,17 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
                     <p class="mt-1 truncate text-sm text-muted">
                       {data.authors.join(', ')}
                     </p>
-                    {data.venue && (
-                      <p class="truncate text-sm text-ink/75">
-                        {data.venue}
-                        {data.year && `, ${data.year}`}
-                      </p>
-                    )}
+                    <p class="mt-1 flex items-center gap-2 text-sm text-ink/75">
+                      <span class="pub-tag" data-cat={data.category} lang={lang}>
+                        {t.categories[data.category]}
+                      </span>
+                      {data.venue && (
+                        <span class="truncate">
+                          {data.venue}
+                          {data.year && `, ${data.year}`}
+                        </span>
+                      )}
+                    </p>
                   </li>
                 ))
               }

@@ -1,13 +1,18 @@
 ---
+// 業績の一覧．各論文に種別のタグ（論文誌，国際会議フル，国際会議ショート，その他）を付ける．
+// filterable を付けると，タグで絞り込むボタンが出る（動作は Base.astro のスクリプト）．
 import type { CollectionEntry } from 'astro:content';
 import { type Lang, ui } from '../i18n';
 
 interface Props {
   entries: CollectionEntry<'publications'>[];
   lang: Lang;
+  filterable?: boolean;
 }
 
-const { entries, lang } = Astro.props;
+const { entries, lang, filterable = false } = Astro.props;
+const t = ui[lang];
+const order = ['journal', 'full', 'short', 'other'] as const;
 
 // 年ごとにまとめ，新しい年から並べる（年が未入力のものは先頭）
 const byYear = new Map<number | undefined, CollectionEntry<'publications'>[]>();
@@ -17,34 +22,63 @@ for (const entry of entries) {
   byYear.set(entry.data.year, list);
 }
 const years = [...byYear.keys()].sort((a, b) => (b ?? 9999) - (a ?? 9999));
+const count = (c: string) => entries.filter((e) => e.data.category === c).length;
 ---
 
-<div class="border-t border-line">
+<div data-pub-list>
   {
-    years.map((year) => (
-      <section class="grid gap-x-6 gap-y-3 border-b border-line py-8 md:grid-cols-[9rem_1fr]">
-        <h3 class="font-display text-2xl font-semibold text-ink/45">{year ?? ui[lang].pending}</h3>
-        <ul class="grid gap-5" lang="en">
-          {byYear.get(year)!.map(({ data }) => (
-            <li class="max-w-[46rem]">
-              <p class="font-medium leading-snug">
-                {data.url || data.doi ? (
-                  <a class="link" href={data.url ?? `https://doi.org/${data.doi}`}>
-                    {data.title}
-                  </a>
-                ) : (
-                  data.title
-                )}
-              </p>
-              <p class="text-sm text-muted">{data.authors.join(', ')}</p>
-              <p class="text-sm">
-                {data.venue}
-                {data.pages && `, pp. ${data.pages.replace('--', '–')}`}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
+    filterable && (
+      <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label={t.filter}>
+        <button type="button" class="pub-filter" data-pub-filter="" aria-pressed="true">
+          {t.all}
+          <span>{entries.length}</span>
+        </button>
+        {order.map((c) => (
+          <button type="button" class="pub-filter" data-pub-filter={c} aria-pressed="false" disabled={count(c) === 0}>
+            {t.categories[c]}
+            <span>{count(c)}</span>
+          </button>
+        ))}
+      </div>
+    )
   }
+
+  <div class="border-t border-line">
+    {
+      years.map((year) => (
+        <section class="grid gap-x-6 gap-y-3 border-b border-line py-8 md:grid-cols-[9rem_1fr]" data-pub-year>
+          <h3 class="font-display text-2xl font-semibold text-ink/45">{year ?? t.pending}</h3>
+          <ul class="grid gap-6">
+            {byYear.get(year)!.map(({ data }) => (
+              <li class="max-w-[46rem]" data-pub-cat={data.category}>
+                <p>
+                  <span class="pub-tag" data-cat={data.category}>
+                    {t.categories[data.category]}
+                  </span>
+                </p>
+                <p class="mt-1.5 font-medium leading-snug" lang="en">
+                  {data.url || data.doi ? (
+                    <a class="link" href={data.url ?? `https://doi.org/${data.doi}`}>
+                      {data.title}
+                    </a>
+                  ) : (
+                    data.title
+                  )}
+                </p>
+                <p class="text-sm text-muted" lang="en">
+                  {data.authors.join(', ')}
+                </p>
+                {data.venue && (
+                  <p class="text-sm" lang="en">
+                    {data.venue}
+                    {data.pages && `, pp. ${data.pages.replace('--', '–')}`}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
 </div>
