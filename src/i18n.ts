@@ -31,7 +31,7 @@ export const ui = {
     menu: 'メインメニュー',
     switchTo: 'English',
     switchLabel: 'Switch to English',
-    nav: { research: '研究', findings: '成果', members: 'メンバー', publications: '業績', news: 'ニュース', join: '進学・見学' },
+    nav: { research: '研究', members: 'メンバー', publications: '業績', news: 'ニュース', join: '進学・見学' },
     top: 'トップ',
     close: '閉じてメインページに戻る',
     detail: '詳細ページ',
@@ -42,11 +42,6 @@ export const ui = {
     researchLead: 'ソフトウェア開発',
     researchText: 'ソフトウェア開発を速くするために，3つの柱を立てて研究しています．',
     more: '詳しく見る',
-    numbers: '成果の数字を見る',
-    findingsLead: (n: string, title: string) =>
-      `柱${n}「${title}」から．GitHubに残った開発履歴を調べて，分かってきたことです．`,
-    findingsClose:
-      '開発者を賢くするのではなく，開発の環境と道具を整える．相手がAIになっても，ソフトウェア工学のやるべきことは変わりません．',
     people: '名',
     roles: { faculty: '教員・職員', doctor: '博士後期課程', master: '博士前期課程', bachelor: '学部生', alumni: '卒業生' },
     roleOf: { faculty: '教員', staff: '職員', doctor: '博士後期課程', master: '博士前期課程', bachelor: '学部生', alumni: '卒業生' },
@@ -94,7 +89,7 @@ export const ui = {
     menu: 'Main menu',
     switchTo: '日本語',
     switchLabel: '日本語に切り替える',
-    nav: { research: 'Research', findings: 'Findings', members: 'Members', publications: 'Papers', news: 'News', join: 'Join us' },
+    nav: { research: 'Research', members: 'Members', publications: 'Papers', news: 'News', join: 'Join us' },
     top: 'Top',
     close: 'Close and return to the main page',
     detail: 'Detail page',
@@ -105,11 +100,6 @@ export const ui = {
     researchLead: 'Software Engineering',
     researchText: 'To make software development faster, we work along three lines of research.',
     more: 'Read more',
-    numbers: 'See the numbers',
-    findingsLead: (n: string, title: string) =>
-      `From research line ${n}, "${title}". What we have learned from development history on GitHub.`,
-    findingsClose:
-      'Software engineering has never tried to make developers smarter. It builds better environments and tools. The job is the same when the developer is an AI.',
     people: 'people',
     roles: { faculty: 'Faculty and staff', doctor: 'Ph.D. students', master: "Master's students", bachelor: 'Undergraduates', alumni: 'Alumni' },
     roleOf: { faculty: 'Faculty', staff: 'Staff', doctor: 'Ph.D. student', master: "Master's student", bachelor: 'Undergraduate', alumni: 'Alumni' },

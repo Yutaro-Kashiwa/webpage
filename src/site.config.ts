@@ -27,4 +27,4 @@ export const site = {
 };
 
 // メニューの並び．id はトップページの各ページ（#research など）と対応する．
-export const navIds = ['research', 'findings', 'members', 'publications', 'news', 'join'] as const;
+export const navIds = ['research', 'members', 'publications', 'news', 'join'] as const;
