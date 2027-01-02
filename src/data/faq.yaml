@@ -1,0 +1,87 @@
+# 進学・見学のQ&A．1ブロックが1つの質問になる．
+# group：見出し（「入試について」など．同じ group の質問がまとめて並ぶ）
+# order：並び順．q / a：質問と答え．qEn / aEn：英語（省略すると日本語が出る）
+
+- id: major
+  order: 1
+  group: 入試について
+  groupEn: Entrance exam
+  q: 学部の専門がソフトウェアと全く違います．受験しても大丈夫ですか．
+  qEn: My undergraduate major has nothing to do with software. Can I still apply?
+  a: 大丈夫です．学部でソフトウェア工学を学んでこなかった人が大半で，ハードウェア，数学，物理，経済，心理など，さまざまな分野から来ています．
+  aEn: Yes. Most of our students did not study software engineering as undergraduates. They come from hardware engineering, mathematics, physics, economics, psychology and other fields.
+
+- id: programming
+  order: 2
+  group: 入試について
+  q: プログラミングに自信がありません．
+  qEn: I am not confident about my programming skills.
+  a: 問題ありません．プログラミング，統計，英語は入学してからの2年間で身につけます．入試は小論文と面接の比重が大きいので，まず研究室を見に来て，研究テーマを知ってください．
+  aEn: That is fine. You will learn programming, statistics and English during the two years of the program. The entrance exam weighs the essay and the interview heavily, so visit the lab first and get to know our research themes.
+
+- id: visit
+  order: 3
+  group: 見学・インターンシップについて
+  groupEn: Visits and internships
+  q: 見学はいつできますか．
+  qEn: When can I visit the lab?
+  a: 通年で受け付けています．オンラインでも相談できます．教員の出張もあるので，早めに連絡をもらえると調整しやすいです．
+  aEn: All year round. Online meetings are also possible. Faculty travel often, so the earlier you contact us, the easier it is to find a slot.
+
+- id: intern-what
+  order: 4
+  group: 見学・インターンシップについて
+  q: インターンシップでは何をしますか．
+  qEn: What do I do during an internship?
+  a: データの集め方と分析の練習から始めて，そのあとは自分のテーマに取り組みます．過去には，インターンシップの成果を国際会議の論文にまとめた例もあります．
+  aEn: You start with practice in collecting and analysing data, then work on a topic of your own. In the past, internship results have been written up as international conference papers.
+
+- id: intern-days
+  order: 5
+  group: 見学・インターンシップについて
+  q: 特定の曜日だけ，またはオンラインだけの参加はできますか．
+  qEn: Can I take part only on certain days, or only online?
+  a: どちらもできます．ただ，研究室の雰囲気を知るには，数日でも現地に来てもらうのが一番です．期間は1週間以上を勧めています．
+  aEn: Both are possible. That said, even a few days on site is the best way to get a feel for the lab. We recommend one week or longer.
+
+- id: intern-support
+  order: 6
+  group: 見学・インターンシップについて
+  q: 費用の支援はありますか．
+  qEn: Is there any financial support?
+  a: 宿泊と交通費の支援があります．足りないときは，申し込む前に相談してください．
+  aEn: Lodging and travel costs are supported. If that is not enough, please talk to us before you apply.
+
+- id: intern-apply
+  order: 7
+  group: 見学・インターンシップについて
+  q: いつまでに申し込めばよいですか．
+  qEn: How far in advance should I apply?
+  a: 1か月ほど前を目安にしてください．相談だけならいつでも構いません．
+  aEn: About one month in advance is a good guide. You are welcome to ask questions at any time.
+
+- id: change-topic
+  order: 8
+  group: 入学後について
+  groupEn: After you join
+  q: 小論文に書いた研究テーマを，そのまま続けないといけませんか．
+  qEn: Do I have to stick to the topic I wrote about in my application essay?
+  a: いいえ．入学後にテーマを変える人は珍しくありません．
+  aEn: No. Changing topics after enrolling is common.
+
+- id: own-topic
+  order: 9
+  group: 入学後について
+  q: 先輩がやっている研究しか選べませんか．
+  qEn: Can I only work on topics that current students are already on?
+  a: そんなことはありません．ソフトウェア開発に関わるテーマなら，自分で立てて構いません．まずは相談してください．
+  aEn: Not at all. If it relates to software development, you can propose your own topic. Come and talk to us first.
+
+- id: contact
+  order: 10
+  group: その他
+  groupEn: Anything else
+  q: ここにない質問があります．
+  qEn: My question is not listed here.
+  a: メールでお気軽に連絡してください．進路の相談だけでも構いません．
+  aEn: Just send us an email. We are happy to talk even if you only want advice about your options.

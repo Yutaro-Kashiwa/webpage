@@ -23,7 +23,8 @@ npm run build    # dist/ に静的ファイルを出力
 | 研究テーマ（3つの柱）と詳細ページ | `src/content/research/` のMarkdown．本文が詳細ページになる |
 | 成果の数字 | `src/data/findings.yaml` に1件追加 |
 | メンバー | `src/data/members.yaml` に1人分を追加．顔写真は `src/assets/members/` に置く |
-| 業績 | `src/data/publications.bib` にBibTeXを追加 |
+| 業績 | NAIST業績管理システムから取り込む（下記）．手で足すときは `src/data/publications.bib` |
+| 掲載先の格付け（CORE，Q1など） | `src/data/venue-ranks.ts` |
 | 色，書体 | `src/styles/global.css` の冒頭 |
 
 項目の書き忘れや型の間違いは，`npm run check` と `npm run build` がエラーにします．入力できる項目は `src/content.config.ts` に定義してあります．
@@ -33,14 +34,41 @@ npm run build    # dist/ に静的ファイルを出力
 ```yaml
 - id: yamada
   name: 山田 太郎
-  role: master            # faculty / staff / doctor / master / bachelor / alumni
-  title: 博士前期課程 1年
+  role: master            # 下の表のどれか
   photo: ../assets/members/yamada.jpg
   interests: [品質検証]
   bio: 短いプロフィールを2〜3文で書く．
 ```
 
-顔写真は縦長（4:5，幅600px以上）で，顔が中央やや上に来るものが合います．元の写真が大きくても，ビルド時に表示サイズへ縮小してWebPに変換します．`photo` を省略すると頭文字のアイコンになります．`sample-1.jpg` から `sample-6.jpg` は表示確認用のダミーです．
+`role` は職位です．肩書き（`title` / `titleEn`）は書かなければ `role` から決まるので，普通は書きません．学年など細かく出したいときだけ `title: 博士前期課程 1年` のように書きます．
+
+| `role` | 肩書き | English |
+|---|---|---|
+| `professor` | 教授 | Professor |
+| `associate` | 准教授 | Associate Professor |
+| `assistant` | 助教 | Assistant Professor |
+| `postdoc` | 博士研究員 | Postdoctoral Researcher |
+| `staff` | 職員 | Staff |
+| `doctor` | 博士後期課程 | Ph.D. student |
+| `master` | 博士前期課程 | Master's student |
+| `bachelor` | 学部生 | Undergraduate |
+| `alumni` | 卒業生 | Alumni |
+
+特任の教員は `appointed: true` を足します．肩書きに「特任」（英語は Specially Appointed）が付きます．
+
+```yaml
+- id: gianmario-voria
+  name: Gianmario Voria
+  nameEn: Gianmario Voria
+  role: assistant
+  appointed: true         # → 特任助教 / Specially Appointed Assistant Professor
+  photo: ../assets/members/gianmario-voria.jpg
+  interests: [AI for SE]
+```
+
+メンバー一覧では，`professor` から `staff` までが「教員・職員」としてまとめて並びます．並び順は上の表の順で，同じ職位なら特任でないほうが先です．
+
+顔写真は縦長（4:5，幅600px以上）で，顔が中央やや上に来るものが合います．元の写真が大きくても，ビルド時に表示サイズへ縮小してWebPに変換します．`photo` を省略すると頭文字のアイコンになります．
 
 ニュースの例：
 
@@ -52,6 +80,42 @@ tag: 発表        # お知らせ / 発表 / 受賞 / イベント
 ---
 
 本文をここに書く．
+```
+
+## 業績を更新する
+
+業績はNAIST業績管理システム（`api-research.naist.jp`）から取り込みます．
+
+```sh
+npm run fetch:publications
+```
+
+`src/data/naist-publications.json` が書き換わるので，差分を確認してコミットします．取得する講座名と絞り込む著者名は `src/site.config.ts` の `publications` で決めます．
+
+```ts
+publications: {
+  chair: 'ソフトウェア設計学',            // この講座の業績を取得する
+  author: 'Yutaro Kashiwa, 柏 祐太郎',   // この名前が著者にあるものだけ残す（空なら講座の全件）
+},
+```
+
+業績管理システムは講座名でしか絞り込めません．研究室が新しい講座名で登録されたら，`chair` をその名前に直して `author` を空にしてください．コマンドの引数でも一時的に変えられます（`node scripts/fetch-publications.mjs <講座名> <著者名>`）．
+
+表彰・受賞とマスコミ報道は業績一覧に出しません（ニュースで扱います）．
+
+### 手で書く業績
+
+取り込みに入らないもの（プレプリントなど）や，研究テーマとの結び付け（`keywords`）を付けたいものは `src/data/publications.bib` に書きます．題名かDOIが一致すれば，手で書いたほうが使われ，取り込んだぶんは出ません．
+
+### 掲載先の格付け
+
+`CORE A` や `Q1`，`Top 10%` は `src/data/venue-ranks.ts` に書いた掲載先の名前と照らして自動で付きます．個々の論文で上書きしたいときは，BibTeXに直接書きます．
+
+```bibtex
+rank     = {A*}        % 国際会議のCOREランク
+quartile = {Q1}        % 論文誌の四分位
+top      = {10%}       % 分野内で上位何%か
+marks    = {採択率18%}  % そのほか．カンマ区切りで複数
 ```
 
 ## サイトの構成
@@ -89,7 +153,7 @@ tag: 発表        # お知らせ / 発表 / 受賞 / イベント
 
 白地に黒い文字で，色は群青の1色です．色は `src/styles/global.css` 冒頭の `:root` で変えられます．背景は動かない点のグリッドで，トップの右側に点でできた「早送り」の矢印を置いています（`src/pages/[...lang]/index.astro` の `hero-mark`）．
 
-業績には種別のタグ（論文誌，国際会議フルペーパー，国際会議ショートペーパー，その他）が付き，業績一覧ではタグで絞り込めます．タグはBibTeXの種類から自動で決まります（`@article` は論文誌，`@inproceedings` は国際会議フルペーパー，ほかは「その他」）．ショートペーパーなどは `category = {short}` と書いて上書きします．
+業績には種別のタグ（論文誌，国際会議フルペーパー，国際会議ショートペーパー，国内発表，その他）が付き，業績一覧ではタグで絞り込めます．取り込んだ業績は業績管理システムの区分から，手で書いた業績はBibTeXの種類から自動で決まります（`@article` は論文誌，`@inproceedings` は国際会議フルペーパー，ほかは「その他」）．ショートペーパーなどは `category = {short}` と書いて上書きします．
 
 業績と成果の数字は，`keywords`（BibTeX）と `theme`（findings.yaml）に研究テーマのファイル名を書くと，そのテーマの詳細ページに出ます．
 

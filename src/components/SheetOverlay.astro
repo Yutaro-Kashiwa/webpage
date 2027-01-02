@@ -42,7 +42,7 @@ const t = ui[Astro.props.lang];
     const behind = ['[data-deck]', '.site-header', '[data-deck-bar]'].map((s) => document.querySelector(s));
     // プレビュー用の書き出しでは，URLを書き換えられないので履歴を使わない
     const useHistory = !root.hasAttribute('data-preview');
-    const SHEET_PATH = /^\/?(en\/)?(research|members|publications|news)(\/|$)/;
+    const SHEET_PATH = /^\/?(en\/)?(research|members|publications|news|faq|access)(\/|$)/;
     let depth = 0; // 履歴に積んだシートの数
     let opener = null;
 

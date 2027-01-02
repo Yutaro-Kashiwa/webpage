@@ -1,0 +1,56 @@
+---
+// ニュースの写真．写真がなければ，種別の色だけのタイルを出す．
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { type Lang, ui } from '../i18n';
+
+interface Props {
+  data: CollectionEntry<'news'>['data'];
+  lang: Lang;
+  // 表示する幅（px）．この2倍までの大きさの画像を自動で作る．
+  width: number;
+  // 縦横比．3:2で出す．
+  class?: string;
+}
+
+const { data, lang, width, class: className } = Astro.props;
+const height = Math.round((width * 2) / 3);
+const alt = data.photoAlt ?? '';
+// 種別ごとの色．写真がないときのタイルと，写真の下地に使う．
+const tone = { お知らせ: 'var(--c1)', 発表: 'var(--c1)', 受賞: 'var(--c3)', イベント: 'var(--c2)' }[data.tag];
+const box = 'overflow-hidden rounded-xl border border-line';
+---
+
+{
+  data.photo ? (
+    <span
+      class:list={[box, className]}
+      style={`display:block;background:color-mix(in srgb, ${tone} 8%, var(--surface))`}
+    >
+      <Image
+        src={data.photo}
+        alt={alt}
+        width={width * 2}
+        height={height * 2}
+        fit={data.photoFit}
+        loading="lazy"
+        class:list={['h-full w-full', data.photoFit === 'contain' ? 'object-contain p-2' : 'object-cover']}
+      />
+    </span>
+  ) : (
+    <span
+      aria-hidden="true"
+      class:list={[box, 'grid place-items-center', className]}
+      style={`background:
+        radial-gradient(color-mix(in srgb, ${tone} 34%, transparent) 1.2px, transparent 1.2px) 0 0 / 10px 10px,
+        linear-gradient(135deg, color-mix(in srgb, ${tone} 14%, var(--surface)), var(--surface))`}
+    >
+      <span
+        class="rounded-full border px-2.5 py-0.5 text-xs font-bold"
+        style={`color:${tone}; border-color:color-mix(in srgb, ${tone} 35%, transparent); background:var(--surface)`}
+      >
+        {ui[lang].tags[data.tag]}
+      </span>
+    </span>
+  )
+}

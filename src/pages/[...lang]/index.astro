@@ -3,11 +3,21 @@ import DeckControls from '../../components/DeckControls.astro';
 import MemberPhoto from '../../components/MemberPhoto.astro';
 import MemberPopover from '../../components/MemberPopover.astro';
 import NewsLog from '../../components/NewsLog.astro';
+import PubMarks from '../../components/PubMarks.astro';
 import SheetOverlay from '../../components/SheetOverlay.astro';
 import Base from '../../layouts/Base.astro';
 import { getLang, href, langParams, ui } from '../../i18n';
-import { getMembers, getNews, getPublications, getResearch, memberView, researchView } from '../../lib/content';
-import { site } from '../../site.config';
+import {
+  getFaqGroups,
+  getMembers,
+  getNews,
+  getPublications,
+  getResearch,
+  isFaculty,
+  memberView,
+  researchView,
+} from '../../lib/content';
+import { navIds, site } from '../../site.config';
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -19,8 +29,8 @@ const sep = lang === 'ja' ? '，' : ', ';
 
 const research = await getResearch();
 const members = (await getMembers()).filter((m) => m.data.role !== 'alumni');
-const leaders = members.filter((m) => ['faculty', 'staff'].includes(m.data.role));
-const students = members.filter((m) => !['faculty', 'staff'].includes(m.data.role));
+const leaders = members.filter((m) => isFaculty(m.data.role));
+const students = members.filter((m) => !isFaculty(m.data.role));
 const memberCounts = [
   { label: t.roles.faculty, n: leaders.length },
   { label: t.roles.doctor, n: students.filter((m) => m.data.role === 'doctor').length },
@@ -29,6 +39,8 @@ const memberCounts = [
 ].filter((c) => c.n > 0);
 const publications = (await getPublications()).slice(0, 6);
 const news = (await getNews()).slice(0, 4);
+// トップに出すのは質問だけ．答えはQ&Aのページに置く．
+const faqTeaser = (await getFaqGroups(lang)).flatMap((g) => g.items).slice(0, 6);
 const tones = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 const circled = ['①', '②', '③', '④', '⑤', '⑥'];
 
@@ -88,13 +100,14 @@ const heroVariants = [
 ];
 
 // ページの並び．idはURLの # と対応する．
-const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.news, t.nav.join];
+// 画面下の目次．面の並び（navIds）と同じ順にする．
+const labels = navIds.map((id) => t.nav[id]);
 ---
 
 <Base deck lang={lang}>
   <div class="deck" data-deck>
     <div class="deck-track" data-track>
-      <!-- 1. トップ -->
+      <!-- 1. ホーム -->
       <section id="top" class="panel is-active" data-panel aria-label={t.top}>
         <!-- 点でできた「早送り」の矢印．右へ行くほど濃くなる． -->
         <svg class="hero-mark" viewBox="0 0 640 600" aria-hidden="true">
@@ -155,7 +168,23 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
         </div>
       </section>
 
-      <!-- 2. 研究（3つの柱）．成果の数字は，各柱の詳細ページに出る． -->
+      <!-- 2. ニュース -->
+      <section id="news" class="panel" data-panel aria-labelledby="h-news">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-news" class="deck-title" lang="en">News</h2>
+              {lang === 'ja' && <p class="sec-sub">{t.nav.news}</p>}
+              <p class="mt-6"><a class="link" href={href(lang, '/news/')}>{t.newsAll}</a></p>
+            </div>
+            <div data-in style="--i:1">
+              <NewsLog entries={news} lang={lang} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 研究（3つの柱）．成果の数字は，各柱の詳細ページに出る． -->
       <section id="research" class="panel" data-panel aria-labelledby="h-research">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
@@ -200,7 +229,7 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
         </div>
       </section>
 
-      <!-- 3. メンバー（人数が多くても1画面に収まるよう，学生は丸いアイコンで並べる） -->
+      <!-- 4. メンバー（人数が多くても1画面に収まるよう，学生は丸いアイコンで並べる） -->
       <section id="members" class="panel" data-panel aria-labelledby="h-members">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
@@ -287,7 +316,7 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
         </div>
       </section>
 
-      <!-- 4. 業績 -->
+      <!-- 5. 業績 -->
       <section id="publications" class="panel" data-panel aria-labelledby="h-publications">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
@@ -312,12 +341,10 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
                     <p class="mt-1 truncate text-sm text-muted">
                       {data.authors.join(', ')}
                     </p>
-                    <p class="mt-1 flex items-center gap-2 text-sm text-ink/75">
-                      <span class="pub-tag" data-cat={data.category} lang={lang}>
-                        {t.categories[data.category]}
-                      </span>
+                    <p class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-ink/75">
+                      <PubMarks data={data} lang={lang} compact />
                       {data.venue && (
-                        <span class="truncate">
+                        <span class="min-w-0 truncate">
                           {data.venue}
                           {data.year && `, ${data.year}`}
                         </span>
@@ -327,22 +354,6 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
                 ))
               }
             </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. ニュース -->
-      <section id="news" class="panel" data-panel aria-labelledby="h-news">
-        <div class="panel-scroll">
-          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
-            <div data-in style="--i:0">
-              <h2 id="h-news" class="deck-title" lang="en">News</h2>
-              {lang === 'ja' && <p class="sec-sub">{t.nav.news}</p>}
-              <p class="mt-6"><a class="link" href={href(lang, '/news/')}>{t.newsAll}</a></p>
-            </div>
-            <div data-in style="--i:1">
-              <NewsLog entries={news} lang={lang} />
-            </div>
           </div>
         </div>
       </section>
@@ -391,6 +402,79 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
                   ))
                 }
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Q&A．質問だけを並べ，答えはQ&Aのページで読む． -->
+      <section id="faq" class="panel" data-panel aria-labelledby="h-faq">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-faq" class="deck-title" lang="en">Q&amp;A</h2>
+              {lang === 'ja' && <p class="sec-sub">{t.nav.faq}</p>}
+              <p class="mt-6 max-w-[24rem] text-ink/80">{t.faqLead}</p>
+              <p class="mt-6"><a class="link" href={href(lang, '/faq/')}>{t.faqAll}</a></p>
+            </div>
+            <ol class="border-b border-line" data-in style={`--i:1`}>
+              {
+                faqTeaser.map((item) => (
+                  <li class="theme-row grid gap-x-8 gap-y-1 px-1 py-4 md:grid-cols-[auto_1fr]" style="--tone:var(--c1)">
+                    <span class="font-display text-xl font-semibold leading-none text-c1" aria-hidden="true">
+                      Q
+                    </span>
+                    <a class="font-bold leading-snug no-underline hover:text-c1" href={href(lang, '/faq/')}>
+                      {item.q}
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. アクセス -->
+      <section id="access" class="panel" data-panel aria-labelledby="h-access">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-access" class="deck-title" lang="en">Access</h2>
+              {lang === 'ja' && <p class="sec-sub">{t.nav.access}</p>}
+              <p class="mt-6 max-w-[24rem] text-ink/80">{t.accessLead}</p>
+              <p class="mt-6"><a class="link" href={href(lang, '/access/')}>{t.accessAll}</a></p>
+            </div>
+            <div data-in style="--i:1">
+              <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                <div>
+                  <dt class="text-sm text-ink/60">{t.place}</dt>
+                  <dd class="mt-1 font-bold leading-snug">{site.affiliation[lang]}</dd>
+                  <dd class="mt-0.5 text-sm text-ink/80">{site.address[lang]}</dd>
+                </div>
+                <div>
+                  <dt class="text-sm text-ink/60">{t.accessInside}</dt>
+                  <dd class="mt-1 font-bold leading-snug">{site.access.room[lang]}</dd>
+                  <dd class="mt-0.5 text-sm text-ink/80">{site.access.roomNote[lang]}</dd>
+                </div>
+              </dl>
+              <p class="mt-8 text-sm text-ink/60">{t.accessStation}</p>
+              <dl class="mt-2 border-t border-line">
+                {
+                  site.access.stations.map((st) => (
+                    <div class="grid grid-cols-[1fr_auto] items-baseline gap-x-6 border-b border-line py-3">
+                      <dt class="min-w-0">
+                        <span class="block text-xs text-muted">{st.line[lang]}</span>
+                        <span class="font-bold">{st.name[lang]}</span>
+                      </dt>
+                      <dd class="text-sm text-ink/85">
+                        {t.accessByBus} {st.bus[lang]}
+                      </dd>
+                    </div>
+                  ))
+                }
+              </dl>
+              <p class="mt-4 text-sm text-ink/75">{site.access.bus[lang]}</p>
             </div>
           </div>
         </div>

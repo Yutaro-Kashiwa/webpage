@@ -2,7 +2,20 @@ import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { type Lang, pick, ui } from '../i18n';
 
-const roleOrder = ['faculty', 'staff', 'doctor', 'master', 'bachelor', 'alumni'];
+// 並び順．教員は職位の順に並べ，同じ職位なら特任でないほうを先に出す．
+const roleOrder = ['professor', 'associate', 'assistant', 'postdoc', 'staff', 'doctor', 'master', 'bachelor', 'alumni'];
+
+// 教員・職員としてまとめて扱う役職
+export const facultyRoles = ['professor', 'associate', 'assistant', 'postdoc', 'staff'] as const;
+export function isFaculty(role: string) {
+  return (facultyRoles as readonly string[]).includes(role);
+}
+
+// role と appointed から肩書きを作る（「特任助教」「Specially Appointed Assistant Professor」）
+export function roleTitle(role: keyof (typeof ui)['ja']['roleOf'], appointed: boolean, lang: Lang) {
+  const base = ui[lang].roleOf[role];
+  return appointed ? `${ui[lang].appointed}${base}` : base;
+}
 
 export async function getNews() {
   const all = await getCollection('news');
@@ -16,7 +29,11 @@ export async function getResearch() {
 
 export async function getMembers() {
   const all = await getCollection('members');
-  return all.sort((a, b) => roleOrder.indexOf(a.data.role) - roleOrder.indexOf(b.data.role));
+  return all.sort(
+    (a, b) =>
+      roleOrder.indexOf(a.data.role) - roleOrder.indexOf(b.data.role) ||
+      Number(a.data.appointed) - Number(b.data.appointed),
+  );
 }
 
 export async function getPublications() {
@@ -28,6 +45,24 @@ export async function getPublications() {
 export async function getFindings() {
   const all = await getCollection('findings');
   return all.sort((a, b) => a.data.order - b.data.order);
+}
+
+// Q&A：order の順に並べ，group ごとにまとめる．groupEn は，その group の最初の項目に書いておけばよい．
+export async function getFaqGroups(lang: Lang) {
+  const all = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
+  const groups: { key: string; title: string; items: { q: string; a: string }[] }[] = [];
+  for (const { data } of all) {
+    let group = groups.find((g) => g.key === data.group);
+    if (!group) {
+      group = { key: data.group, title: data.group, items: [] };
+      groups.push(group);
+    }
+    // 英語の見出しは，その group のどの項目に書いてあっても拾う（なければ日本語のまま）
+    const title = lang === 'en' ? data.groupEn : data.group;
+    if (title) group.title = title;
+    group.items.push({ q: pick(lang, data.q, data.qEn), a: pick(lang, data.a, data.aEn) });
+  }
+  return groups;
 }
 
 // 英語名（例 Kosei Horikawa）が，著者名（Kosei Horikawa や K. Horikawa）に当たるか
@@ -50,7 +85,8 @@ export function memberView(data: CollectionEntry<'members'>['data'], lang: Lang)
     name: pick(lang, data.name, data.nameEn),
     // 名前の下に小さく出す，もう一方の言語の名前
     subName: lang === 'ja' ? data.nameEn : data.nameEn && data.nameEn !== data.name ? data.name : undefined,
-    title: lang === 'ja' ? data.title : (data.titleEn ?? ui.en.roleOf[data.role]),
+    // 肩書きは，その言語のものが書いてあればそれ，なければ role と appointed から作る
+    title: (lang === 'ja' ? data.title : data.titleEn) ?? roleTitle(data.role, data.appointed, lang),
     interests: pick(lang, data.interests, data.interestsEn),
     bio: pick(lang, data.bio, data.bioEn),
   };
