@@ -41,6 +41,7 @@ export const site = {
       {
         line: { ja: '近鉄けいはんな線', en: 'Kintetsu Keihanna line' },
         name: { ja: '学研北生駒', en: 'Gakken-kita-Ikoma' },
+        busMin: 5,
         bus: { ja: '約5分', en: 'approx. 5 min' },
         taxi: { ja: '約7分', en: 'approx. 7 min' },
         nearest: true,
@@ -48,6 +49,7 @@ export const site = {
       {
         line: { ja: '近鉄けいはんな線', en: 'Kintetsu Keihanna line' },
         name: { ja: '学研奈良登美ヶ丘', en: 'Gakken Nara-Tomigaoka' },
+        busMin: 10,
         bus: { ja: '約10分', en: 'approx. 10 min' },
         taxi: { ja: '約7分', en: 'approx. 7 min' },
         nearest: false,
@@ -55,6 +57,7 @@ export const site = {
       {
         line: { ja: '近鉄奈良線', en: 'Kintetsu Nara line' },
         name: { ja: '学園前', en: 'Gakuen-mae' },
+        busMin: 25,
         bus: { ja: '約25分', en: 'approx. 25 min' },
         taxi: { ja: '約20分', en: 'approx. 20 min' },
         nearest: false,
@@ -62,6 +65,7 @@ export const site = {
       {
         line: { ja: '近鉄京都線', en: 'Kintetsu Kyoto line' },
         name: { ja: '高の原', en: 'Takanohara' },
+        busMin: 25,
         bus: { ja: '約25分', en: 'approx. 25 min' },
         taxi: { ja: '約20分', en: 'approx. 20 min' },
         nearest: false,

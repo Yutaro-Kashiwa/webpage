@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
+import FactBand from '../../../components/FactBand.astro';
 import PublicationList from '../../../components/PublicationList.astro';
 import { getLang, href, langParams, pick, ui } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
@@ -61,17 +62,15 @@ const card = 'rounded-2xl border border-line bg-surface p-6 no-underline transit
     {
       findings.length > 0 && (
         <section class="wrap pt-14" aria-label={t.results}>
-          <ul class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {findings.map(({ data }, i) => (
-              <li class="border-t border-line pt-5" style={`--tone:${tones[i % tones.length]}`}>
-                <p class="stat-value">{pick(lang, data.value, data.valueEn)}</p>
-                <p class="mt-4 leading-relaxed">{pick(lang, data.label, data.labelEn)}</p>
-                <p class="mt-2 text-sm leading-snug text-muted" lang="en">
-                  {data.source}
-                </p>
-              </li>
+          <div class="grid max-w-[60rem] gap-4">
+            {findings.map(({ data }) => (
+              <FactBand
+                value={pick(lang, data.value, data.valueEn)}
+                text={pick(lang, data.label, data.labelEn)}
+                source={data.source}
+              />
             ))}
-          </ul>
+          </div>
         </section>
       )
     }

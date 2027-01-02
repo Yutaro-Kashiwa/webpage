@@ -2,7 +2,7 @@
 title: AIによる開発の実態を分析する
 summary: エージェントを使った開発の現場で何が起きているのか．大量の開発履歴から，人間との違いをデータで明らかにします．
 keywords: [リポジトリマイニング, 実証研究, コーディングエージェント]
-order: 3
+order: 1
 titleEn: Analyzing AI-driven development in practice
 summaryEn: What happens when developers work with coding agents? We mine large volumes of development history and show with data how agents differ from humans.
 keywordsEn: [Mining software repositories, Empirical studies, Coding agents]

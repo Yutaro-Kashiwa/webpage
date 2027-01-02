@@ -1,0 +1,63 @@
+---
+// 数字の箱．大きな数字（または短い言葉）を主役に，その意味を語る．
+// 2つの形がある：
+//   帯（既定）   … 横長．ページの主役級の事実に1つだけ置く．
+//   カード（compact）… 縦型．グリッドに並べて使う．
+// 数字がない内容でも，「0円」「1年目から」のような短い言葉を value に立てて同じ形で語る．
+interface Props {
+  // 大きく出す数字か短い言葉（例 '80%'，'0'，'世界'）
+  value: string;
+  // 数字に添える小さな字（例 '以上'，'円'，'か国'）
+  suffix?: string;
+  // 見出し（カードで使う．帯では省略してよい）
+  title?: string;
+  // 意味を語る文章
+  text: string;
+  // 出典など，小さく添える1行
+  source?: string;
+  // カード型にする
+  compact?: boolean;
+  // 指定すると，箱全体がそのリンクになる
+  href?: string;
+  class?: string;
+}
+
+const { value, suffix, title, text, source, compact = false, href, class: className } = Astro.props;
+const box = 'rounded-2xl border border-line bg-surface';
+const Tag = href ? 'a' : 'section';
+const linkClass = href ? 'block no-underline transition-colors hover:border-c1' : '';
+---
+
+{
+  compact ? (
+    <Tag href={href} class:list={[box, linkClass, 'p-6', className]}>
+      <p class="break-words font-display text-4xl font-semibold leading-none text-c1 md:text-5xl">
+        {value}
+        {suffix && <span class="text-lg md:text-xl">{suffix}</span>}
+      </p>
+      {title && <h3 class="mt-4 text-lg font-black leading-snug">{title}</h3>}
+      <p class="mt-2 text-sm leading-relaxed text-ink/85">{text}</p>
+      {source && (
+        <p class="mt-2 text-xs text-muted" lang="en">
+          {source}
+        </p>
+      )}
+    </Tag>
+  ) : (
+    <aside class:list={[box, 'flex flex-wrap items-center gap-x-10 gap-y-4 px-7 py-6 md:flex-nowrap', className]}>
+      <p class="shrink-0 font-display text-6xl font-semibold leading-none text-c1 md:text-7xl">
+        {value}
+        {suffix && <span class="text-2xl md:text-3xl">{suffix}</span>}
+      </p>
+      <div class="max-w-[38rem]">
+        {title && <p class="text-lg font-black leading-snug">{title}</p>}
+        <p class:list={['leading-relaxed text-ink/90', title && 'mt-1']}>{text}</p>
+        {source && (
+          <p class="mt-2 text-sm text-muted" lang="en">
+            {source}
+          </p>
+        )}
+      </div>
+    </aside>
+  )
+}

@@ -42,7 +42,7 @@ const t = ui[Astro.props.lang];
     const behind = ['[data-deck]', '.site-header', '[data-deck-bar]'].map((s) => document.querySelector(s));
     // プレビュー用の書き出しでは，URLを書き換えられないので履歴を使わない
     const useHistory = !root.hasAttribute('data-preview');
-    const SHEET_PATH = /^\/?(en\/)?(research|members|publications|news|faq|access)(\/|$)/;
+    const SHEET_PATH = /^\/?(en\/)?(research|members|publications|news|faq|access|vision|why)(\/|$)/;
     let depth = 0; // 履歴に積んだシートの数
     let opener = null;
 
@@ -74,7 +74,14 @@ const t = ui[Astro.props.lang];
       const footer = doc.querySelector('.sheet footer');
       body.replaceChildren(...[...content.childNodes, footer].filter(Boolean).map((n) => document.importNode(n, true)));
       label.textContent = doc.querySelector('[data-sheet-label]')?.textContent ?? '';
+      // URLに #q-xxx などが付いていれば，その位置まで送る．なければ先頭から．
       overlay.scrollTop = 0;
+      const hash = new URL(url, location.href).hash;
+      const target = hash && body.querySelector(CSS.escape ? `#${CSS.escape(hash.slice(1))}` : hash);
+      if (target) {
+        target.scrollIntoView();
+        overlay.scrollTop -= 88; // シート上部のバーに隠れないよう，少し戻す
+      }
     }
 
     async function open(url, { push = true } = {}) {

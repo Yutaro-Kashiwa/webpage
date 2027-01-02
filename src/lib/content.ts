@@ -50,8 +50,8 @@ export async function getFindings() {
 // Q&A：order の順に並べ，group ごとにまとめる．groupEn は，その group の最初の項目に書いておけばよい．
 export async function getFaqGroups(lang: Lang) {
   const all = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
-  const groups: { key: string; title: string; items: { q: string; a: string }[] }[] = [];
-  for (const { data } of all) {
+  const groups: { key: string; title: string; items: { id: string; q: string; a: string }[] }[] = [];
+  for (const { id, data } of all) {
     let group = groups.find((g) => g.key === data.group);
     if (!group) {
       group = { key: data.group, title: data.group, items: [] };
@@ -60,7 +60,7 @@ export async function getFaqGroups(lang: Lang) {
     // 英語の見出しは，その group のどの項目に書いてあっても拾う（なければ日本語のまま）
     const title = lang === 'en' ? data.groupEn : data.group;
     if (title) group.title = title;
-    group.items.push({ q: pick(lang, data.q, data.qEn), a: pick(lang, data.a, data.aEn) });
+    group.items.push({ id, q: pick(lang, data.q, data.qEn), a: pick(lang, data.a, data.aEn) });
   }
   return groups;
 }

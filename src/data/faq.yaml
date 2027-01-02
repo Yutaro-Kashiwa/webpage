@@ -8,8 +8,8 @@
   groupEn: Entrance exam
   q: 学部の専門がソフトウェアと全く違います．受験しても大丈夫ですか．
   qEn: My undergraduate major has nothing to do with software. Can I still apply?
-  a: 大丈夫です．学部でソフトウェア工学を学んでこなかった人が大半で，ハードウェア，数学，物理，経済，心理など，さまざまな分野から来ています．
-  aEn: Yes. Most of our students did not study software engineering as undergraduates. They come from hardware engineering, mathematics, physics, economics, psychology and other fields.
+  a: 大丈夫です．学生の80%以上は情報系以外の出身で，ハードウェア，数学，地球工学，経済学，文学部など，さまざまな分野から来ています．その学生たちが，トップ国際会議に論文を通しています．
+  aEn: Yes. More than 80% of our students come from outside computer science — hardware engineering, mathematics, geoscience, economics, literature and more. And those same students get their papers into top international conferences.
 
 - id: programming
   order: 2
