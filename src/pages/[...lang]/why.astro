@@ -255,7 +255,7 @@ const copy = {
               <FactBand
                 compact
                 value={item.value}
-                suffix={'suffix' in item ? item.suffix : undefined}
+                suffix={(item as { suffix?: string }).suffix}
                 title={item.title}
                 text={item.body}
               />
