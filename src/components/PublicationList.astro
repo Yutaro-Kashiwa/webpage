@@ -3,6 +3,7 @@
 // filterable を付けると，タグで絞り込むボタンが出る（動作は Base.astro のスクリプト）．
 import type { CollectionEntry } from 'astro:content';
 import { type Lang, ui } from '../i18n';
+import PubMarks from './PubMarks.astro';
 
 interface Props {
   entries: CollectionEntry<'publications'>[];
@@ -12,7 +13,7 @@ interface Props {
 
 const { entries, lang, filterable = false } = Astro.props;
 const t = ui[lang];
-const order = ['journal', 'full', 'short', 'other'] as const;
+const order = ['journal', 'full', 'short', 'domestic', 'other'] as const;
 
 // 年ごとにまとめ，新しい年から並べる（年が未入力のものは先頭）
 const byYear = new Map<number | undefined, CollectionEntry<'publications'>[]>();
@@ -51,10 +52,8 @@ const count = (c: string) => entries.filter((e) => e.data.category === c).length
           <ul class="grid gap-6">
             {byYear.get(year)!.map(({ data }) => (
               <li class="max-w-[46rem]" data-pub-cat={data.category}>
-                <p>
-                  <span class="pub-tag" data-cat={data.category}>
-                    {t.categories[data.category]}
-                  </span>
+                <p class="flex flex-wrap items-center gap-1.5">
+                  <PubMarks data={data} lang={lang} />
                 </p>
                 <p class="mt-1.5 font-medium leading-snug" lang="en">
                   {data.url || data.doi ? (

@@ -2,7 +2,7 @@
 import MemberGrid from '../../../components/MemberGrid.astro';
 import { getLang, href, langParams, ui } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
-import { getMembers } from '../../../lib/content';
+import { facultyRoles, getMembers } from '../../../lib/content';
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -12,7 +12,7 @@ const lang = getLang(Astro.params.lang);
 const t = ui[lang];
 const members = await getMembers();
 const groups = [
-  { label: t.roles.faculty, roles: ['faculty', 'staff'], compact: false },
+  { label: t.roles.faculty, roles: [...facultyRoles] as string[], compact: false },
   { label: t.roles.doctor, roles: ['doctor'], compact: true },
   { label: t.roles.master, roles: ['master'], compact: true },
   { label: t.roles.bachelor, roles: ['bachelor'], compact: true },

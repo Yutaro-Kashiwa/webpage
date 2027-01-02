@@ -4,7 +4,7 @@ import MemberPhoto from '../../../components/MemberPhoto.astro';
 import PublicationList from '../../../components/PublicationList.astro';
 import { getLang, href, langParams, ui } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
-import { getMembers, getPublications, isAuthor, memberView } from '../../../lib/content';
+import { getMembers, getPublications, isAuthor, memberView, roleTitle } from '../../../lib/content';
 
 export async function getStaticPaths() {
   const members = await getCollection('members');
@@ -32,7 +32,7 @@ const card = 'rounded-2xl border border-line bg-surface p-5 no-underline transit
         <MemberPhoto member={data} width={288} class="aspect-[4/5] h-auto w-full rounded-2xl border border-line" />
       </div>
       <div class="min-w-0">
-        <p class="font-medium text-c1">{t.roleOf[data.role]}</p>
+        <p class="font-medium text-c1">{roleTitle(data.role, data.appointed, lang)}</p>
         <h1 class="mt-2 text-4xl font-black leading-tight md:text-6xl">{m.name}</h1>
         {m.subName && <p class="mt-2 text-lg text-muted">{m.subName}</p>}
         <p class="mt-5 text-lg">{m.title}</p>

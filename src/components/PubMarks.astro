@@ -1,0 +1,22 @@
+---
+// 論文に付ける小さなタグ．種別（論文誌／国際会議…）に続けて，掲載先の格付けを並べる．
+// 一覧ページでも，トップの業績の面でも，同じものを使う．
+import type { CollectionEntry } from 'astro:content';
+import { type Lang, ui } from '../i18n';
+
+interface Props {
+  data: CollectionEntry<'publications'>['data'];
+  lang: Lang;
+  // トップの面のように幅が狭いところでは，marks（自由記述）を省く
+  compact?: boolean;
+}
+
+const { data, lang, compact = false } = Astro.props;
+const t = ui[lang];
+---
+
+<span class="pub-tag" data-cat={data.category} lang={lang}>{t.categories[data.category]}</span>
+{data.rank && <span class="pub-tag" data-mark="rank" title={t.rankTitle}>CORE {data.rank}</span>}
+{data.quartile && <span class="pub-tag" data-mark="quartile" title={t.quartileTitle}>{data.quartile}</span>}
+{data.top && <span class="pub-tag" data-mark="top" title={t.topTitle}>Top {data.top}</span>}
+{!compact && data.marks.map((m) => <span class="pub-tag" data-mark="other">{m}</span>)}

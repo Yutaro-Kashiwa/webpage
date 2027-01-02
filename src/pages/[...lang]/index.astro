@@ -1,13 +1,25 @@
 ---
+import { Image } from 'astro:assets';
 import DeckControls from '../../components/DeckControls.astro';
+import FactBand from '../../components/FactBand.astro';
+import overviewImg from '../../assets/research/overview.png';
 import MemberPhoto from '../../components/MemberPhoto.astro';
 import MemberPopover from '../../components/MemberPopover.astro';
 import NewsLog from '../../components/NewsLog.astro';
 import SheetOverlay from '../../components/SheetOverlay.astro';
 import Base from '../../layouts/Base.astro';
 import { getLang, href, langParams, ui } from '../../i18n';
-import { getMembers, getNews, getPublications, getResearch, memberView, researchView } from '../../lib/content';
-import { site } from '../../site.config';
+import {
+  getFaqGroups,
+  getMembers,
+  getNews,
+  getPublications,
+  getResearch,
+  isFaculty,
+  memberView,
+  researchView,
+} from '../../lib/content';
+import { navIds, site } from '../../site.config';
 
 export function getStaticPaths() {
   return langParams.map((params) => ({ params }));
@@ -19,82 +31,101 @@ const sep = lang === 'ja' ? '，' : ', ';
 
 const research = await getResearch();
 const members = (await getMembers()).filter((m) => m.data.role !== 'alumni');
-const leaders = members.filter((m) => ['faculty', 'staff'].includes(m.data.role));
-const students = members.filter((m) => !['faculty', 'staff'].includes(m.data.role));
+const leaders = members.filter((m) => isFaculty(m.data.role));
+const students = members.filter((m) => !isFaculty(m.data.role));
 const memberCounts = [
   { label: t.roles.faculty, n: leaders.length },
   { label: t.roles.doctor, n: students.filter((m) => m.data.role === 'doctor').length },
   { label: t.roles.master, n: students.filter((m) => m.data.role === 'master').length },
   { label: t.roles.bachelor, n: students.filter((m) => m.data.role === 'bachelor').length },
 ].filter((c) => c.n > 0);
-const publications = (await getPublications()).slice(0, 6);
+// トップの業績の面は，数の集計で見せる（一つひとつの論文は業績のページで）
+const allPubs = await getPublications();
+const publishedPubs = allPubs.filter((p) => p.data.year);
+const pubStats = [
+  {
+    n: publishedPubs.filter((p) => p.data.quartile === 'Q1').length,
+    suffix: { ja: '本', en: '' },
+    title: { ja: 'Q1論文誌', en: 'Q1 journals' },
+    text: {
+      ja: 'TOSEMなど，分野の最上位と格付けされる論文誌に掲載．',
+      en: 'Published in journals rated in the top quartile of the field, such as TOSEM.',
+    },
+  },
+  {
+    n: publishedPubs.filter((p) => p.data.rank === 'A' || p.data.rank === 'A*').length,
+    suffix: { ja: '本', en: '' },
+    title: { ja: 'CORE A以上の国際会議', en: 'CORE A+ conferences' },
+    text: { ja: 'ICSE，MSR，SANERなど，世界の主要な舞台での発表．', en: 'Presented at flagship venues such as ICSE, MSR and SANER.' },
+  },
+  {
+    n: publishedPubs.filter((p) => ['full', 'short'].includes(p.data.category)).length,
+    suffix: { ja: '本', en: '' },
+    title: { ja: '国際会議論文', en: 'International papers' },
+    text: { ja: '研究の主戦場は，いつも世界です．', en: 'The home ground of our research is the world.' },
+  },
+  {
+    n: allPubs.length,
+    suffix: { ja: '件', en: '' },
+    title: { ja: 'すべての業績', en: 'All publications' },
+    text: { ja: '論文誌・国内発表・進行中の研究を含む総数．', en: 'Everything — journals, domestic talks and work in progress.' },
+  },
+];
 const news = (await getNews()).slice(0, 4);
+// トップに出すのは質問だけ（トピックごとに2つまで）．答えはQ&Aのページに置く．
+const faqTeaser = (await getFaqGroups(lang))
+  .slice(0, 3)
+  .map((g) => ({ title: g.title, items: g.items.slice(0, 2) }));
 const tones = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 const circled = ['①', '②', '③', '④', '⑤', '⑥'];
 
-// 研究室を知る方法（進学・見学のページに出す）
+// 研究の概要図（overview.png）の上に重ねる札の位置．
+// 図に描いてある①②③のラベルを隠すように置く．値は図の幅・高さに対する割合．
+// 並びは research の order と対応する：① empirical（左上），② multi-agent（左下），③ quality（右）．
+// 図に焼き込まれた番号は古い並びのままなので，札が必ず覆うこと（差し替えるときは番号も合わせる）．
+const overviewSpots = [
+  { x: '19.5%', y: '4.5%', w: '38%' },
+  { x: '12.5%', y: '76%', w: '39%' },
+  { x: '74.5%', y: '26%', w: '25%' },
+];
+
+// 研究室を知る方法（進学・見学の面に出す）．よく使う入口を先頭に．
 const visits = [
   {
+    value: { ja: '通年', en: '365' },
+    suffix: { ja: '', en: 'days' },
     name: { ja: 'いつでも研究室訪問', en: 'Lab visits, any time' },
-    note: { ja: '通年．オンラインでも相談できます．', en: 'All year round. Online meetings are also possible.' },
+    note: { ja: 'オンラインでも相談できます．', en: 'Online meetings are also possible.' },
     href: 'https://isw3.naist.jp/Admission/CampusTour-ja.html',
   },
   {
-    name: { ja: 'オープンキャンパス', en: 'Open campus' },
-    note: { ja: '2月と5月に開催します．', en: 'Held in February and May.' },
-  },
-  {
-    name: { ja: 'サマーセミナー', en: 'Summer seminar' },
-    note: { ja: '8月に開催．7月ごろに募集します．', en: 'Held in August. Applications open around July.' },
-  },
-  {
-    name: { ja: 'スプリングセミナー', en: 'Spring seminar' },
-    note: { ja: '3月に開催．2月ごろに募集します．', en: 'Held in March. Applications open around February.' },
-  },
-  {
-    name: { ja: 'いつでも体験入学', en: 'Trial enrollment, any time' },
-    note: { ja: '研究室の活動を体験できます．', en: 'Take part in the daily work of the lab.' },
-    href: 'https://isw3.naist.jp/Admission/InternshipDomestic-ja.html',
-  },
-  {
+    value: { ja: '1', en: '1' },
+    suffix: { ja: '週間〜', en: 'week+' },
     name: { ja: 'インターンシップ', en: 'Internship' },
     note: { ja: '1週間以上を勧めています．交通費を支給します．', en: 'One week or longer is recommended. Travel costs are covered.' },
     href: 'https://isw3.naist.jp/Admission/Internship-ja.html',
   },
+  {
+    value: { ja: '2', en: '2' },
+    suffix: { ja: '回/年', en: '/year' },
+    name: { ja: 'オープンキャンパス', en: 'Open campus' },
+    note: { ja: '2月と5月に開催します．', en: 'Held in February and May.' },
+  },
 ];
 
-// トップの見出し．試作の間は複数の案を持ち，画面下のボタンで切り替えて見比べる．
-// 1行ごとに <span data-in> で囲む．青くする部分には class="grad-text" を付ける．
-const heroVariants = [
-  {
-    // 一語だけを大きく置く．何をする研究室かは，下の小さい行で言う．
-    html: `<span class="hero-word" data-in style="--i:1">Accelerate<span class="grad-text">.</span></span>
-           <span class="hero-sub" data-in style="--i:2">Software engineering, driven by autonomous AI.</span>`,
-  },
-  {
-    html: `<span data-in style="--i:1">Software,</span>
-           <span class="grad-text" data-in style="--i:2">accelerated.</span>`,
-  },
-  {
-    // 「Move fast and break things」のもじり．速さ（柱①）と，壊さないこと（柱②の検証）の両方を言う．
-    html: `<span data-in style="--i:1">Move fast.</span>
-           <span data-in style="--i:2">Break <span class="grad-text">nothing.</span></span>`,
-  },
-  {
-    html: `<span class="grad-text" data-in style="--i:1">Accelerating</span>
-           <span data-in style="--i:2">how software</span>
-           <span data-in style="--i:3">gets built.</span>`,
-  },
-];
+// トップの見出し．1行ごとに <span data-in> で囲む．青くする部分には class="grad-text" を付ける．
+const heroHtml = `<span class="hero-word" data-in style="--i:1">Accelerate<span class="grad-text">.</span></span>
+  <span class="hero-sub" data-in style="--i:2">Software engineering, driven by autonomous AI.</span>`;
 
 // ページの並び．idはURLの # と対応する．
-const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.news, t.nav.join];
+// 画面下の目次．面の並び（navIds）と同じ順にする．
+const labels = navIds.map((id) => t.nav[id]);
 ---
 
 <Base deck lang={lang}>
   <div class="deck" data-deck>
     <div class="deck-track" data-track>
-      <!-- 1. トップ -->
+      <!-- 1. ホーム -->
       <section id="top" class="panel is-active" data-panel aria-label={t.top}>
         <!-- 点でできた「早送り」の矢印．右へ行くほど濃くなる． -->
         <svg class="hero-mark" viewBox="0 0 640 600" aria-hidden="true">
@@ -126,36 +157,46 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
                 )
               }
             </p>
-            <h1 class="hero-title" lang="en" data-hero-title set:html={heroVariants[0].html} />
-            {
-              // 試作用：見出しのほかの案．採用が決まったら，heroVariants を1つにして，このブロックと下のボタンを消す．
-              site.isSample &&
-                heroVariants.map((v) => <template data-hero-variant set:html={v.html} />)
-            }
-            <div class="mt-8 grid gap-6" data-in style="--i:5">
-              <div class="max-w-[38rem]">
-                <p class="text-xl font-bold leading-relaxed md:text-2xl">
-                  {t.heroLead}
-                </p>
-                <p class="mt-2 text-ink/75">{site.description[lang]}</p>
-              </div>
-              <p class="flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a class="btn" href="#research">{t.heroCta}</a>
-                <a class="link" href="#join">{t.heroCta2}</a>
+            <h1 class="hero-title" lang="en" set:html={heroHtml} />
+            <div class="mt-8 max-w-[38rem]" data-in style="--i:5">
+              <p class="text-xl font-bold leading-relaxed md:text-2xl">
+                {t.heroLead}
+              </p>
+              <p class="mt-2 text-ink/75">{site.description[lang]}</p>
+              <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                <a class="link font-medium" href={href(lang, '/vision/')}>
+                  {t.visionLink} <span aria-hidden="true">→</span>
+                </a>
+                <a class="link font-medium" href={href(lang, '/why/')}>
+                  {t.whyTitle} <span aria-hidden="true">→</span>
+                </a>
               </p>
             </div>
-            {
-              site.isSample && (
-                <p class="mt-6 text-sm text-muted" data-in style="--i:6">
-                  {t.sample}
-                </p>
-              )
-            }
           </div>
         </div>
       </section>
 
-      <!-- 2. 研究（3つの柱）．成果の数字は，各柱の詳細ページに出る． -->
+      <!-- 2. ニュース -->
+      <section id="news" class="panel" data-panel aria-labelledby="h-news">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-news" class="deck-title" lang="en">News</h2>
+              {lang === 'ja' && <p class="sec-sub">{t.nav.news}</p>}
+            </div>
+            <div data-in style="--i:1">
+              <NewsLog entries={news} lang={lang} />
+              <p class="mt-5 text-right">
+                <a class="link font-medium" href={href(lang, '/news/')}>
+                  {t.newsAll} <span aria-hidden="true">→</span>
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 研究（3つの柱）．成果の数字は，各柱の詳細ページに出る． -->
       <section id="research" class="panel" data-panel aria-labelledby="h-research">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
@@ -169,38 +210,63 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
                 {t.researchText}
               </p>
             </div>
-            <ol class="border-b border-line">
+            <div class="overview" data-in style="--i:1">
+              <Image
+                src={overviewImg}
+                alt={t.overviewAlt}
+                widths={[760, 1140, 1672]}
+                sizes="(min-width: 64rem) 62vw, calc(100vw - 4rem)"
+                class="h-auto w-full"
+                loading="eager"
+              />
               {
                 research.map(({ id, data }, i) => {
                   const r = researchView(data, lang);
+                  const pos = overviewSpots[i];
                   return (
-                  <li
-                    class="theme-row grid gap-x-8 gap-y-2 px-1 py-6 md:grid-cols-[auto_1fr] md:py-7"
-                    style={`--tone:${tones[i % tones.length]}; --i:${i + 1}`}
-                    data-in
-                  >
-                    <span class="font-display text-3xl font-semibold leading-none text-[var(--tone)]" aria-hidden="true">
-                      {circled[i]}
-                    </span>
-                    <div>
-                      <h3 class="text-xl font-black leading-snug md:text-3xl">{r.title}</h3>
-                      <p class="mt-2 max-w-[36rem] text-ink/85">{r.summary}</p>
-                      <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-                        <a class="link" href={href(lang, `/research/${id}/`)}>
-                          {t.more}
-                        </a>
-                      </p>
-                    </div>
-                  </li>
+                    <a
+                      class="overview-spot"
+                      href={href(lang, `/research/${id}/`)}
+                      style={`--x:${pos.x}; --y:${pos.y}; --w:${pos.w}; --tone:${tones[i % tones.length]}`}
+                    >
+                      <span class="overview-head">
+                        <span class="overview-num" aria-hidden="true">
+                          {circled[i]}
+                        </span>
+                        {r.title}
+                      </span>
+                      <span class="overview-desc">{r.summary}</span>
+                    </a>
                   );
                 })
               }
-            </ol>
+              <!-- 狭い画面では図の札が小さすぎて読めないので，同じリンクを下に並べる -->
+              <ol class="overview-list">
+                {
+                  research.map(({ id, data }, i) => {
+                    const r = researchView(data, lang);
+                    return (
+                      <li class="border-b border-line first:border-t" style={`--tone:${tones[i % tones.length]}`}>
+                        <a
+                          class="grid grid-cols-[auto_1fr] items-baseline gap-x-3 py-3 font-bold leading-snug no-underline hover:text-c1"
+                          href={href(lang, `/research/${id}/`)}
+                        >
+                          <span class="font-display text-lg font-semibold leading-none text-[var(--tone)]" aria-hidden="true">
+                            {circled[i]}
+                          </span>
+                          {r.title}
+                        </a>
+                      </li>
+                    );
+                  })
+                }
+              </ol>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. メンバー（人数が多くても1画面に収まるよう，学生は丸いアイコンで並べる） -->
+      <!-- 4. メンバー（人数が多くても1画面に収まるよう，学生は丸いアイコンで並べる） -->
       <section id="members" class="panel" data-panel aria-labelledby="h-members">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
@@ -224,7 +290,6 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
               <p class="mt-5 hidden max-w-[16rem] text-sm text-muted md:block">
                 {t.membersHint}
               </p>
-              <p class="mt-4"><a class="link" href={href(lang, '/members/')}>{t.membersAll}</a></p>
             </div>
             <div class="grid gap-7">
               <ul class="grid gap-4 sm:grid-cols-2">
@@ -255,8 +320,9 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
               </ul>
               <ul class="flex flex-wrap gap-3" aria-label={t.students} data-in style={`--i:${leaders.length + 1}`}>
                 {
+                  // 狭い画面では最初の10人だけ見せる（残りは「+N」から一覧へ）
                   students.map(({ id, data }, i) => (
-                    <li style={`--tone:${tones[i % tones.length]}`}>
+                    <li class:list={[i >= 10 && 'max-sm:hidden']} style={`--tone:${tones[i % tones.length]}`}>
                       <a href={href(lang, `/members/${id}/`)} class="face block" data-member>
                         <span class="block" style={`view-transition-name:m-${id}`}>
                           <MemberPhoto
@@ -273,6 +339,16 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
                     </li>
                   ))
                 }
+                {students.length > 10 && (
+                  <li class="sm:hidden">
+                    <a
+                      href={href(lang, '/members/')}
+                      class="grid size-14 place-items-center rounded-full border border-line bg-surface text-sm font-bold no-underline transition-colors hover:border-c1 hover:text-c1"
+                    >
+                      +{students.length - 10}
+                    </a>
+                  </li>
+                )}
                 <li>
                   <a
                     href="#join"
@@ -282,66 +358,44 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
                   </a>
                 </li>
               </ul>
+              <p class="text-right" data-in style={`--i:${leaders.length + 2}`}>
+                <a class="link font-medium" href={href(lang, '/members/')}>
+                  {t.membersAll} <span aria-hidden="true">→</span>
+                </a>
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. 業績 -->
+      <!-- 5. 業績 -->
       <section id="publications" class="panel" data-panel aria-labelledby="h-publications">
         <div class="panel-scroll">
           <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
             <div data-in style="--i:0">
               <h2 id="h-publications" class="deck-title" lang="en">Papers</h2>
               {lang === 'ja' && <p class="sec-sub">{t.nav.publications}</p>}
-              <p class="mt-6"><a class="link" href={href(lang, '/publications/')}>{t.pubsAll}</a></p>
-            </div>
-            <ul class="min-w-0 border-b border-line" lang="en">
-              {
-                publications.map(({ data }, i) => (
-                  <li class="border-t border-line py-3.5" style={`--i:${i + 1}`} data-in>
-                    <p class="font-bold leading-snug">
-                      {data.url || data.doi ? (
-                        <a class="link" href={data.url ?? `https://doi.org/${data.doi}`}>
-                          {data.title}
-                        </a>
-                      ) : (
-                        data.title
-                      )}
-                    </p>
-                    <p class="mt-1 truncate text-sm text-muted">
-                      {data.authors.join(', ')}
-                    </p>
-                    <p class="mt-1 flex items-center gap-2 text-sm text-ink/75">
-                      <span class="pub-tag" data-cat={data.category} lang={lang}>
-                        {t.categories[data.category]}
-                      </span>
-                      {data.venue && (
-                        <span class="truncate">
-                          {data.venue}
-                          {data.year && `, ${data.year}`}
-                        </span>
-                      )}
-                    </p>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. ニュース -->
-      <section id="news" class="panel" data-panel aria-labelledby="h-news">
-        <div class="panel-scroll">
-          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
-            <div data-in style="--i:0">
-              <h2 id="h-news" class="deck-title" lang="en">News</h2>
-              {lang === 'ja' && <p class="sec-sub">{t.nav.news}</p>}
-              <p class="mt-6"><a class="link" href={href(lang, '/news/')}>{t.newsAll}</a></p>
+              <p class="mt-6 max-w-[24rem] text-ink/80">{t.pubsLead}</p>
             </div>
             <div data-in style="--i:1">
-              <NewsLog entries={news} lang={lang} />
+              <div class="grid gap-4 sm:grid-cols-2">
+                {
+                  pubStats.map((st) => (
+                    <FactBand
+                      compact
+                      value={String(st.n)}
+                      suffix={st.suffix[lang]}
+                      title={st.title[lang]}
+                      text={st.text[lang]}
+                    />
+                  ))
+                }
+              </div>
+              <p class="mt-5 text-right">
+                <a class="link font-medium" href={href(lang, '/publications/')}>
+                  {t.pubsAll} <span aria-hidden="true">→</span>
+                </a>
+              </p>
             </div>
           </div>
         </div>
@@ -350,47 +404,138 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
       <!-- 6. 進学・見学 -->
       <section id="join" class="panel" data-panel aria-labelledby="h-join">
         <div class="panel-scroll">
-          <div class="wrap">
-            <h2 id="h-join" class="deck-title" lang="en" data-in style="--i:0">Join us.</h2>
-            {lang === 'ja' && <p class="sec-sub text-ink/70" data-in style="--i:1">{t.nav.join}</p>}
-            <div class="mt-6 grid gap-x-14 gap-y-8 lg:grid-cols-[5fr_7fr]">
-              <div class="max-w-[34rem]" data-in style="--i:2">
-                <p class="text-xl font-bold leading-relaxed md:text-2xl">
-                  {t.joinLead}
-                </p>
-                <p class="mt-4 text-ink/85">
-                  {t.joinText}
-                </p>
-                <dl class="mt-6 grid gap-3 text-sm">
-                  <div>
-                    <dt class="text-ink/60">{t.contact}</dt>
-                    <dd class="font-mono text-base">{site.email}</dd>
-                  </div>
-                  <div>
-                    <dt class="text-ink/60">{t.place}</dt>
-                    <dd>{site.affiliation[lang]}</dd>
-                    <dd>{site.address[lang]}</dd>
-                  </div>
-                </dl>
-              </div>
-              <ul class="grid content-start gap-x-8 sm:grid-cols-2" data-in style="--i:3">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <!-- 左：見出しと歓迎の言葉（ほかの面と同じ型） -->
+            <div data-in style="--i:0">
+              <h2 id="h-join" class="deck-title" lang="en">Join us.</h2>
+              {lang === 'ja' && <p class="sec-sub">{t.nav.join}</p>}
+              <p class="mt-6 max-w-[24rem] text-xl font-bold leading-relaxed">{t.joinLead}</p>
+              <p class="mt-3 max-w-[24rem] text-ink/80">{t.joinText}</p>
+              <p class="mt-6 grid max-w-[24rem] gap-2">
+                <a class="link font-medium" href={href(lang, '/vision/')}>
+                  {t.visionLink} <span aria-hidden="true">→</span>
+                </a>
+                <a class="link font-medium" href={href(lang, '/why/')}>
+                  {t.whyTitle} <span aria-hidden="true">→</span>
+                </a>
+              </p>
+            </div>
+            <!-- 右：知る方法のカード．結びに，いちばんの行動（メール）を置く． -->
+            <div data-in style="--i:1">
+              <h3 class="text-sm font-bold tracking-wide text-muted">{t.joinWays}</h3>
+              <div class="mt-3 grid gap-4 sm:grid-cols-3">
                 {
                   visits.map((v) => (
-                    <li class="border-t border-line py-3.5">
-                      <p class="font-bold leading-snug">
-                        {v.href ? (
-                          <a class="link" href={v.href}>
-                            {v.name[lang]}
-                          </a>
-                        ) : (
-                          v.name[lang]
-                        )}
-                      </p>
-                      <p class="mt-0.5 text-sm text-ink/75">{v.note[lang]}</p>
-                    </li>
+                    <FactBand
+                      compact
+                      value={v.value[lang]}
+                      suffix={v.suffix[lang]}
+                      title={v.name[lang]}
+                      text={v.note[lang]}
+                      href={'href' in v ? v.href : undefined}
+                    />
                   ))
                 }
-              </ul>
+              </div>
+              <p class="mt-3 text-xs text-muted">{t.visitsNote}</p>
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-2xl border border-line bg-surface px-5 py-4">
+                <p class="text-sm leading-relaxed text-ink/85">{t.joinContactLead}</p>
+                <p class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <a class="btn" href={`mailto:${site.email}`}>{t.joinContactBtn}</a>
+                  <span class="font-mono text-sm text-muted">{site.email}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Q&A．質問だけを並べ，答えはQ&Aのページで読む． -->
+      <section id="faq" class="panel" data-panel aria-labelledby="h-faq">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-faq" class="deck-title" lang="en">Q&amp;A</h2>
+              {lang === 'ja' && <p class="sec-sub">{t.nav.faq}</p>}
+              <p class="mt-6 max-w-[24rem] text-ink/80">{t.faqLead}</p>
+            </div>
+            <div data-in style={`--i:1`}>
+              {
+                faqTeaser.map((group) => (
+                  <section class="border-b border-line py-4 first:border-t">
+                    <h3 class="text-sm font-bold text-ink/60">{group.title}</h3>
+                    <ul class="mt-2 grid gap-2">
+                      {group.items.map((item) => (
+                        <li class="grid grid-cols-[auto_1fr] items-baseline gap-x-3 px-1">
+                          <span class="font-display text-lg font-semibold leading-none text-c1" aria-hidden="true">
+                            Q
+                          </span>
+                          <a
+                            class="font-bold leading-snug no-underline hover:text-c1"
+                            href={href(lang, `/faq/#q-${item.id}`)}
+                          >
+                            {item.q}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))
+              }
+              <p class="mt-5 text-right">
+                <a class="link font-medium" href={href(lang, '/faq/')}>
+                  {t.faqAll} <span aria-hidden="true">→</span>
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. アクセス -->
+      <section id="access" class="panel" data-panel aria-labelledby="h-access">
+        <div class="panel-scroll">
+          <div class="wrap grid gap-x-14 gap-y-8 lg:grid-cols-[4fr_8fr] lg:items-center">
+            <div data-in style="--i:0">
+              <h2 id="h-access" class="deck-title" lang="en">Access</h2>
+              {lang === 'ja' && <p class="sec-sub">{t.nav.access}</p>}
+              <p class="mt-6 max-w-[24rem] text-ink/80">{t.accessLead}</p>
+            </div>
+            <div data-in style="--i:1">
+              <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                <div>
+                  <dt class="text-sm text-ink/60">{t.place}</dt>
+                  <dd class="mt-1 font-bold leading-snug">{site.affiliation[lang]}</dd>
+                  <dd class="mt-0.5 text-sm text-ink/80">{site.address[lang]}</dd>
+                </div>
+                <div>
+                  <dt class="text-sm text-ink/60">{t.accessInside}</dt>
+                  <dd class="mt-1 font-bold leading-snug">{site.access.room[lang]}</dd>
+                  <dd class="mt-0.5 text-sm text-ink/80">{site.access.roomNote[lang]}</dd>
+                </div>
+              </dl>
+              <p class="mt-8 text-sm font-bold tracking-wide text-muted">{t.accessStation}</p>
+              <div class="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {
+                  site.access.stations.map((st) => (
+                    <FactBand
+                      compact
+                      value={String(st.busMin)}
+                      suffix={lang === 'ja' ? '分' : 'min'}
+                      title={st.name[lang] + (st.nearest ? (lang === 'ja' ? '（最寄り）' : ' (nearest)') : '')}
+                      text={`${st.line[lang]}・${t.accessByBus}`}
+                    />
+                  ))
+                }
+              </div>
+              <p class="mt-4 rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-ink/85">
+                {site.access.bus[lang]}
+              </p>
+              <p class="mt-5 text-right">
+                <a class="link font-medium" href={href(lang, '/access/')}>
+                  {t.accessAll} <span aria-hidden="true">→</span>
+                </a>
+              </p>
             </div>
           </div>
         </div>
@@ -400,41 +545,6 @@ const labels = [t.top, t.nav.research, t.nav.members, t.nav.publications, t.nav.
 
   <DeckControls labels={labels} lang={lang} />
 
-  {
-    site.isSample && (
-      <div class="hero-picker" role="group" aria-label={lang === 'ja' ? '見出しの案' : 'Headline options'}>
-        <span>{lang === 'ja' ? '見出しの案' : 'Headline'}</span>
-        {heroVariants.map((_, i) => (
-          <button type="button" data-hero-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-            {i + 1}
-          </button>
-        ))}
-      </div>
-      <script is:inline>
-        // 試作用：見出しの案を切り替える（選んだ案はこのブラウザに覚えておく）
-        (() => {
-          const title = document.querySelector('[data-hero-title]');
-          const variants = [...document.querySelectorAll('template[data-hero-variant]')];
-          const buttons = [...document.querySelectorAll('[data-hero-pick]')];
-          function pick(i, save) {
-            if (!variants[i]) return;
-            title.innerHTML = variants[i].innerHTML;
-            buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-            if (save) {
-              try {
-                localStorage.setItem('lab-hero', String(i));
-              } catch {}
-            }
-          }
-          buttons.forEach((b) => b.addEventListener('click', () => pick(Number(b.dataset.heroPick), true)));
-          try {
-            const saved = Number(localStorage.getItem('lab-hero'));
-            if (saved) pick(saved, false);
-          } catch {}
-        })();
-      </script>
-    )
-  }
   <MemberPopover floating />
   <SheetOverlay lang={lang} />
 </Base>

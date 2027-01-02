@@ -2,12 +2,19 @@
 % 種別のタグは自動で付く：@article は論文誌，@inproceedings は国際会議（フルペーパー），ほかは「その他」．
 % ショートペーパーは category = {short} と書く（journal / full / short / other のどれかで上書きできる）．
 % keywords には関係する研究テーマ（src/content/research/ のファイル名）を書く．
+% 掲載先の格付けは次の3つで書く（どれも省略できる）：
+%   rank     = {A*}        国際会議のCOREランク．A* / A / B / C．
+%   quartile = {Q1}        論文誌の四分位．Q1 / Q2 / Q3 / Q4．
+%   top      = {10%}       分野内で上位何%か．「Top 10%」と出る．TOSEMとTSEはQ1かつTop 10%．
+%   marks    = {採択率18%}  そのほか書いておきたいこと．カンマ区切りで複数．
 % 以下は領域セミナーのスライドに載っていた論文．発行年，巻号，DOIは未入力のものがある．
 
 @article{watanabe-agentic-coding,
   author  = {Watanabe, Miku and Li, Hao and Kashiwa, Yutaro and Adams, Bram and Iida, Hajimu and Hassan, Ahmed E.},
   title   = {On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub},
   keywords = {empirical},
+  quartile = {Q1},
+  top      = {10%},
   journal = {ACM Transactions on Software Engineering and Methodology (TOSEM)}
 }
 
@@ -16,6 +23,7 @@
   title     = {To What Extent Does Agent-generated Code Require Maintenance?},
   keywords = {empirical},
   booktitle = {The 30th International Conference on Evaluation and Assessment in Software Engineering (EASE 2026)},
+  rank      = {A},
   year      = {2026}
 }
 
@@ -23,6 +31,8 @@
   author  = {Horikawa, Kosei and Li, Hao and Kashiwa, Yutaro and Adams, Bram and Iida, Hajimu and Hassan, Ahmed E.},
   title   = {Agentic Refactoring: An Empirical Study of AI Coding Agents},
   keywords = {empirical},
+  quartile = {Q1},
+  top      = {10%},
   journal = {ACM Transactions on Software Engineering and Methodology (TOSEM)}
 }
 
@@ -30,6 +40,8 @@
   author  = {Chatlatanagulchai, W. and Li, H. and Kashiwa, Y. and Adams, B. and Hassan, A. E. and Iida, H. and Reid, B. and Leelaprute, P. and Rungsawang, A. and Manaskasemsak, B. and Thonglek, K.},
   title   = {Agent READMEs: An Empirical Study of Context Files for Agentic Coding},
   keywords = {empirical},
+  quartile = {Q1},
+  top      = {10%},
   journal = {ACM Transactions on Software Engineering and Methodology (TOSEM)}
 }
 

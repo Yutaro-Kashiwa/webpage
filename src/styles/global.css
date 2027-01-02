@@ -259,6 +259,8 @@
   body.is-deck {
     overflow: hidden;
     height: 100svh;
+    /* 紙面（--surface）が浮き立つよう，机にあたる背景を少しだけ沈める */
+    background: color-mix(in srgb, var(--ink) 3%, var(--bg));
   }
 
   .deck {
@@ -271,15 +273,56 @@
     scroll-snap-type: x mandatory;
   }
 
+  /* 紙面の位置．上下はヘッダーと下のバーを避け，左右は広い画面では80remで止める． */
+  .deck {
+    --page-top: 4.4rem;
+    --page-x: max(0.75rem, 50% - 40rem);
+    --page-bottom: 4.3rem;
+  }
+
+  /* 狭い画面ではヘッダーがロゴとメニューの2段になるので，紙の上端を下げる．
+     ノンブル（ページ番号）は本文と重なりやすいので出さない． */
+  @media (max-width: 47.99rem) {
+    .deck {
+      --page-top: 6rem;
+    }
+
+  }
+
   .js .deck {
     overflow: hidden;
   }
 
+  /* JavaScriptが動かないときは，横に並べてスクロールでめくる */
   .deck-track {
     display: flex;
     height: 100%;
-    transition: transform 1.05s cubic-bezier(0.77, 0, 0.18, 1);
-    will-change: transform;
+    counter-reset: folio;
+  }
+
+  /* JavaScriptが動くときは，ページを同じ場所に重ねて，紙をめくるように1枚ずつ倒す */
+  .js .deck-track {
+    display: block;
+    position: relative;
+    perspective: 1500px;
+  }
+
+  /* ページの下に敷く紙の束．めくられるのは上のページだけで，束は動かない．
+     右下の二重の線が残りのページの端，その下が机に落ちる影． */
+  .js .deck-track::before {
+    content: '';
+    position: absolute;
+    inset: var(--page-top) var(--page-x) var(--page-bottom);
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow:
+      0 22px 45px -22px rgb(12 14 19 / 0.25),
+      0 2px 6px rgb(12 14 19 / 0.05),
+      5px 6px 0 -2px var(--surface),
+      6px 7px 0 -2px var(--line),
+      11px 13px 0 -5px var(--surface),
+      12px 14px 0 -5px var(--line);
   }
 
   .panel {
@@ -288,42 +331,229 @@
     flex: 0 0 100%;
     height: 100%;
     scroll-snap-align: start;
+    counter-increment: folio;
+  }
+
+  /* 紙面．::before が紙そのもので，中身はこの上に乗る． */
+  .panel::before {
+    content: counter(folio, decimal-leading-zero);
+    position: absolute;
+    inset: var(--page-top) var(--page-x) var(--page-bottom);
+    z-index: -1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 1rem 1.3rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background:
+      linear-gradient(90deg, rgb(12 14 19 / 0.05), rgb(12 14 19 / 0.015) 2rem, transparent 4.5rem),
+      var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--muted) 70%, transparent);
+  }
+
+  /* 中身は紙の端で裁ち落とす．めくっている途中も，紙の形のまま回る． */
+  .js .panel {
+    clip-path: inset(var(--page-top) var(--page-x) var(--page-bottom) round 6px);
+  }
+
+  /* 紙の下端のフェード．中身が縦に収まらないページで「続きがある」ことを示す．
+     DeckControls が各ページに足し，下に送る余地があるときだけ opacity を立てる． */
+  .panel-fade {
+    position: absolute;
+    inset: auto var(--page-x) var(--page-bottom);
+    z-index: 5;
+    height: 3.25rem;
+    background: linear-gradient(transparent, var(--surface) 82%);
+    opacity: 0;
+    transition: opacity 0.25s;
+    pointer-events: none;
+  }
+
+  /* 表紙（1枚目）にはノンブルを載せない */
+  .panel:first-of-type::before {
+    content: '';
+  }
+
+  /* 狭い画面では，ノンブルが本文と重なりやすいのでどのページにも載せない */
+  @media (max-width: 47.99rem) {
+    .panel::before {
+      content: '';
+    }
+  }
+
+  /* めくっている間の影．
+     めくられる紙はめくるほど暗くなり，下から現れた紙の上からは，上の紙が作っていた影が引いていく． */
+  .panel::after {
+    content: '';
+    position: absolute;
+    inset: var(--page-top) var(--page-x) var(--page-bottom);
+    z-index: 5;
+    border-radius: 6px;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      rgb(12 14 19 / 0.42),
+      rgb(12 14 19 / 0.14) 45%,
+      rgb(12 14 19 / 0.03) 78%,
+      transparent
+    );
+    opacity: 1;
+    transition: opacity 0.9s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  .panel.is-active::after {
+    opacity: 0;
+  }
+
+  /* めくり：ページは本のように重なっていて（前のページほど上），
+     めくると左端（綴じ目）を軸に起き上がり，真横（90度）になった瞬間に見えなくなる．
+     戻るときは，めくった側から同じ軌道で倒れてくる． */
+  .js .panel {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform: translateZ(0) rotateY(0deg);
+    /* 戻り：倒れてきて，ふわっと着地する */
+    transition:
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s;
+  }
+
+  /* めくり終わったページ．紙が少し浮き上がりながら加速して起き，
+     90度（真横）で見えなくなったあと，念のため描画からも外す． */
+  .js .panel.is-turned {
+    transform: translateZ(26px) rotateY(-90deg);
+    visibility: hidden;
+    transition:
+      transform 0.7s cubic-bezier(0.5, 0.05, 0.85, 0.5),
+      visibility 0s 0.7s;
+  }
+
+  /* URLで直接開いたときなど，めくらずに一気に切り替える */
+  .js .deck-noanim .panel {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .panel,
+    .js .panel.is-turned {
+      transition: none;
+    }
   }
 
   .panel-scroll {
     display: flex;
+    flex-direction: column;
     height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 7rem 0 5.5rem;
+    /* 紙の縁（--page-top など）から，さらに内側に取る余白 */
+    padding: calc(var(--page-top) + 1.6rem) 0 calc(var(--page-bottom) + 1.4rem);
   }
 
-  @media (min-width: 48rem) {
-    .panel-scroll {
-      padding: 5.25rem 0 5rem;
-    }
-  }
 
   .panel-scroll > * {
     margin-block: auto;
   }
 
-  /* めくったあと，中身が進行方向から順に入ってくる */
+  /* めくったあと，中身が順に刷り上がるように現れる．
+     紙がめくれて見える動きが主役なので，中身は動かさず，濃くなるだけにする． */
   .js .panel [data-in] {
     opacity: 0;
-    transform: translate3d(calc(110px * var(--dir, 1)), 0, 0);
-    transition:
-      opacity 0.25s ease,
-      transform 0.25s ease;
+    transition: opacity 0.2s ease;
   }
 
   .js .panel.is-active [data-in] {
     opacity: 1;
-    transform: none;
+    transition: opacity 0.7s ease;
+    transition-delay: calc(var(--i, 0) * 70ms + 330ms);
+  }
+
+  .js .deck-noanim .panel [data-in] {
+    transition: none;
+  }
+
+  /* 研究の概要図と，その上に重ねる札．文字の大きさは図の幅に比例させる． */
+  .overview {
+    position: relative;
+    container-type: inline-size;
+  }
+
+  .overview-spot {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    display: block;
+    padding: 1.1cqw 1.4cqw;
+    border: 1px solid var(--line);
+    border-radius: 1cqw;
+    background: var(--surface);
+    box-shadow: 0 2px 12px rgb(12 14 19 / 0.08);
+    text-decoration: none;
     transition:
-      opacity 0.8s ease,
-      transform 1s cubic-bezier(0.16, 0.8, 0.2, 1);
-    transition-delay: calc(var(--i, 0) * 85ms + 380ms);
+      border-color 0.2s,
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+
+  .overview-spot:hover,
+  .overview-spot:focus-visible {
+    border-color: var(--tone);
+    box-shadow: 0 8px 22px rgb(12 14 19 / 0.14);
+    transform: translateY(-2px);
+  }
+
+  .overview-head {
+    display: block;
+    font-weight: 900;
+    font-size: 1.85cqw;
+    line-height: 1.35;
+  }
+
+  .overview-num {
+    margin-right: 0.5cqw;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--tone);
+  }
+
+  .overview-desc {
+    display: block;
+    margin-top: 0.5cqw;
+    font-size: 1.45cqw;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--ink) 78%, transparent);
+  }
+
+  .overview-list {
+    display: none;
+    margin-top: 1rem;
+  }
+
+  /* 図が狭いときは，札を消して下のリストに切り替える */
+  @container (max-width: 38rem) {
+    .overview-spot {
+      display: none;
+    }
+
+    .overview-list {
+      display: block;
+    }
+  }
+
+  /* 狭い画面のメニューは横に送る．送れることが分かるよう，右端をぼかして見せる．
+     右端に余白を足してあるので，最後の項目（言語切り替え）はぼけずに読める． */
+  @media (max-width: 47.99rem) {
+    .site-header nav ul {
+      padding-right: 3rem;
+      mask-image: linear-gradient(90deg, #000 calc(100% - 2.75rem), transparent);
+      scrollbar-width: none;
+    }
   }
 
   .deck-title {
@@ -353,39 +583,6 @@
     letter-spacing: -0.02em;
   }
 
-  /* 試作用：見出しの案を切り替えるボタン */
-  .hero-picker {
-    position: fixed;
-    left: 50%;
-    bottom: 0.9rem;
-    z-index: 35;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    translate: -50% 0;
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-
-  .hero-picker > span {
-    margin-right: 0.3rem;
-  }
-
-  .hero-picker button {
-    width: 1.9rem;
-    height: 1.9rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-mono);
-  }
-
-  .hero-picker button[aria-pressed='true'] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--bg);
-  }
 
   /* トップのページを開いているときだけ出す */
   :root:not(:has(#top.is-active)) .hero-picker,
@@ -768,6 +965,32 @@ html[data-vt='close']::view-transition-new(root) {
 
   .pub-tag[data-cat='short'] {
     border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .pub-tag[data-cat='domestic'] {
+    border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+    color: var(--muted);
+  }
+
+  /* 掲載先の格付け．CORE ランクと四分位は色を付け，そのほかは控えめな枠にする． */
+  .pub-tag[data-mark='rank'],
+  .pub-tag[data-mark='quartile'] {
+    border-color: color-mix(in srgb, var(--c1) 45%, transparent);
+    background: color-mix(in srgb, var(--c1) 10%, var(--surface));
+    color: var(--c1);
+  }
+
+  /* 上位何%かは，いちばん目立つ塗りにする（四分位やCOREランクと区別する） */
+  .pub-tag[data-mark='top'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .pub-tag[data-mark='other'] {
+    border-color: var(--line);
+    background: var(--surface);
     color: var(--ink);
   }
 

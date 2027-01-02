@@ -1,0 +1,302 @@
+---
+// ここを選ぶ理由．NAISTという環境の良さと，この研究室の良さを対外向けに伝える．
+// 理念は /vision/，入試や見学の実務は 進学・見学 と /faq/ に置き，このページは「選ぶ理由」に絞る．
+import FactBand from '../../components/FactBand.astro';
+import { getLang, href, langParams, ui } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return langParams.map((params) => ({ params }));
+}
+
+const lang = getLang(Astro.params.lang);
+const t = ui[lang];
+
+const copy = {
+  ja: {
+    lead: '研究に集中するための大学と，世界を目指す研究室．',
+    naist: {
+      title: 'NAISTという環境',
+      sub: '学部を持たない，研究のための国立大学院大学です．',
+      items: [
+        {
+          value: '0',
+          suffix: '人',
+          title: '全員が，大学院から始める',
+          body: '学部生の数は0人．NAISTには学部がなく，全員が別の大学から入学してきます．スタートラインは同じで，出身大学や出身分野で差がつくことはなく，内部進学の壁もありません．',
+        },
+        {
+          value: '1',
+          suffix: '年目から',
+          title: '研究に集中できる',
+          body: '大学院に特化しているぶん，教員との距離が近く，講義は研究のためにあります．1年目から研究室で手を動かします．',
+        },
+        {
+          value: '数千',
+          suffix: 'コア',
+          title: '機材は，そろっている',
+          body: '大型の計算サーバやGPUをはじめ，研究に必要な機材と計算環境が大学に揃っています．足りないものは研究室で揃えます．「機材がないからできない」は，ここでは起きません．',
+        },
+        {
+          value: '2',
+          suffix: '年で世界へ',
+          title: '初めてでも，届くところまで伸ばす',
+          body: '入試は小論文と面接が中心で，情報系が初めてでも入れます．プログラミングも英語も入学後に鍛え，2年間で国際会議の舞台に立てるところまで伸ばすのがこの大学の流儀です．',
+        },
+        {
+          value: '徒歩',
+          suffix: '圏内',
+          title: '暮らしの心配は，小さく',
+          body: 'キャンパスのそばに学生宿舎があり，経済支援の制度も整っています．生活にかかる心配を小さくして，研究に時間を使えます．',
+        },
+      ],
+    },
+    lab: {
+      title: 'AEGIS Labという選択',
+      sub: 'その環境の上で，私たちは世界を目指します．',
+      items: [
+        {
+          value: '5',
+          suffix: 'か国+',
+          title: '世界と直接つながる',
+          body: '米国，カナダ，オランダ，スイス，タイなど，海外の第一線で活躍する研究者との共同研究が日常です．論文の多くは国際共著．学生のうちから，世界のトップランナーと同じテーブルで議論します．',
+        },
+        {
+          value: '留学',
+          title: '留学が，現実の選択肢',
+          body: '共同研究先への研究滞在・留学を積極的に後押しします．行き先は「あこがれ」ではなく，いつも一緒に研究している相手のところです．',
+        },
+        {
+          value: '0',
+          suffix: '円',
+          title: '研究費と機材の心配は，させない',
+          body: '研究に必要な費用を，自費で払うことはありません．複数の外部研究資金を得ており，ノートPCは研究室から貸与．数千コア級の計算クラスタと最新GPU，国際会議への渡航費まで，研究費でまかないます．',
+        },
+        {
+          value: 'AI',
+          suffix: '時代',
+          title: 'テーマは時代のど真ん中',
+          body: 'AIエージェントがコードを書く時代の，ソフトウェア工学．いま世界中の研究者と企業が答えを探している問いに，データと実証で切り込みます．',
+        },
+      ],
+    },
+    fact: {
+      big: '80%',
+      suffix: '以上',
+      text: 'ハードウェア，数学，地球工学，経済学，文学部——．この研究室に入ってくる学生の80%以上は，情報系以外の出身です．そして，その学生たちが，トップ国際会議に論文を通しています．出身分野は，世界を目指す障害になりません．',
+    },
+    gain: {
+      title: 'ここで身につくもの',
+      sub: '2年間で，世界で通じる3つの力を鍛えます．',
+      items: [
+        {
+          value: '①',
+          title: '開発の「センスの良さ」',
+          body: '設計，実装，品質テスト，保守運用を効率よく進める勘どころ．クラウドをはじめとするインフラ技術のノウハウ．現場で効く力を，研究を通じて身につけます．',
+        },
+        {
+          value: '②',
+          title: '最先端と，その土台',
+          body: 'AI，ビッグデータ，クラウドといった最先端のトレンドと，それを支える統計や理論．流行で終わらない実践力を磨きます．',
+        },
+        {
+          value: '③',
+          title: '世界で通じる対話力',
+          body: '海外との共同研究と国際会議での発表を通じて，英語で研究を議論する力を鍛えます．世界へ挑戦したい人にこそ向いている環境です．',
+        },
+      ],
+    },
+    careers: {
+      title: '卒業後の進路',
+      intro: 'これまで指導に関わってきた学生たちは，次のような進路に進んでいます．',
+      big: '11',
+      bigSuffix: '社+',
+      groups: [
+        { label: 'ソフトウェア・メーカー', names: ['富士通', 'Sony', 'NEC', '日立製作所', 'NTTデータ'] },
+        { label: '通信', names: ['NTT', 'NTTドコモ'] },
+        { label: 'コンサルティング', names: ['PwC', 'アクセンチュア'] },
+        { label: 'Web', names: ['サイバーエージェント', '楽天'] },
+        { label: 'アカデミア', names: ['大学教員'] },
+      ],
+      note: '※ 前身となる研究室での実績を含みます．',
+    },
+    next: 'あわせて読む',
+  },
+  en: {
+    lead: 'A university built for research, and a lab that aims for the world.',
+    naist: {
+      title: 'The NAIST environment',
+      sub: 'A national graduate university with no undergraduate program.',
+      items: [
+        {
+          value: '0',
+          suffix: 'undergrads',
+          title: 'Everyone starts at graduate school',
+          body: 'NAIST has no undergraduates. Everyone arrives from a different university, so everyone starts from the same line — where you came from gives no one a head start.',
+        },
+        {
+          value: 'Year 1',
+          title: 'Built for concentration',
+          body: 'Because the university specializes in graduate research, faculty are close at hand and courses serve your research. You start working in the lab from year one.',
+        },
+        {
+          value: '1000s',
+          suffix: 'of cores',
+          title: 'The equipment is already there',
+          body: 'Large compute servers, GPUs and the other equipment research needs are available at the university, and the lab fills in whatever is missing. "We could not do it for lack of equipment" does not happen here.',
+        },
+        {
+          value: '2',
+          suffix: 'years',
+          title: 'New to the field? You can still reach far',
+          body: 'Admission centers on an essay and an interview, so you can enter without a computer science background. Programming and English are trained after you arrive — and in two years, students stand on international stages.',
+        },
+        {
+          value: 'Walk',
+          suffix: 'to campus',
+          title: 'Living is taken care of',
+          body: 'Student housing sits next to campus and financial support programs are in place, so you can keep the cost of living low and spend your time on research.',
+        },
+      ],
+    },
+    lab: {
+      title: 'Choosing AEGIS Lab',
+      sub: 'On top of that environment, we aim for the world.',
+      items: [
+        {
+          value: '5',
+          suffix: 'countries+',
+          title: 'Directly connected to the world',
+          body: 'Collaborating with leading researchers abroad — in the US, Canada, the Netherlands, Switzerland, Thailand and beyond — is part of daily life here. Most of our papers are international collaborations.',
+        },
+        {
+          value: 'Abroad',
+          title: 'Going abroad is a real option',
+          body: 'We actively support research stays and study abroad at the groups we collaborate with. The destination is not a distant dream — it is the people we already work with every week.',
+        },
+        {
+          value: '¥0',
+          title: 'Funding and equipment are never your problem',
+          body: 'The lab holds multiple external research grants. A laptop is provided, a compute cluster with thousands of cores and modern GPUs is at hand, and travel to international conferences is covered.',
+        },
+        {
+          value: 'AI',
+          suffix: 'era',
+          title: 'A theme at the center of the era',
+          body: 'Software engineering in the age of AI-written code. We tackle the questions that researchers and companies worldwide are racing to answer — with data and evidence.',
+        },
+      ],
+    },
+    fact: {
+      big: '80%',
+      suffix: '+',
+      text: 'Hardware, mathematics, geoscience, economics, literature — more than 80% of the students who join this lab come from outside computer science. And those same students get their papers into top international conferences. Your background is no obstacle to aiming for the world.',
+    },
+    gain: {
+      title: 'What you will gain',
+      sub: 'Two years here train three abilities that travel anywhere.',
+      items: [
+        {
+          value: '①',
+          title: 'Good taste in development',
+          body: 'The instincts for efficient design, implementation, testing and maintenance, plus hands-on know-how in cloud and infrastructure — abilities that work in the field, built through research.',
+        },
+        {
+          value: '②',
+          title: 'The cutting edge, and its foundations',
+          body: 'Today’s trends — AI, big data, cloud — together with the statistics and theory that hold them up. Skills that outlive the trend.',
+        },
+        {
+          value: '③',
+          title: 'A voice that carries worldwide',
+          body: 'Through international collaborations and conference talks, you will learn to discuss research in English. If you want to compete globally, this is the place.',
+        },
+      ],
+    },
+    careers: {
+      title: 'Where graduates go',
+      intro: 'Students we have supervised have gone on to places like these.',
+      big: '11',
+      bigSuffix: '+',
+      groups: [
+        { label: 'Software makers', names: ['Fujitsu', 'Sony', 'NEC', 'Hitachi', 'NTT DATA'] },
+        { label: 'Telecom', names: ['NTT', 'NTT Docomo'] },
+        { label: 'Consulting', names: ['PwC', 'Accenture'] },
+        { label: 'Web', names: ['CyberAgent', 'Rakuten'] },
+        { label: 'Academia', names: ['University faculty'] },
+      ],
+      note: 'Including results from our predecessor laboratory.',
+    },
+    next: 'Read next',
+  },
+}[lang];
+
+---
+
+<Base lang={lang} title={t.whyTitle} description={copy.lead} sheet={{ back: href(lang, '/'), label: t.whyTitle }}>
+  <div class="wrap pt-12 md:pt-16">
+    <h1 class="commit-heading" lang="en">Why here</h1>
+    {lang === 'ja' && <p class="sec-sub">{t.whyTitle}</p>}
+    <p class="mt-8 max-w-[44rem] text-2xl font-black leading-relaxed md:text-3xl">{copy.lead}</p>
+
+    {
+      [copy.naist, copy.lab, copy.gain].map((group, gi) => (
+        <section class="mt-16 max-w-[60rem]">
+          <h2 class="text-2xl font-black">{group.title}</h2>
+          <p class="mt-2 text-ink/75">{group.sub}</p>
+          {
+            // 80%の帯は研究室の話なので，「AEGIS Labという選択」の冒頭に置く
+            gi === 1 && (
+              <FactBand class="mt-6" value={copy.fact.big} suffix={copy.fact.suffix} text={copy.fact.text} />
+            )
+          }
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            {group.items.map((item) => (
+              <FactBand
+                compact
+                value={item.value}
+                suffix={(item as { suffix?: string }).suffix}
+                title={item.title}
+                text={item.body}
+              />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="mt-16 max-w-[60rem]">
+      <h2 class="text-2xl font-black">{copy.careers.title}</h2>
+      <p class="mt-2 text-ink/75">{copy.careers.intro}</p>
+      <aside class="mt-6 flex flex-wrap items-start gap-x-10 gap-y-5 rounded-2xl border border-line bg-surface px-7 py-6 md:flex-nowrap">
+        <p class="shrink-0 font-display text-6xl font-semibold leading-none text-c1 md:text-7xl">
+          {copy.careers.big}<span class="text-2xl md:text-3xl">{copy.careers.bigSuffix}</span>
+        </p>
+        <dl class="grid gap-3">
+          {
+            copy.careers.groups.map((g) => (
+              <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[10rem_1fr] sm:items-baseline">
+                <dt class="text-sm text-muted">{g.label}</dt>
+                <dd class="flex flex-wrap gap-2">
+                  {g.names.map((n) => (
+                    <span class="rounded-full border border-line px-3 py-0.5 text-sm font-medium">{n}</span>
+                  ))}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+      <p class="mt-3 text-xs text-muted">{copy.careers.note}</p>
+    </section>
+
+    <section class="mt-16 max-w-[44rem]">
+      <h2 class="text-sm font-bold tracking-wide text-muted">{copy.next}</h2>
+      <p class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+        <a class="link font-medium" href={href(lang, '/vision/')}>{t.visionTitle} <span aria-hidden="true">→</span></a>
+        <a class="link font-medium" href={`${href(lang, '/')}#join`}>{t.nav.join} <span aria-hidden="true">→</span></a>
+        <a class="link font-medium" href={href(lang, '/faq/')}>{t.nav.faq} <span aria-hidden="true">→</span></a>
+      </p>
+    </section>
+  </div>
+</Base>

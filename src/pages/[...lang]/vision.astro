@@ -1,0 +1,127 @@
+---
+// 研究室が目指す姿．対外向けの宣言と，それを裏付ける数字を並べる．
+// 数字は業績データ（publications）から自動で数えるので，手では更新しない．
+import FactBand from '../../components/FactBand.astro';
+import { getLang, href, langParams, ui } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { getPublications } from '../../lib/content';
+
+export function getStaticPaths() {
+  return langParams.map((params) => ({ params }));
+}
+
+const lang = getLang(Astro.params.lang);
+const t = ui[lang];
+
+// 発行済み（年が入っているもの）だけを数える
+const published = (await getPublications()).filter((p) => p.data.year);
+const stats = [
+  {
+    n: published.filter((p) => p.data.quartile === 'Q1').length,
+    suffix: { ja: '本', en: '' },
+    text: {
+      ja: '分野の最上位（Q1）と格付けされる論文誌に掲載された論文の数．TOSEMをはじめ，ソフトウェア工学を代表する専門誌です．',
+      en: 'Papers published in journals rated Q1 — the top quartile of the field — including TOSEM, one of the flagship venues of software engineering.',
+    },
+  },
+  {
+    n: published.filter((p) => p.data.rank === 'A' || p.data.rank === 'A*').length,
+    suffix: { ja: '本', en: '' },
+    text: {
+      ja: '国際会議の格付けCOREでAランク以上の会議で発表した論文の数．ICSE，MSR，SANERなど，世界中の研究が集まる舞台です．',
+      en: 'Papers presented at conferences rated CORE A or A* — stages like ICSE, MSR and SANER, where research from all over the world competes.',
+    },
+  },
+  {
+    n: published.filter((p) => ['full', 'short'].includes(p.data.category)).length,
+    suffix: { ja: '本', en: '' },
+    text: {
+      ja: '国際会議で発表した論文の総数．研究の主戦場は，いつも世界です．',
+      en: 'Papers presented at international conferences in total. The home ground of our research has always been the world.',
+    },
+  },
+];
+
+const copy = {
+  ja: {
+    lead: '世界トップレベルのソフトウェア工学研究を，ここ奈良から．',
+    sections: [
+      {
+        value: '世界',
+        title: '基準は，世界．',
+        body: '私たちが研究を測る物差しは，学内でも国内でもなく，世界です．分野を代表する国際会議と論文誌に研究を送り出し，世界中の研究者と同じ土俵で議論します．テーマの選び方から論文の書き方まで，すべてをその基準で考えます．',
+      },
+      {
+        value: '全員',
+        title: '学年ではなく，研究で語る．',
+        body: '修士か博士かは，研究の質とは関係ありません．この研究室では，全員が最初からトップ国際会議とトップ論文誌を目指します．世界の第一線で活躍する研究者との共同研究も，学生のうちから当たり前に経験します．',
+      },
+      {
+        value: '標準',
+        title: '次の標準を，作る側に．',
+        body: 'AIがコードを書く時代に，ソフトウェア工学は根本から作り直されようとしています．流行を追いかけるのではなく，新しい開発のあり方を自分たちの手で定義する．そのつもりで，日々の研究に向き合っています．',
+      },
+    ],
+    statsTitle: '言葉だけではありません',
+    statsNote: '数字は業績一覧から自動で集計しています．',
+    cta: '一緒に世界を目指す仲間を探しています．',
+  },
+  en: {
+    lead: 'World-class software engineering research, from Nara.',
+    sections: [
+      {
+        value: 'World',
+        title: 'The bar is the world.',
+        body: 'We measure our research not against the campus or the country, but against the world. We send our work to the flagship conferences and journals of the field and discuss it on equal terms with researchers everywhere. From choosing a topic to writing the paper, everything is held to that standard.',
+      },
+      {
+        value: 'All',
+        title: 'Research speaks, not seniority.',
+        body: "Whether you are a master's or a doctoral student has nothing to do with the quality of your research. Everyone in this lab aims for top conferences and top journals from day one, and working with leading researchers around the world is a normal part of student life here.",
+      },
+      {
+        value: 'Next',
+        title: 'Building the next standard.',
+        body: 'In the age of AI-written code, software engineering is being rebuilt from the ground up. Rather than chasing trends, we intend to define how software will be developed next — and we do our daily research with exactly that in mind.',
+      },
+    ],
+    statsTitle: 'Not just words',
+    statsNote: 'These numbers are counted automatically from our publication list.',
+    cta: 'We are looking for people who want to aim for the world with us.',
+  },
+}[lang];
+---
+
+<Base
+  lang={lang}
+  title={t.visionTitle}
+  description={copy.lead}
+  sheet={{ back: href(lang, '/'), label: t.visionTitle }}
+>
+  <div class="wrap pt-12 md:pt-16">
+    <h1 class="commit-heading" lang="en">Vision</h1>
+    {lang === 'ja' && <p class="sec-sub">{t.visionTitle}</p>}
+    <p class="mt-8 max-w-[44rem] text-2xl font-black leading-relaxed md:text-3xl">{copy.lead}</p>
+
+    <div class="mt-14 grid max-w-[60rem] gap-4 md:grid-cols-3">
+      {copy.sections.map((sec) => <FactBand compact value={sec.value} title={sec.title} text={sec.body} />)}
+    </div>
+
+    <section class="mt-16 max-w-[60rem]">
+      <h2 class="text-sm font-bold tracking-wide text-muted">{copy.statsTitle}</h2>
+      <div class="mt-4 grid gap-4">
+        {stats.map((s) => <FactBand value={String(s.n)} suffix={s.suffix[lang]} text={s.text[lang]} />)}
+      </div>
+      <p class="mt-3 text-xs text-muted">{copy.statsNote}</p>
+    </section>
+
+    <section class="mt-16 max-w-[44rem]">
+      <p class="text-lg font-bold">{copy.cta}</p>
+      <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+        <a class="link font-medium" href={href(lang, '/why/')}>{t.whyTitle} <span aria-hidden="true">→</span></a>
+        <a class="link font-medium" href={`${href(lang, '/')}#join`}>{t.nav.join} <span aria-hidden="true">→</span></a>
+        <a class="link font-medium" href={href(lang, '/faq/')}>{t.nav.faq} <span aria-hidden="true">→</span></a>
+      </p>
+    </section>
+  </div>
+</Base>

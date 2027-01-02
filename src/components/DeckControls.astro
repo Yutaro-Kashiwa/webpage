@@ -2,7 +2,6 @@
 // デッキ下部の操作バーと，めくる動作のスクリプト．
 // めくり方：マウスホイール，トラックパッド，← → ↑ ↓ キー，スワイプ，下部のボタン，メニュー．
 import { type Lang, ui } from '../i18n';
-import { site } from '../site.config';
 
 interface Props {
   labels: string[];
@@ -21,14 +20,9 @@ const total = String(labels.length).padStart(2, '0');
       <span><span data-deck-current class="text-ink">01</span><span class="text-muted"> / {total}</span></span>
       <span data-deck-label class="font-sans font-medium text-muted">{labels[0]}</span>
     </p>
-    {
-      // 試作の間は，この位置に見出しの案を切り替えるボタンが出る（index.astro）
-      !site.isSample && (
-        <p data-deck-hint class="hidden text-sm text-muted transition-opacity duration-500 md:block">
-          {t.hint}
-        </p>
-      )
-    }
+    <p data-deck-hint class="hidden text-sm text-muted transition-opacity duration-500 md:block">
+      {t.hint}
+    </p>
     <div class="flex gap-2">
       <button type="button" class="deck-btn" data-deck-prev aria-label={t.prevPage} disabled>
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -65,23 +59,58 @@ const total = String(labels.length).padStart(2, '0');
     let index = -1;
     let lockedUntil = 0;
 
+    // 本のように，前のページほど上に重ねる
+    panels.forEach((p, k) => (p.style.zIndex = String(panels.length - k)));
+
+    // 中身が縦に収まらないページに，紙の下端のフェードを敷く（続きがある合図）．
+    // 下に送る余地があるときだけ見せ，最後まで送ると消す．
+    const fadeUpdates = panels.map((p) => {
+      const sc = p.querySelector('.panel-scroll');
+      if (!sc) return () => {};
+      const fade = document.createElement('div');
+      fade.className = 'panel-fade';
+      p.append(fade);
+      const update = () => {
+        const more = sc.scrollHeight - sc.clientHeight > 32 && sc.scrollTop + sc.clientHeight < sc.scrollHeight - 8;
+        fade.style.opacity = more ? '1' : '0';
+      };
+      sc.addEventListener('scroll', update, { passive: true });
+      return update;
+    });
+    const updateFades = () => fadeUpdates.forEach((f) => f());
+    addEventListener('resize', updateFades, { passive: true });
+    // 画像の読み込みで高さが変わったあとも拾う
+    addEventListener('load', updateFades);
+
     function go(i, { instant = false } = {}) {
       i = Math.max(0, Math.min(panels.length - 1, i));
       if (i === index) return;
       deck.style.setProperty('--dir', i >= index ? 1 : -1);
       index = i;
 
-      if (instant) track.style.transition = 'none';
-      track.style.transform = `translate3d(${-i * 100}%, 0, 0)`;
-      if (instant) {
-        void track.offsetWidth;
-        track.style.transition = '';
-      }
-
+      if (instant) deck.classList.add('deck-noanim');
+      // 複数ページを一気に飛ぶとき，パラパラと1枚ずつ続けてめくる
+      const RIFFLE = 70;
+      const turning = [];
       panels.forEach((p, k) => {
+        const turned = k < i; // 開いているページより前は，めくり終わっている
+        if (p.classList.contains('is-turned') !== turned) turning.push(p);
+        p.style.transitionDelay = '';
+        p.classList.toggle('is-turned', turned);
         p.classList.toggle('is-active', k === i);
         p.inert = k !== i; // 見えていないページにTabで入らないようにする
       });
+      const forward = deck.style.getPropertyValue('--dir') !== '-1';
+      if (!forward) turning.reverse(); // 戻るときは，近いページから順に倒れてくる
+      turning.forEach((p, n) => {
+        const d = n * RIFFLE;
+        // 2つ目の値は visibility の分．行き（is-turned）は倒れ終わる0.7秒後，戻りはすぐ．
+        p.style.transitionDelay = forward ? `${d}ms, ${d + 700}ms` : `${d}ms, ${d}ms`;
+      });
+      if (instant) {
+        void track.offsetWidth;
+        deck.classList.remove('deck-noanim');
+      }
       current.textContent = String(i + 1).padStart(2, '0');
       label.textContent = labels[i];
       progress.style.setProperty('--p', (i + 1) / panels.length);
@@ -96,7 +125,19 @@ const total = String(labels.length).padStart(2, '0');
       try {
         history.replaceState(null, '', i === 0 ? location.pathname + location.search : '#' + ids[i]);
       } catch {}
-      lockedUntil = instant ? 0 : performance.now() + DURATION;
+      lockedUntil = instant ? 0 : performance.now() + DURATION + (turning.length - 1) * RIFFLE;
+      updateFades();
+      // めくり終わって見えなくなったページは，縦スクロールを先頭に戻しておく
+      setTimeout(
+        () => {
+          panels.forEach((p) => {
+            if (p.classList.contains('is-active')) return;
+            const sc = p.querySelector('.panel-scroll');
+            if (sc) sc.scrollTop = 0;
+          });
+        },
+        instant ? 0 : DURATION + (turning.length - 1) * RIFFLE,
+      );
     }
 
     // 別のページ（シート）が手前に開いている間は，めくらない

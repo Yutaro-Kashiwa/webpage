@@ -1,0 +1,1179 @@
+[
+  {
+    "id": "naist-65372",
+    "category": "domestic",
+    "title": "Leveraging Context Information for Self-Admitted Technical Debt Detection",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "日本ソフトウェア科学会第 43 回大会",
+    "year": 2026
+  },
+  {
+    "id": "naist-65371",
+    "category": "domestic",
+    "title": "Leveraging Context Information for Self-Admitted Technical Debt Detection",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "ソフトウェアエンジニアリングシンポジウム2026",
+    "year": 2026
+  },
+  {
+    "id": "naist-65361",
+    "category": "full",
+    "title": "The State of Agentic Coding: How Close Have AI Agents Come to Human Developers?",
+    "authors": [
+      "Yutaro Kashiwa"
+    ],
+    "venue": "BRIDGES Summer School in the South Pacific",
+    "year": 2026
+  },
+  {
+    "id": "naist-65360",
+    "category": "domestic",
+    "title": "プログラム異常動作の自動検出技術の創出：機械が実現するセキュアな自動テスト",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "情報処理学会 第88回全国大会",
+    "year": 2026
+  },
+  {
+    "id": "naist-65358",
+    "category": "domestic",
+    "title": "パネル討論 デジタル社会の「見えない不安」の解消に向けて",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "情報処理学会 第88回全国大会 パネルディスカッション「Society 5.0時代の安心・安全・信頼を支える基盤ソフトウェア技術の構築」",
+    "year": 2026
+  },
+  {
+    "id": "naist-65357",
+    "category": "domestic",
+    "title": "AIがAIを作る時代はもうすぐやってくる！最先端プログラミングの現在地",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "IPSJ-ONE",
+    "year": 2026
+  },
+  {
+    "id": "naist-65356",
+    "category": "full",
+    "title": "Context Is Configuration: How Agent Context Files Are Written, Used, and Whether They Work",
+    "authors": [
+      "Yutaro Kashiwa"
+    ],
+    "venue": "African Fall School on Software Engineering and AI",
+    "year": 2026
+  },
+  {
+    "id": "naist-65344",
+    "category": "journal",
+    "title": "Large-Scale Empirical Analysis of Continuous Fuzzing: Insights from 1 Million Fuzzing Sessions",
+    "authors": [
+      "Tatsuya Shirai",
+      "Olivier Nourry",
+      "Yutaro Kashiwa",
+      "Kenji Fujiwara",
+      "Yasutaka Kamei",
+      "Hajimu Iida"
+    ],
+    "venue": "IEEE Transactions on Software Engineering (TSE)",
+    "year": 2026
+  },
+  {
+    "id": "naist-65343",
+    "category": "journal",
+    "title": "Agentic Refactoring: An Empirical Study of AI Coding Agents",
+    "authors": [
+      "Kosei Horikawa",
+      "Hao Li",
+      "Yutaro Kashiwa",
+      "Bram Adams",
+      "Hajimu Iida",
+      "Ahmed E. Hassan"
+    ],
+    "venue": "ACM Transactions on Software Engineering and Methodology (TOSEM)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63942",
+    "category": "full",
+    "title": "What Are Developers Actually Discussing When Visual Regression Tests Fail?",
+    "authors": [
+      "Miku Watanabe",
+      "Kosei Horikawa",
+      "Brittany Anne Reid",
+      "Yutaro Kashiwa",
+      "Hajimu Iida"
+    ],
+    "venue": "The 42nd International Conference on Software Maintenance and Evolution (ICSME 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63941",
+    "category": "journal",
+    "title": "Agent READMEs: An Empirical Study of Context Files for Agentic Coding",
+    "authors": [
+      "Worawalan Chatlatanagulchai",
+      "Hao Li",
+      "Yutaro Kashiwa",
+      "Brittany Anne Reid",
+      "Kundjanasith Thonglek",
+      "Pattara Leelaprute",
+      "Arnon Rungsawang",
+      "Bundit Manaskasemsak",
+      "Bram Adams",
+      "Ahmed E. Hassan",
+      "Hajimu Iida"
+    ],
+    "venue": "ACM Transactions on Software Engineering and Methodology (TOSEM)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63940",
+    "category": "full",
+    "title": "Test Alert Snooze: An Empirical Study of Consecutive Test Failures on CI",
+    "authors": [
+      "Ayane Shirakawa",
+      "Tatsuya Shirai",
+      "Yutaro Kashiwa",
+      "Masanari Kondo",
+      "Yasutaka Kamei",
+      "Hajimu Iida"
+    ],
+    "venue": "The 20th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63939",
+    "category": "full",
+    "title": "Is Self-Admitted Technical Debt Tested? An Empirical Study of Coverage, Co-change, and Impact",
+    "authors": [
+      "Suzuka Yoshimoto",
+      "Kosei Horikawa",
+      "Daniel Feitosa",
+      "Yutaro Kashiwa",
+      "Hajimu Iida"
+    ],
+    "venue": "The 20th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63938",
+    "category": "full",
+    "title": "How Do Developers Maintain and Evolve Their Agents' Instructions? An Empirical Study",
+    "authors": [
+      "Gianmario Voria",
+      "Alfonso Cannavale",
+      "Andrea De Lucia",
+      "Yutaro Kashiwa",
+      "Gemma Catolino",
+      "Fabio Palomba"
+    ],
+    "venue": "The 42nd International Conference on Software Maintenance and Evolution (ICSME 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63937",
+    "category": "full",
+    "title": "To What Extent Does Agent-generated Code Require Maintenance? An Empirical Study",
+    "authors": [
+      "Shota Sawada",
+      "Tatsuya Shirai",
+      "Yutaro Kashiwa",
+      "Ken'ichi Yamaguchi",
+      "Hiroshi Iwata",
+      "Hajimu Iida"
+    ],
+    "venue": "30th International Conference on Evaluation and Assessment in Software Engineering (EASE 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63260",
+    "category": "journal",
+    "title": "On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub",
+    "authors": [
+      "Miku Watanabe",
+      "Hao Li",
+      "Yutaro Kashiwa",
+      "Brittany Anne Reid",
+      "Hajimu Iida",
+      "Ahmed E. Hassan"
+    ],
+    "venue": "ACM Transactions on Software Engineering and Methodology (TOSEM)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63210",
+    "category": "journal",
+    "title": "Understanding Self-Admitted Technical Debt in Test Code: An Empirical Study",
+    "authors": [
+      "Ibuki Nakamura",
+      "Yutaro Kashiwa",
+      "Bin Lin",
+      "Hajimu Iida"
+    ],
+    "venue": "ACM Transactions on Software Engineering and Methodology (TOSEM)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63209",
+    "category": "full",
+    "title": "Does Programming Language Matter? An Empirical Study of Fuzzing Bug Detection",
+    "authors": [
+      "Tatsuya Shirai",
+      "Olivier Nourry",
+      "Yutaro Kashiwa",
+      "Kenji Fujiwara",
+      "Hajimu Iida"
+    ],
+    "venue": "The 23rd International Mining Software Repositories Conference (MSR 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63208",
+    "category": "full",
+    "title": "An Empirical Study of Policy as Code: Adoption, Purpose, and Maintenance",
+    "authors": [
+      "Ruben Opdebeeck",
+      "Mahmoud Alfadel",
+      "Akond Rahman",
+      "Yutaro Kashiwa",
+      "João F. Ferreira",
+      "Raula Gaikovina Kula",
+      "Coen De Roover"
+    ],
+    "venue": "The 23rd International Mining Software Repositories Conference (MSR 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63207",
+    "category": "full",
+    "title": "Testing with AI Agents: An Empirical Study of Test Generation Frequency, Quality, and Coverage",
+    "authors": [
+      "Suzuka Yoshimoto",
+      "Shun Fujita",
+      "Kosei Horikawa",
+      "Daniel Feitosa",
+      "Yutaro Kashiwa",
+      "Yutaro Kashiwa"
+    ],
+    "venue": "The 23rd International Mining Software Repositories Conference (MSR 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63206",
+    "category": "full",
+    "title": "What to Cut? Predicting Unnecessary Methods in Agentic Code Generation",
+    "authors": [
+      "Kan Watanabe",
+      "Tatsuya Shirai",
+      "Yutaro Kashiwa",
+      "Hajimu Iida"
+    ],
+    "venue": "The 23rd International Mining Software Repositories Conference (MSR 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63205",
+    "category": "full",
+    "title": "Do AI Agents Really Improve Code Readability?",
+    "authors": [
+      "Kyogo Horikawa",
+      "Kosei Horikawa",
+      "Yutaro Kashiwa",
+      "Uwano Hidetake",
+      "Hajimu Iida"
+    ],
+    "venue": "The 23rd International Mining Software Repositories Conference (MSR 2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-63204",
+    "category": "full",
+    "title": "Evaluating Cross-Language Transfer for Refactoring Detection with Large Language Models",
+    "authors": [
+      "Siyuan Liu",
+      "Nabhan Suwanachote",
+      "Yutaro Kashiwa",
+      "Brittany Anne Reid",
+      "Hajimu Iida"
+    ],
+    "venue": "The 33rd IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER2026)",
+    "year": 2026
+  },
+  {
+    "id": "naist-65363",
+    "category": "full",
+    "title": "Leveraging Context Information for Self-Admitted Technical Debt Detection",
+    "authors": [
+      "Yutaro Kashiwa"
+    ],
+    "venue": "The ACM/IEEE International Conference on Technical Debt 2025",
+    "year": 2025
+  },
+  {
+    "id": "naist-65362",
+    "category": "domestic",
+    "title": "継続的インテグレーションの高速化手法の体系化",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "第24回情報科学技術フォーラム（FIT2025）",
+    "year": 2025
+  },
+  {
+    "id": "naist-62125",
+    "category": "domestic",
+    "title": "シラバスから見る日本と海外におけるソフトウェア工学教育の違い：世界のトップ大学との比較",
+    "authors": [
+      "柏 祐太郎",
+      "近藤 将成",
+      "槇原 絵里奈",
+      "亀井 靖高"
+    ],
+    "venue": "ソフトウェアエンジニアリングシンポジウム2025",
+    "year": 2025
+  },
+  {
+    "id": "naist-62124",
+    "category": "domestic",
+    "title": "自動運転性能とソフトウェア品質の関係性調査に向けて",
+    "authors": [
+      "我妻 諒治",
+      "柏 祐太郎",
+      "安積 卓也",
+      "飯田　元"
+    ],
+    "venue": "信学技報",
+    "year": 2025,
+    "pages": "97--102"
+  },
+  {
+    "id": "naist-62123",
+    "category": "full",
+    "title": "On the Use of Agentic Coding Manifests: An Empirical Study of Claude Code",
+    "authors": [
+      "Worawalan Chatlatanagulchai",
+      "Kundjanasith Thonglek",
+      "Brittany Anne Reid",
+      "Yutaro Kashiwa",
+      "Pattara Leelaprute",
+      "Arnon Rungsawang",
+      "Bundit Manaskasemsak",
+      "Hajimu Iida"
+    ],
+    "venue": "The 26th International Conference on Product-Focused Software Process Improvement (PROFES)",
+    "year": 2025
+  },
+  {
+    "id": "naist-62122",
+    "category": "full",
+    "title": "Detecting and Characterizing Low and No Functionality Packages in the NPM Ecosystem",
+    "authors": [
+      "Napasorn Tevaru",
+      "Brittany Anne Reid",
+      "Yutaro Kashiwa",
+      "Pattara Leelaprute",
+      "Arnon Rungsawang",
+      "Bundit Manaskasemsak",
+      "Hajimu Iida"
+    ],
+    "venue": "The 26th International Conference on Product-Focused Software Process Improvement (PROFES)",
+    "year": 2025
+  },
+  {
+    "id": "naist-62121",
+    "category": "full",
+    "title": "An Empirical Study of Security-Policy Related Issues in Open Source Projects",
+    "authors": [
+      "Rintaro Kanaji",
+      "Brittany Anne Reid",
+      "Yutaro Kashiwa",
+      "Raula Gaikovina Kula",
+      "Hajimu Iida"
+    ],
+    "venue": "The 26th International Conference on Product-Focused Software Process Improvement (PROFES)",
+    "year": 2025
+  },
+  {
+    "id": "naist-62120",
+    "category": "full",
+    "title": "An Empirical Investigation into Maintenance of Load Testing Scripts",
+    "authors": [
+      "Ibuki Nakamura",
+      "Kosei Horikawa",
+      "Brittany Anne Reid",
+      "Yutaro Kashiwa",
+      "Hajimu Iida"
+    ],
+    "venue": "The 19th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM)",
+    "year": 2025
+  },
+  {
+    "id": "naist-62119",
+    "category": "full",
+    "title": "How Does Test Code Differ From Production Code in Terms of Refactoring? An Empirical Study",
+    "authors": [
+      "Kosei Horikawa",
+      "Yutaro Kashiwa",
+      "Bin Lin",
+      "Kenji Fujiwara",
+      "Hajimu Iida"
+    ],
+    "venue": "The 41st International Conference on Software Maintenance and Evolution (ICSME)",
+    "year": 2025
+  },
+  {
+    "id": "naist-60763",
+    "category": "full",
+    "title": "On the Evolution of Unused Dependencies in Java Project Releases: An Empirical Study",
+    "authors": [
+      "Nabhan Suwanachote",
+      "Yagut Shakizada",
+      "Yutaro Kashiwa",
+      "Bin Lin",
+      "Hajimu Iida"
+    ],
+    "venue": "The 22nd International Conference of Mining Software Repositories (MSR'25)",
+    "year": 2025
+  },
+  {
+    "id": "naist-60762",
+    "category": "full",
+    "title": "Leveraging Context Information for Self-Admitted Technical Debt Detection",
+    "authors": [
+      "Miki Yonekura",
+      "Yutaro Kashiwa",
+      "Bin Lin",
+      "Kenji Fujiwara",
+      "Hajimu Iida"
+    ],
+    "venue": "The 33rd IEEE/ACM International Conference on Program Comprehension (ICPC'25)",
+    "year": 2025
+  },
+  {
+    "id": "naist-60761",
+    "category": "domestic",
+    "title": "継続的Fuzzingデータを用いたJust-In-Time脆弱性予測の提案",
+    "authors": [
+      "加藤 陸",
+      "柏 祐太郎",
+      "藤原 賢二",
+      "飯田　元"
+    ],
+    "venue": "電子情報通信学会 ソフトウェアサイエンス研究会 (SS)",
+    "year": 2025
+  },
+  {
+    "id": "naist-60760",
+    "category": "domestic",
+    "title": "継続的Fuzzingの有効性に関する大規模実証調査に向けて",
+    "authors": [
+      "白井 達也",
+      "ヌリ オリビエ",
+      "柏 祐太郎",
+      "藤原 賢二",
+      "亀井 靖高",
+      "飯田　元"
+    ],
+    "venue": "電子情報通信学会 ソフトウェアサイエンス研究会 (SS)",
+    "year": 2025
+  },
+  {
+    "id": "naist-58891",
+    "category": "journal",
+    "title": "My Fuzzers Won’t Build: An Empirical Study of Fuzzing Build Failures",
+    "authors": [
+      "Olivier Nourry",
+      "Yutaro Kashiwa",
+      "Weiyi Shang",
+      "Honglin Shu",
+      "Yasutaka Kamei"
+    ],
+    "venue": "ACM Transactions on Software Engineering and Methodology (TOSEM)",
+    "year": 2025
+  },
+  {
+    "id": "naist-65366",
+    "category": "domestic",
+    "title": "The Human Side of Fuzzing: Challenges Faced by Developers During Fuzzing Activities",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "日本ソフトウェア科学会第41回大会",
+    "year": 2024
+  },
+  {
+    "id": "naist-65364",
+    "category": "domestic",
+    "title": "TraceJIT: Evaluating the Impact of Behavioral Code Change on Just-In-Time Defect Prediction",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "ソフトウェアエンジニアリングシンポジウム2024",
+    "year": 2024
+  },
+  {
+    "id": "naist-60759",
+    "category": "domestic",
+    "title": "マイクロベンチマーク共有サービスを用いた実行高速化のための自動リファクタリングへの試み",
+    "authors": [
+      "大森 楓己",
+      "伊原 彰紀",
+      "柏 祐太郎"
+    ],
+    "venue": "情報処理学会 研究報告ソフトウェア工学（SE）",
+    "year": 2024
+  },
+  {
+    "id": "naist-60216",
+    "category": "full",
+    "title": "A Proposal of Automatic Parallelization using Transformer-based Large Language Models",
+    "authors": [
+      "Soratouch Pornmaneerattanatri",
+      "Keichi Takahashi",
+      "Yutaro Kashiwa",
+      "Kohei Ichikawa",
+      "Hajimu Iida"
+    ],
+    "venue": "The International Conference on High Performance Computing in Asia-Pacific Region",
+    "year": 2024
+  },
+  {
+    "id": "naist-60214",
+    "category": "full",
+    "title": "Automatic Parallelization with CodeT5+: A Model for Generating OpenMP Directives",
+    "authors": [
+      "Soratouch Pornmaneerattanatri",
+      "Keichi Takahashi",
+      "Yutaro Kashiwa",
+      "Kohei Ichikawa",
+      "Hajimu Iida"
+    ],
+    "venue": "LLMxHPC: 2024 International Workshop on Large Language Models (LLMs) and HPC, IEEE Cluster 2024",
+    "year": 2024
+  },
+  {
+    "id": "naist-58919",
+    "category": "full",
+    "title": "Comparison of Methods for Automatically Predicting CVSS Base Vector",
+    "authors": [
+      "Sho Isogai",
+      "Shinpei Ogata",
+      "Yutaro Kashiwa",
+      "Satoshi Yazawa",
+      "Kozo Okano",
+      "Takao Okubo",
+      "Hironori Washizaki"
+    ],
+    "venue": "The 48th IEEE International Conference on Computers, Software, and Applications (COMPSAC 2024)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58918",
+    "category": "domestic",
+    "title": "Fuzzingカバレッジと脆弱性検出における関係性の考察",
+    "authors": [
+      "白井 達也",
+      "柏 祐太郎",
+      "藤原 賢二",
+      "飯田　元"
+    ],
+    "venue": "ソフトウェア エンジニアリングシンポジウム2024（SES2024）ポスターセッション",
+    "year": 2024
+  },
+  {
+    "id": "naist-58917",
+    "category": "domestic",
+    "title": "Continuous Fuzzingデータを用いた脆弱性予測に関する研究",
+    "authors": [
+      "加藤 陸",
+      "柏 祐太郎",
+      "藤原 賢二",
+      "飯田　元"
+    ],
+    "venue": "ソフトウェア エンジニアリングシンポジウム2024（SES2024）ポスターセッション",
+    "year": 2024
+  },
+  {
+    "id": "naist-58916",
+    "category": "domestic",
+    "title": "テストコードに存在するSelf-Admitted Technical Debtの実証的調査に向けて",
+    "authors": [
+      "中村 伊吹",
+      "柏 祐太郎",
+      "飯田　元"
+    ],
+    "venue": "ソフトウェア エンジニアリングシンポジウム2024（SES2024）一般セッション",
+    "year": 2024
+  },
+  {
+    "id": "naist-58915",
+    "category": "domestic",
+    "title": "リリースサイクルの短縮化に伴うSelf Admitted Technical Debt導入・解決の影響調査にむけて",
+    "authors": [
+      "渡邉 未来",
+      "米倉 未樹",
+      "柏 祐太郎",
+      "飯田　元"
+    ],
+    "venue": "情報処理学会 第217回ソフトウェア工学研究発表会",
+    "year": 2024
+  },
+  {
+    "id": "naist-58914",
+    "category": "domestic",
+    "title": "スナップショットテストにおける欠陥検出力の実証的評価にむけて",
+    "authors": [
+      "藤田 駿",
+      "馬渕 航",
+      "柏 祐太郎",
+      "飯田　元"
+    ],
+    "venue": "情報処理学会 第217回ソフトウェア工学研究発表会",
+    "year": 2024
+  },
+  {
+    "id": "naist-58913",
+    "category": "domestic",
+    "title": "テストコード固有のリファクタリングが及ぼす影響調査にむけて",
+    "authors": [
+      "堀川 康生",
+      "馬渕 航",
+      "柏 祐太郎",
+      "藤原 賢二",
+      "飯田　元"
+    ],
+    "venue": "電子情報通信学会 ソフトウェアサイエンス研究会 (SS)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58912",
+    "category": "domestic",
+    "title": "テスト品質とプロダクションコード設計の関連性調査に向けて",
+    "authors": [
+      "狩野 悟",
+      "森川 靖仁",
+      "柏 祐太郎",
+      "飯田　元"
+    ],
+    "venue": "電子情報通信学会 ソフトウェアサイエンス研究会 (SS)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58911",
+    "category": "domestic",
+    "title": "Equivalent Changesを考慮した不具合混入コミット特定アルゴリズムの開発",
+    "authors": [
+      "三野 天羽",
+      "藤原賢二",
+      "柏 祐太郎",
+      "平尾 俊貴",
+      "飯田　元"
+    ],
+    "venue": "電子情報通信学会 ソフトウェアサイエンス研究会 (SS)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58910",
+    "category": "domestic",
+    "title": "Dockerイメージ管理におけるDockerfile Preprocessor採用プロジェクトの特徴調査に向けて",
+    "authors": [
+      "馬渕 航",
+      "柏 祐太郎",
+      "藤原 賢二",
+      "平尾 俊貴",
+      "飯田　元"
+    ],
+    "venue": "電子情報通信学会 ソフトウェアサイエンス研究会 (SS)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58908",
+    "category": "domestic",
+    "title": "CodeBERTを用いたトークンレベルでのレビューコメント箇所推薦手法の提案",
+    "authors": [
+      "森川 靖仁",
+      "柏 祐太郎",
+      "藤原 賢二",
+      "平尾 俊貴",
+      "飯田　元"
+    ],
+    "venue": "電子情報通信学会 ソフトウェアサイエンス研究会 (SS)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58907",
+    "category": "domestic",
+    "title": "プログラミング教育動画における理解困難箇所と再視聴行動の関係性調査にむけて",
+    "authors": [
+      "菱川 潤哉",
+      "柏 祐太郎",
+      "槇原 絵里奈",
+      "藤原 賢二",
+      "平尾 俊貴",
+      "飯田　元"
+    ],
+    "venue": "情報処理学会 第216回ソフトウェア工学研究発表会",
+    "year": 2024
+  },
+  {
+    "id": "naist-58897",
+    "category": "full",
+    "title": "Developer-Applied Accelerations in Continuous Integration",
+    "authors": [
+      "Mingyang Yin",
+      "Yutaro Kashiwa",
+      "Keheliya Gallaba",
+      "Mahmoud Alfadel",
+      "Yasutaka Kamei",
+      "Shane McIntosh"
+    ],
+    "venue": "The 39th IEEE/ACM International Conference on Automated Software Engineering (ASE 2024)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58896",
+    "category": "full",
+    "title": "RevToken: A Token-Level Review Recommendation: How Far Are We?",
+    "authors": [
+      "Yasuhito Morikawa",
+      "Yutaro Kashiwa",
+      "Kenji Fujiwara",
+      "Hajimu Iida"
+    ],
+    "venue": "The 40th International Conference on Software Maintenance and Evolution (ICSME 2024)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58895",
+    "category": "full",
+    "title": "An Empirical Investigation into the Use of Dockerfile Preprocessors for Docker Image Management",
+    "authors": [
+      "Wataru Mabuchi",
+      "Yutaro Kashiwa",
+      "Kenji Fujiwara",
+      "Hajimu Iida"
+    ],
+    "venue": "The 24th IEEE International Conference on Source Code Analysis and Manipulation (SCAM 2024)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58892",
+    "category": "full",
+    "title": "On the Use of ChatGPT for Code Review",
+    "authors": [
+      "Miku Watanabe",
+      "Yutaro Kashiwa",
+      "Bin Lin",
+      "Toshiki Hirao",
+      "Ken’ichi Yamaguchi",
+      "Hajimu Iida"
+    ],
+    "venue": "The 28th International Conference on Evaluation and Assessment in Software Engineering (EASE 2024)",
+    "year": 2024,
+    "pages": "375--380",
+    "doi": "10.1145/3661167.3661183"
+  },
+  {
+    "id": "naist-58132",
+    "category": "journal",
+    "title": "Understanding the Characteristics and the Role of Visual Issue Reports",
+    "authors": [
+      "Hiroki Kuramoto",
+      "Dong Wang",
+      "Masanari Kondo",
+      "Yutaro Kashiwa",
+      "Yasutaka Kamei",
+      "Naoyasu Ubayashi"
+    ],
+    "venue": "Empirical Software Engineering (EMSE)",
+    "year": 2024
+  },
+  {
+    "id": "naist-58131",
+    "category": "full",
+    "title": "TraceJIT: Evaluating the Impact of Behavioral Code Change on Just-In-Time Defect Prediction",
+    "authors": [
+      "Issei Morita",
+      "Yutaro Kashiwa",
+      "Masanari Kondo",
+      "Jeongju Sohn",
+      "Shane McIntosh",
+      "Yasutaka Kamei",
+      "Naoyasu Ubayashi"
+    ],
+    "venue": "International Conference on Software Analysis, Evolution, and Reengineering (SANER'24)",
+    "year": 2024
+  },
+  {
+    "id": "naist-65368",
+    "category": "domestic",
+    "title": "An empirical study on self-admitted technical debt in modern code review",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "ソフトウェアエンジニアリングシンポジウム2023",
+    "year": 2023
+  },
+  {
+    "id": "naist-65367",
+    "category": "domestic",
+    "title": "モダンコードレビューにおけるSelf-Admitted Technical Debtの実証研究",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "FIT2023トップコンファレンスセッション",
+    "year": 2023
+  },
+  {
+    "id": "naist-58906",
+    "category": "domestic",
+    "title": "テストコードリファクタリングの体系化にむけて",
+    "authors": [
+      "堀川 康生",
+      "柏 祐太郎",
+      "市川 嘉裕",
+      "飯田　元"
+    ],
+    "venue": "第30回ソフトウェア工学の基礎ワークショップ（FOSE2023）",
+    "year": 2023
+  },
+  {
+    "id": "naist-58905",
+    "category": "domestic",
+    "title": "モダンコードレビューにおけるトークンレベルのインラインコメント箇所推薦手法の提案",
+    "authors": [
+      "森川 靖仁",
+      "柏 祐太郎",
+      "藤原 賢二",
+      "平尾 俊貴",
+      "飯田　元"
+    ],
+    "venue": "第30回ソフトウェア工学の基礎ワークショップ（FOSE2023）",
+    "year": 2023
+  },
+  {
+    "id": "naist-58904",
+    "category": "domestic",
+    "title": "スナップショットテストにおける欠陥検出力の実証調査",
+    "authors": [
+      "藤田 駿",
+      "柏 祐太郎",
+      "飯田　元"
+    ],
+    "venue": "第30回ソフトウェア工学の基礎ワークショップ（FOSE2023）",
+    "year": 2023
+  },
+  {
+    "id": "naist-58902",
+    "category": "domestic",
+    "title": "リリースの短縮化がSelf-Admitted Technical Debtの導入に与える影響の調査と考察",
+    "authors": [
+      "渡邉 未来",
+      "柏 祐太郎",
+      "飯田　元",
+      "山口 賢一"
+    ],
+    "venue": "第30回ソフトウェア工学の基礎ワークショップ（FOSE2023）",
+    "year": 2023
+  },
+  {
+    "id": "naist-58900",
+    "category": "domestic",
+    "title": "コンテキストを考慮したSelf-Admitted Technical Debt検出ツールの提案",
+    "authors": [
+      "米倉 未樹",
+      "柏 祐太郎",
+      "藤原 賢二",
+      "平尾 俊貴",
+      "飯田　元"
+    ],
+    "venue": "第30回ソフトウェア工学の基礎ワークショップ（FOSE2023）",
+    "year": 2023
+  },
+  {
+    "id": "naist-57921",
+    "category": "full",
+    "title": "A Pilot Study of Testing Infrastructure as Code for Cloud Systems",
+    "authors": [
+      "Nabhan Suwanachote",
+      "Soratouch Pornmaneerattanatri",
+      "Yutaro Kashiwa",
+      "Kohei Ichikawa",
+      "Pattara Leelaprute",
+      "Arnon Rungsawang",
+      "Bundit Manaskasemsak",
+      "Hajimu Iida"
+    ],
+    "venue": "The 30th Asia-Pacific Software Engineering Conference (APSEC'23)",
+    "year": 2023
+  },
+  {
+    "id": "naist-56914",
+    "category": "journal",
+    "title": "相関関係の効率的な解釈を支援するための遅延相関分析手法の拡張：プロジェクト管理への活用に向けた適用実験",
+    "authors": [
+      "市井 誠",
+      "堀口 日向",
+      "柏 祐太郎",
+      "川上真澄",
+      "伊原彰紀",
+      "大平雅雄"
+    ],
+    "venue": "情報処理学会論文誌",
+    "year": 2023,
+    "pages": "1139--1152"
+  },
+  {
+    "id": "naist-56913",
+    "category": "journal",
+    "title": "The Human Side of Fuzzing: Challenges Faced by Developers During Fuzzing Activities",
+    "authors": [
+      "Olivier Nourry",
+      "Yutaro Kashiwa",
+      "Bin Lin",
+      "Gabriele Bavota",
+      "Michele Lanza",
+      "Yasutaka Kamei"
+    ],
+    "venue": "ACM Transactions on Software Engineering and Methodology (TOSEM)",
+    "year": 2023,
+    "doi": "10.1145/3611668"
+  },
+  {
+    "id": "naist-56912",
+    "category": "full",
+    "title": "Parallelizable Loop Detection using Pre-trained Transformer Models for Code Understanding",
+    "authors": [
+      "Soratouch Pornmaneerattanatri",
+      "Keichi Takahashi",
+      "Yutaro Kashiwa",
+      "Kohei Ichikawa",
+      "Hajimu Iida"
+    ],
+    "venue": "The 24th International Conference on Parallel and Distributed Computing, Applications and Technologies",
+    "year": 2023,
+    "doi": "10.1007/978-981-99-8211-0_4"
+  },
+  {
+    "id": "naist-56911",
+    "category": "domestic",
+    "title": "Dockerfileプリプロセッサの自動抽出に向けたファイルアーキテクチャの調査",
+    "authors": [
+      "馬渕 航",
+      "柏 祐太郎",
+      "柗本 真佑",
+      "飯田 元",
+      "楠本 真二"
+    ],
+    "venue": "第30回ソフトウェア工学の基礎ワークショップ（FOSE2023）",
+    "year": 2023
+  },
+  {
+    "id": "naist-56910",
+    "category": "full",
+    "title": "An Empirical Study on the Use of Snapshot Testing",
+    "authors": [
+      "Shun Fujita",
+      "Yutaro Kashiwa",
+      "Bin Lin",
+      "Hajimu Iida"
+    ],
+    "venue": "The 39th IEEE International Conference on Software Maintenance and Evolution (ICSME'23)",
+    "year": 2023,
+    "pages": "335--440"
+  },
+  {
+    "id": "naist-55545",
+    "category": "domestic",
+    "title": "複数プロジェクトにおいて技術的負債の除去に貢献するOSS開発者の分析にむけて",
+    "authors": [
+      "菱川 潤哉",
+      "福本 大介",
+      "ポルマニラタナタイ　ソラタチ",
+      "柏 祐太郎",
+      "平尾 俊貴",
+      "藤原 賢二",
+      "飯田　元"
+    ],
+    "venue": "知能ソフトウェア工学研究会 （KBSE）",
+    "year": 2023
+  },
+  {
+    "id": "naist-55544",
+    "category": "domestic",
+    "title": "Data Flow Graphを用いた自動コードレビューに向けて",
+    "authors": [
+      "井原 輝人",
+      "福本 大介",
+      "柏 祐太郎",
+      "平尾 俊貴",
+      "藤原 賢二",
+      "飯田　元"
+    ],
+    "venue": "ウィンターワークショップ2023・イン・富山",
+    "year": 2023
+  },
+  {
+    "id": "naist-55543",
+    "category": "domestic",
+    "title": "プロジェクトに適したコード補完モデルの実現に向けて",
+    "authors": [
+      "福本 大介",
+      "柏 祐太郎",
+      "平尾 俊貴",
+      "藤原 賢二",
+      "飯田　元"
+    ],
+    "venue": "ウィンターワークショップ2023・イン・富山",
+    "year": 2023
+  },
+  {
+    "id": "naist-55542",
+    "category": "full",
+    "title": "An Empirical Investigation on the Performance of Domain Adaptation for T5 Code Completion",
+    "authors": [
+      "Daisuke Fukumoto",
+      "Yutaro Kashiwa",
+      "Toshiki Hirao",
+      "Kenji Fujiwara",
+      "Hajimu Iida"
+    ],
+    "venue": "The 30th IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER2023)",
+    "year": 2023,
+    "pages": "693--697",
+    "doi": "10.1109/SANER56733.2023.00073"
+  },
+  {
+    "id": "naist-55500",
+    "category": "journal",
+    "title": "実行経路を考慮した自動テストケース生成が自動プログラム修正に与える影響の分析",
+    "authors": [
+      "松田 雄河",
+      "山手 響介",
+      "近藤 将成",
+      "柏 祐太郎",
+      "亀井 靖高",
+      "鵜林 尚靖"
+    ],
+    "venue": "コンピュータソフトウェア",
+    "year": 2023,
+    "doi": "10.11309/jssst.40.1_45"
+  },
+  {
+    "id": "naist-65369",
+    "category": "domestic",
+    "title": "「プログラム異常動作の自動検出技術の創出：機械が実現するセキュアな自動テスト」",
+    "authors": [
+      "柏 祐太郎"
+    ],
+    "venue": "ソフトウェア信頼性研究会 第16回ワークショップ",
+    "year": 2022
+  },
+  {
+    "id": "naist-55499",
+    "category": "full",
+    "title": "AIP: Scalable and Reproducible Execution Traces in Energy Studies on Mobile Devices",
+    "authors": [
+      "Olivier Nourry",
+      "Yutaro Kashiwa",
+      "Bin Lin",
+      "Gabriele Bavota",
+      "Michele Lanza",
+      "Yasutaka Kamei"
+    ],
+    "venue": "The 38th IEEE International Conference on Software Maintenance and Evolution (ICSME2022)",
+    "year": 2022,
+    "doi": "10.1109/ICSME55016.2022.00057"
+  },
+  {
+    "id": "naist-55498",
+    "category": "journal",
+    "title": "An Empirical Study of Issue-Link Algorithms: Which Issue-Link Algorithms Should We Use?",
+    "authors": [
+      "Masanari Kondo",
+      "Yutaro Kashiwa",
+      "Yasutaka Kamei",
+      "Osamu Mizuno"
+    ],
+    "venue": "Empirical Software Engineering",
+    "year": 2022,
+    "pages": "136",
+    "doi": "10.1007/s10664-022-10120-x"
+  },
+  {
+    "id": "naist-55497",
+    "category": "journal",
+    "title": "An Empirical Study on Self-Admitted Technical Debt in Modern Code Review",
+    "authors": [
+      "Yutaro Kashiwa",
+      "Ryoma Nishikawa",
+      "Yasutaka Kamei",
+      "Masanari Kondo",
+      "Emad Shihab",
+      "Ryosuke Sato",
+      "Naoyasu Ubayashi"
+    ],
+    "venue": "Information and Software Technology",
+    "year": 2022,
+    "pages": "106855",
+    "doi": "10.1016/j.infsof.2022.106855"
+  },
+  {
+    "id": "naist-55496",
+    "category": "full",
+    "title": "Hey APR! Integrate Our Fault Localization Skill: Toward Better Automated Program Repair",
+    "authors": [
+      "Kyosuke Yamate",
+      "Masanari Kondo",
+      "Yutaro Kashiwa",
+      "Yasutaka Kamei",
+      "Naoyasu Ubayashi"
+    ],
+    "venue": "The 46th IEEE Annual Computers, Software, and Applications Conference (COMPSAC2022)",
+    "year": 2022,
+    "pages": "563--568",
+    "doi": "10.1109/COMPSAC54236.2022.00101"
+  },
+  {
+    "id": "naist-55495",
+    "category": "full",
+    "title": "Do Visual Issue Reports Help Developers Fix Bugs? - A Preliminary Study of Using Videos and Images to Report Issues on GitHub -",
+    "authors": [
+      "Hiroki Kuramoto",
+      "Masanari Kondo",
+      "Yutaro Kashiwa",
+      "Yuta Ishimoto",
+      "Kaze Shindo",
+      "Yasutaka Kamei",
+      "Naoyasu Ubayashi"
+    ],
+    "venue": "The 30th IEEE/ACM International Conference on Program Comprehension (ICPC 2022)",
+    "year": 2022,
+    "pages": "511--515",
+    "doi": "10.1145/3524610.3527882"
+  },
+  {
+    "id": "naist-55494",
+    "category": "journal",
+    "title": "コンテナ仮想化技術におけるSATDの削除に関する調査",
+    "authors": [
+      "新堂 風",
+      "近藤 将成",
+      "柏 祐太郎",
+      "東 英明",
+      "柗本 真佑",
+      "亀井 靖高",
+      "鵜林 尚靖"
+    ],
+    "venue": "情報処理学会論文誌",
+    "year": 2022,
+    "pages": "949--959"
+  }
+]
